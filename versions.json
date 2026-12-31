@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "repository": "https://github.com/Yasuraoka-kaguya/dumate-skills",
+  "visibility": "private",
+  "releases": [
+    {
+      "skill": "speech-expander-yj",
+      "version": "1.6.0-yj",
+      "tag": "speech-expander-yj-v1.6.0-yj",
+      "commit": "9fa6918fc02916fd5558004e0388a823d6024b43",
+      "assets": [
+        {
+          "name": "speech-expander-yj-v1.6.0-yj.zip",
+          "bytes": 364239,
+          "sha256": "08284b02c10aa608b79631eb0232f546d0696f94522d4f23baa10ab200078b39"
+        }
+      ],
+      "description": "保留的初始基线：阳军个人画像与 yj 定制版。"
+    },
+    {
+      "skill": "speech-expander-yj",
+      "version": "1.7.0-yj",
+      "tag": "speech-expander-yj-v1.7.0-yj",
+      "commit": "d86e54102f530cb6555d55bf5f78033406e86eae",
+      "assets": [
+        {
+          "name": "speech-expander-yj-v1.7.0-yj.zip",
+          "bytes": 424231,
+          "sha256": "a31236095292df6f80b04d2a5f7186dc3390b79f007f633a1fe629e18671bf39"
+        }
+      ],
+      "description": "材料型谈参分流、文风指标与门控、山西云时代 yunc 默认口径；同时不再在文档末尾追加生成标识。"
+    },
+    {
+      "skill": "speech-expander-yj",
+      "version": "1.8.0-yj",
+      "tag": "speech-expander-yj-v1.8.0-yj",
+      "commit": "8fddab311301a50891210541bedae84d0e82aa93",
+      "assets": [
+        {
+          "name": "speech-expander-yj-v1.8.0-yj.zip",
+          "bytes": 433723,
+          "sha256": "cee5c673827287c496b58d83af70020ca7c60f53f8c0fc8af72b8980d9f28a14"
+        }
+      ],
+      "description": "默认 yunc 口径下主动、自然地融入山西云时代企业身份和企情介绍。"
+    },
+    {
+      "skill": "qianfan-kb-reader",
+      "version": "0.1.1",
+      "tag": "qianfan-kb-reader-v0.1.1",
+      "commit": "71f94ff234a9b4f912fd462036b930e224680ac5",
+      "assets": [
+        {
+          "name": "qianfan-kb-reader-v0.1.1.zip",
+          "bytes": 14092,
+          "sha256": "0fc34d6ab3fd847b53bf5bc839f88a9f9a6e7cddc6a2874aee69b1cf1a3fdeff",
+          "description": "标准目录包：qianfan-kb-reader/"
+        },
+        {
+          "name": "qianfan-kb-reader-v0.1.1-flat.zip",
+          "bytes": 13948,
+          "sha256": "1fb65b0d92b2e3719f7b26aad845c352c4b5f9c9f53d22b8c647c625fe99be8f",
+          "description": "平铺目录备用包：SKILL.md 位于压缩包根目录"
+        }
+      ],
+      "description": "千帆平台知识库只读连接器（试运行版）：列知识库、文档和切片，按问题检索；不含写入能力。"
+    }
+  ],
+  "checkpoints": [
+    {
+      "tag": "checkpoint-speech-expander-yj-v1.7.0-before-footer-removal",
+      "commit": "3a9c3bfd7ed0bdbf3275852e95149b908c212a6b",
+      "description": "内部开发快照：v1.7.0-yj 去除输出末尾生成标识前的备份。仅保留在 Git 历史中，不是正式发行版。"
+    }
+  ]
+}
