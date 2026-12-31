@@ -1,0 +1,7 @@
+{
+  "baseUrl": "http://1.71.171.11:58080",
+  "projectId": "proj-b9e5obmy8kkholqs",
+  "rerankModel": "lzw-vl-rerank-2b",
+  "timeoutSeconds": 30,
+  "keyFile": "E:/太行实验室/Dumate_workspace/key_private.txt"
+}
