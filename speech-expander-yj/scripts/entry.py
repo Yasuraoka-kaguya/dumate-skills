@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 领导讲话/汇报材料智能扩写助手 - 主入口脚本
-  版本: v1.7.0-yj（新增材料型签约致辞 address_material、云时代 yunc preset、material 质检与扩维风格指标）
+  版本: v1.8.0-yj（yunc 默认主动融入山西云时代企业身份与企情；保留材料型签约致辞与 speech/material 双模式）
   设计方法: 物理拆解法 + 抽象阶梯法 + 逆向检查清单 + 人机协同-偏好考古/语境缺口识别
 
   新增功能（v1.4.0引入，v1.4.2修复）:
@@ -1094,7 +1094,7 @@ def generate_speech(params):
                 input_validation['violations'].append(msg)
     if not input_validation['passed']:
         result = {
-            'version': '1.7.0-yj',
+            'version': '1.8.0-yj',
             'status': 'blocked',
             'input_validation': input_validation,
             'notes': ['[v1.4.4输入校验] ' + v for v in input_validation['violations']],
@@ -1102,7 +1102,7 @@ def generate_speech(params):
         return result
     
     result = {
-        'version': '1.7.0-yj',
+        'version': '1.8.0-yj',
         'status': 'prepared',
         'parameters': {
             'speech_type': speech_type,
@@ -1641,7 +1641,7 @@ def generate_speech(params):
 
 
 def main():
-    parser = argparse.ArgumentParser(description='领导讲话扩写助手 v1.7.0-yj')
+    parser = argparse.ArgumentParser(description='领导讲话扩写助手 v1.8.0-yj')
     parser.add_argument('--outline', '-o', default='',
                        help='讲话提纲文本')
     parser.add_argument('--content', default='',

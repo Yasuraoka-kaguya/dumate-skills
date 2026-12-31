@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-交互引擎组件 v1.7.0-yj（继承交互规则 v3.3.1）- 领导讲话扩写助手
+交互引擎组件 v1.8.0-yj（继承交互规则 v3.3.1）- 领导讲话扩写助手
 核心改进：
   1. 输入类型检测：自动识别纯文本输入 vs 半成品Word文档输入
   2. 智能跳过：输入中语义明确的维度不弹窗，仅对未提及或模糊的维度弹窗
@@ -908,7 +908,7 @@ def format_output(result: Dict[str, Any]) -> str:
     """格式化输出结果"""
     lines = []
     lines.append("=" * 60)
-    lines.append("交互引擎分析结果 v1.7.0-yj")
+    lines.append("交互引擎分析结果 v1.8.0-yj")
     lines.append("=" * 60)
     lines.append("")
     
@@ -992,7 +992,7 @@ def format_output(result: Dict[str, Any]) -> str:
 
 def main():
     parser = argparse.ArgumentParser(
-        description="交互引擎 v1.7.0-yj - 输入类型检测+智能跳过+11基础维度/文体基调/参考原稿+扩写提示构造",
+        description="交互引擎 v1.8.0-yj - 输入类型检测+智能跳过+11基础维度/文体基调/参考原稿+扩写提示构造",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 使用示例:

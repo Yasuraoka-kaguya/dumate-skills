@@ -1,7 +1,7 @@
 {
   "skill_name": "speech-expander-yj",
-  "version": "1.7.0-yj",
-  "description": "Behavioral evaluation cases for 领导讲话/汇报材料智能扩写助手 v1.7.0-yj (yunc industry default, material/speech routing, optional personal profiles, two-stage review)",
+  "version": "1.8.0-yj",
+  "description": "Behavioral evaluation cases for 领导讲话/汇报材料智能扩写助手 v1.8.0-yj (yunc company-identity brief, industry default, material/speech routing, optional personal profiles, two-stage review)",
   "evals": [
     {
       "id": "E01",

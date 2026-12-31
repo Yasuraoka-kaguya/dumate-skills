@@ -1,5 +1,14 @@
 # CHANGELOG - speech-expander-yj
 
+## v1.8.0-yj (2026-12-23) — 山西云时代口径的企业身份与企情主动融入
+
+**范围**：只增强默认 `yunc` 行业口径下企业身份/企情介绍的生成提示与素材，不改变扩写入口、审查门控、Word 排版或材料型事实边界。
+
+- **行业字段**：`references/presets/yunc_preset.json` 新增 `company_identity_profile`，包含企业全称、身份定位（高科技省属国有企业/省属国企）、使命职责、“数字信息与铜基材料两大主业”“链主企业”等定位事实、标准术语、用户确认的完整参考段及 `usage_policy`。`preferred_terms` 同步补入铜基材料、两大主业、省属国企、国家超级计算太原中心、产学研协同创新等术语，供宿主模型自然取用，不要求逐词堆砌。
+- **提示注入**：`scripts/prompt_builder.py` 新增 `build_company_identity_block(style_parameters)`；仅当 `style_parameters.company_identity_profile.enabled` 为真且配置完整时，在 `expansion_prompt` 的规则后生成独立“山西云时代企业身份与企情介绍”段，写明默认使用力度、材料型 `3B 企业情况` 与一般讲话的落位、写法、禁用项和已确认参考段。默认 `yunc`、`sxysd` 和叠加行业层的显式个人画像都会收到；显式 `generic`/学术层缺少该字段时不注入。
+- **自然融入而非堆词**：`references/style_profiles/sxysd.md` 与 `references/templates/address_material.md` 同步说明：在不改变提纲主旨、模板结构、段长与事实边界的前提下，更主动写出“是什么企业、主业是什么、与本次合作/主题有什么关联”；参考段可压缩化用，不要求整段照抄；不补造参考段之外的荣誉、排名、数字、具体高校名称或既成合作成果。
+- **文档与版本**：SKILL.md、README.md、config/config.example、entry.py、interaction_engine.py、evals.json 同步至 `1.8.0-yj`；`_meta.json` 重算内容摘要。新增 `scripts/test_yunc_company_identity.py` 回归测试，覆盖配置术语、默认/别名/个人画像/显式 generic 的注入分流、材料型与 speech 提示、禁用配置以及已有审查门控回归。
+
 ## v1.7.0-yj (2026-12-22) — 材料型谈参分流、可核查文风与行业默认口径
 
 **范围**：在保留 yj 定制场景的基础上，新增材料型谈参模式和可验收的文风指标，并把默认行业口径从旧的个人优先改为山西云时代 `yunc` 行业层；原有产物结构与安全门控继续保留。

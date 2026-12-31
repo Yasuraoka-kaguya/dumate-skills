@@ -1,7 +1,7 @@
 {
   "_comment": "【配置模板】复制为 config.json 后再填凭证。config.json 已在 .gitignore 中，不会被提交。",
   "_warning": "使用前请填写以下配置项，或设置对应的环境变量（环境变量优先级高于本文件）",
-  "_version": "1.7.0-yj",
+  "_version": "1.8.0-yj",
   "_quick_start": "1. 复制本文件为 config.json 2. 填写需要的配置项（或改用环境变量） 3. provider 支持 baidu / whisper / tesseract / frame_only",
 
   "speech": {

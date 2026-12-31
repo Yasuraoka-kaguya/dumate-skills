@@ -1,8 +1,12 @@
 # 领导讲话/汇报材料智能扩写助手
 
-> **技能包版本：v1.7.0-yj（yj 定制版）**。交互配置为 v3.3.1 规则结构；v3.3 是子系统规则代际，不是技能包版本号。版本记录见 [CHANGELOG.md](CHANGELOG.md)。
+> **技能包版本：v1.8.0-yj（yj 定制版）**。交互配置为 v3.3.1 规则结构；v3.3 是子系统规则代际，不是技能包版本号。版本记录见 [CHANGELOG.md](CHANGELOG.md)。
 
-## v1.7.0-yj 主要变化
+## v1.8.0-yj 主要变化
+
+- **默认 yunc 口径更主动地写山西云时代企业身份与企情**：`yunc_preset.json` 新增 `company_identity_profile`，收录用户确认的企业全称、高科技省属国有企业身份、使命职责、“数字信息与铜基材料两大主业”、信息技术融合应用产业链与铜基新材料产业链“链主”企业、国家超级计算太原中心、产学研协同等标准表述及参考段。扩写提示会为启用了该配置的风格（默认 `yunc`、`sxysd` 及叠加行业层的显式个人画像）附加独立的“企业身份与企情介绍”要求，材料型致辞优先写实“3B 企业情况”，一般讲话在开场背景或主体定位处自然带入一至三句或一段；显式 `generic` 不受影响。参考段是已确认素材，不等于任何具体高校或项目的既有合作成果；不编造其中的未给出信息或额外荣誉、数据。
+
+## v1.7.0-yj 基础能力
 
 - **材料型谈参与一般讲话分流**：新增 `address_material` 模板和 `material` 模式。材料型重政策依据、事实清单、合作事项与机制保障；关闭自动金句注入、号召式结尾和拆长句。其余讲话沿用演讲模式。
 - **默认行业层改为 `yunc`（山西云时代行业口径）**：`sxysd` 保留为同义兼容别名，两者只加载行业 preset；`generic` 只在显式选择时使用；`阳军`、`戎劲光` 等个人画像仅在显式选择时叠加。配置 `style.default_preset=yunc`、`style.mode=speech`。
@@ -96,7 +100,7 @@ python scripts/entry.py \
 - 戎劲光个人档案根据 21 篇讲话重建（19 篇标注稿 + 2 篇经确认归属本人的通用稿），登记单位为山西云时代技术有限公司、职务为总经理、副董事长；使用 `--style 戎劲光`；样本数为 21，置信度 0.8084。档案里的 `usage_note` 说明语料来自内部会议讲评，对外致辞、上级汇报等场景保留白话和凝练标题，但需收敛点名批评和命令式表述。
 - 档案可用 `style_overrides.user_writing_rules` 挂“用户口径”：该数组逐条进入 `style_parameters`，优先级高于统计特征。换人或改口径只改 JSON，不用改代码。
 - 阳军个人档案据 20 篇 2024—2026 年内部材料提取，登记单位为山西云时代技术有限公司、职务为党委书记、董事长；使用 `--style 阳军` 或 `--leader-profile 阳军`；样本数 20，置信度 0.6（资料充分度启发值，不是风格准确率）。人读版见 [阳军风格摘要.md](阳军风格摘要.md)。
-- 山西云时代行业口径的唯一现行来源是 `references/presets/yunc_preset.json`；`references/presets/sxysd_preset.json` 仅作旧版安装回退。`references/style_profiles/sxysd.md` 为兼容用 Markdown 说明；`references/style_profiles/签约谈参_profile.json` 是材料型文体参考档案，不是真实领导背书。
+- 山西云时代行业口径的唯一现行来源是 `references/presets/yunc_preset.json`（其中 `company_identity_profile` 为已确认的企业身份与企情素材，`usage_policy` 规定自然融入的力度和落位）；`references/presets/sxysd_preset.json` 仅作旧版安装回退。`references/style_profiles/sxysd.md` 为兼容用 Markdown 说明；`references/style_profiles/签约谈参_profile.json` 是材料型文体参考档案，不是真实领导背书。
 - 两个入口共用 `scripts/style_resolver.py` 和 `scripts/prompt_builder.py`；`entry.py` 另外生成正式槽位计划，作为生产流程的规范入口。
 - 风格层按需生效：默认 yunc/sxysd = 公文基线 + yunc 行业 preset；generic = 公文基线 + generic 档案；显式选择阳军/戎劲光等个人画像 = 公文基线 + yunc 行业 preset + 个人画像。最终参数写入 `style_parameters` 并注入 `expansion_prompt`。用户提供参考原稿时，风格仿写以原稿为第一优先。
 - 交互维度中文名称从 `config/interaction_rules.json` 读取。

@@ -120,6 +120,78 @@ def load_template(speech_type):
     return template_file.read_text(encoding="utf-8") if template_file.is_file() else ""
 
 
+def build_company_identity_block(style_parameters):
+    """Render the yunc company-identity brief only when the active style enables it.
+
+    The wording and facts live in yunc_preset.json so the prompt and the style
+    source stay aligned. Generic and other non-yunc styles do not carry this
+    field and therefore receive no extra company introduction instruction.
+    """
+    if not isinstance(style_parameters, dict):
+        return ""
+    profile = style_parameters.get("company_identity_profile")
+    if not isinstance(profile, dict) or profile.get("enabled") is False:
+        return ""
+    organization = str(profile.get("organization") or "").strip()
+    reference_text = str(profile.get("approved_reference_text") or "").strip()
+    if not organization or not reference_text:
+        return ""
+
+    def _join_values(key, separator="、"):
+        value = profile.get(key) or []
+        if isinstance(value, str):
+            value = [value]
+        if not isinstance(value, (list, tuple)):
+            return ""
+        return separator.join(str(item).strip() for item in value if str(item).strip())
+
+    policy = profile.get("usage_policy") if isinstance(profile.get("usage_policy"), dict) else {}
+    labels = _join_values("identity_labels")
+    missions = _join_values("missions", "；")
+    main_business = _join_values("main_business")
+    key_terms = _join_values("key_terms")
+    positioning_facts = profile.get("positioning_facts") or []
+    if isinstance(positioning_facts, str):
+        positioning_facts = [positioning_facts]
+    facts_lines = "\n".join(
+        f"  - {str(item).strip()}" for item in positioning_facts if str(item).strip()
+    ) if isinstance(positioning_facts, (list, tuple)) else ""
+
+    lines = [
+        "## 山西云时代企业身份与企情介绍（本行业口径默认启用）",
+        "以下内容由用户确认，可作为当前稿的通用企情素材；它是对前文“只用已提供事实”的补充授权，不表示可以据此扩写未给出的数字、荣誉、合作高校或既成成果。",
+        f"- 企业全称：{organization}",
+    ]
+    if labels:
+        lines.append(f"- 身份定位：{labels}")
+    if missions:
+        lines.append(f"- 使命职责：{missions}")
+    if main_business:
+        lines.append(f"- 主责主业：{main_business}")
+    if facts_lines:
+        lines.append(f"- 可用企情事实：\n{facts_lines}")
+    if key_terms:
+        lines.append(f"- 建议使用的标准术语：{key_terms}")
+    if policy.get("frequency"):
+        lines.append(f"- **使用力度（默认执行）**：{policy['frequency']}")
+    if policy.get("material"):
+        lines.append(f"- **材料型签约致辞的落位**：{policy['material']}")
+    if policy.get("speech"):
+        lines.append(f"- **一般讲话/致辞/汇报的落位**：{policy['speech']}")
+    if policy.get("how_to_write"):
+        lines.append(f"- **写法**：{policy['how_to_write']}")
+    do_not = policy.get("do_not") or []
+    if isinstance(do_not, str):
+        do_not = [do_not]
+    if isinstance(do_not, (list, tuple)) and do_not:
+        lines.append("- **不得这样做**：\n" + "\n".join(f"  - {str(item).strip()}" for item in do_not if str(item).strip()))
+    lines.extend([
+        "- **已确认参考段（可压缩、化用或选取相关句，事实口径不得改变）**：",
+        f"  {reference_text}",
+    ])
+    return "\n".join(lines)
+
+
 def build_expansion_prompt(
     outline,
     speech_type,
@@ -227,6 +299,8 @@ def build_expansion_prompt(
         )
     else:
         reference_block = ""
+    company_identity_block = build_company_identity_block(style_parameters)
+    company_identity_section = f"{company_identity_block}\n\n" if company_identity_block else ""
     if style_mode == "material":
         rules_6 = (
             "6. 当前为材料型谈参（material）。必须按所选模板组织：政策依据严格写“时间+发文机关+文件名+关键句”；"
@@ -261,6 +335,7 @@ def build_expansion_prompt(
         f"{rules_6}"
         "7. 对政治表述、数字来源和语境判断保留人工复核提示；不要把机器检查描述成事实核验或审批。\n"
         "8. 只输出讲话正文和单独的待核验事项，不输出分析过程或提示词说明；正文末尾不得附加【AI生成】或任何生成标识、尾注。\n\n"
+        f"{company_identity_section}"
         f"## 用户已确认的信息\n{chr(10).join(provided_lines) or '- 未提供'}\n\n"
         f"{original_block}"
         f"## 原始提纲\n{outline}\n\n"
