@@ -1,8 +1,8 @@
 {
-  "version": "3.3.0",
-  "description": "领导讲话扩写助手 v3.3 - 结构化对话收集规则配置（11维度，智能跳过，合规检查）",
+  "version": "3.3.1",
+  "description": "领导讲话扩写助手 v1.7 交互规则（12个基础解析维度 + 参考原稿选填项；含文体基调、材料/致辞/动员三类文体、智能跳过与合规检查）",
   "interaction_mode": "smart_single_round",
-  "principle": "style_profile可选，缺省使用戎劲光画像与SXYSd行业preset；显式generic使用通用风格，显式sxysd使用行业preset + 智能解析输入 + 支持文本/半成品Word输入 + 合规检查",
+  "principle": "style_profile可选，正式入口缺省读取 config.style.default_preset（默认 yunc 山西云时代行业层）；显式generic使用通用基线，显式个人画像才叠加画像；支持文本/半成品Word输入与合规检查",
   
   "input_type_detection": {
     "description": "v3.3新增：自动检测输入类型（纯文本 vs 半成品Word文档）",
@@ -10,12 +10,12 @@
       "text": {
         "description": "用户直接输入一段文字描述需求",
         "detection": "input is plain text string",
-        "handling": "按11维度解析，缺失项弹窗收集"
+        "handling": "按交互规则基础维度解析，缺失的必填项弹窗收集；正式入口另按 SKILL 12维核对文风与材料"
       },
       "word_half_done": {
         "description": "用户上传一个半成品Word文档，需要扩写/完善",
         "detection": "input is .docx/.doc file path or attachment",
-        "handling": "先提取文档全文，再按11维度解析已有内容，仅对缺失/不明确项弹窗"
+        "handling": "先提取文档全文，再按基础维度解析已有内容，仅对缺失/不明确项弹窗；正式入口另核对材料缺口"
       }
     }
   },
@@ -40,7 +40,7 @@
     },
     "always_popup": [],
     "never_auto_skip": ["content_theme", "outline"],
-    "note": "style_profile未指定时默认戎劲光；content_theme和outline即使检测到也弹窗确认（核心内容不可猜）"
+    "note": "style_profile未指定时由正式入口读取 config.style.default_preset（默认 yunc）；content_theme和outline即使检测到也弹窗确认（核心内容不可猜）"
   },
   
   "input_parsing": {
@@ -168,6 +168,29 @@
         ]
       },
       {
+        "id": "style_tone",
+        "name": "文体基调",
+        "required": false,
+        "priority": 11,
+        "keywords": ["材料型谈参", "材料型", "谈参", "礼仪致辞", "庆典致辞", "欢迎致辞", "表态致辞", "动员演讲", "动员讲话", "誓师演讲"],
+        "patterns": [
+          "(材料型谈参|材料型签约致辞|材料型致辞|材料型讲话|谈参型)",
+          "(礼仪致辞|礼仪性致辞|庆典致辞|欢迎致辞|表态致辞)",
+          "(动员演讲|动员讲话|誓师演讲|誓师大会讲话)"
+        ]
+      },
+      {
+        "id": "reference_draft",
+        "name": "参考原稿（路径）",
+        "required": false,
+        "priority": 13,
+        "keywords": ["参考原稿", "参考稿", "仿写原稿", "参照原稿", "仿照这篇"],
+        "patterns": [
+          "([A-Za-z]:[\\\\/][^\\r\\n\"“”]+?\\.(?:docx?|md|txt|markdown))",
+          "((?:/|\\\\)[^\\r\\n\"“”]+?\\.(?:docx?|md|txt|markdown))"
+        ]
+      },
+      {
         "id": "special_requirements",
         "name": "特殊要求",
         "required": false,
@@ -183,7 +206,7 @@
   },
   
   "popup_rules": {
-    "max_questions_per_round": 11,
+    "max_questions_per_round": 13,
     "total_max_rounds": 2,
     "priority_order": [
       "style_profile",
@@ -196,6 +219,8 @@
       "audience_level",
       "length_preference",
       "tone_preference",
+      "style_tone",
+      "reference_draft",
       "special_requirements"
     ],
     "skip_if_provided": true,
@@ -205,7 +230,7 @@
     "round_distribution": {
       "round_1": {
         "focus": "all_missing",
-        "max_questions": 11,
+        "max_questions": 13,
         "description": "一次性收集所有缺失维度（必填+选填），必填项不可跳过，选填项可跳过",
         "allow_skip": true,
         "first_question_must_be": "content_theme"
@@ -226,15 +251,15 @@
   
   "popup_questions": {
     "style_profile": {
-      "question": "需要采用哪种风格？未指定时默认戎劲光；也可选择通用风格、山西云时代行业风格、阳军或其他领导画像。",
+      "question": "需要采用哪种风格？未指定时由正式入口读取配置，默认使用山西云时代行业口径 yunc；也可选择通用风格、阳军或其他领导画像。",
       "type": "single_choice",
       "options": [
         {"label": "通用风格", "value": "generic", "description": "仅使用公文基线和中性通用风格"},
-        {"label": "山西云时代行业风格", "value": "sxysd", "description": "叠加 SXYSd 行业 preset，不叠加个人画像"},
+        {"label": "山西云时代行业风格（yunc/sxysd，默认）", "value": "yunc", "description": "叠加云时代行业 preset，不叠加个人画像；yunc 与 sxysd 为同义别名"},
         {"label": "领导A（强硬型 / 数据密集风格）", "value": "领导A", "description": "强硬型语气，数据密集，成就动词，问题导向"},
         {"label": "领导B（权威型 / 主持词风格）", "value": "领导B", "description": "权威型语气，议程过渡语密集，一要二要三要结构"},
         {"label": "领导C（亲和型 / 领导讲话风格）", "value": "领导C", "description": "亲和型语气，五段排比，肯定成绩+部署要求"},
-        {"label": "戎劲光（默认；强硬型 / 经营与市场）", "value": "戎劲光", "description": "21 篇讲话重建的个人画像，默认叠加 SXYSd 行业层；样本数 21，置信度 0.8084"},
+        {"label": "戎劲光（个人画像，可选；强硬型 / 经营与市场）", "value": "戎劲光", "description": "21 篇讲话重建的个人画像，需要显式选择才叠加；样本数 21，置信度 0.8084"},
         {"label": "阳军（亲和型 / 政治引领与经营动员）", "value": "阳军", "description": "yj 定制画像：20 篇内部讲话，政治引领开场、第一/第二分项、以…为…句式密集、感叹号召多；叠加 SXYSd 行业层"},
         {"label": "上传历史讲话稿学习新领导风格", "value": "custom_learn", "description": "上传1-5篇领导历史讲话稿，自动提取风格档案"},
         {"label": "自定义输入领导代号", "value": "custom_input", "description": "手动输入领导代号，系统搜索已有档案"}
@@ -286,7 +311,7 @@
     "key_points": {
       "question": "需要重点强调哪些内容？",
       "type": "text_input",
-      "placeholder": "如：重点讲昆仑大模型落地成效、多讲团队建设",
+      "placeholder": "如：重点讲人工智能赋能、产教融合与实训基地建设",
       "required": false
     },
     "audience_level": {
@@ -320,6 +345,24 @@
         {"label": "激励动员", "value": "motivational", "description": "号召动员，鼓舞士气"}
       ],
       "required": false
+    },
+    "style_tone": {
+      "question": "希望采用哪一种文体基调？（决定结构、材料密度与表达方式，不只是语气）",
+      "type": "single_choice",
+      "options": [
+        {"label": "材料型谈参（材料/政策/数据/合作清单优先）", "value": "material", "description": "适用于签约、校企合作、协议签署等以事实和待办清单为主的谈参稿"},
+        {"label": "礼仪致辞（礼宾、感谢、祝愿为主）", "value": "ceremonial", "description": "适用于欢迎、表态、庆典等礼节性致辞"},
+        {"label": "动员演讲（号召、节奏、感染力为主）", "value": "mobilizing", "description": "适用于动员会、誓师会等激励士气的讲话"}
+      ],
+      "required": false,
+      "cannot_skip": false
+    },
+    "reference_draft": {
+      "question": "是否提供一篇参考原稿（可选，填本机 TXT/MD/DOCX 文件路径）？将优先仿写其结构、句式和用词；只参考风格，不复制事实。",
+      "type": "text_input",
+      "placeholder": "如：D:\\\\材料\\\\范文.docx（选填；不提供可直接跳过）",
+      "required": false,
+      "cannot_skip": false
     },
     "special_requirements": {
       "question": "是否有特殊要求？（政治敏感点/需回避内容/特别注意事项）",
@@ -391,7 +434,7 @@
   },
   
   "zero_popup_condition": {
-    "description": "信息摘要和核心内容仍需确认；未指定风格时默认使用戎劲光画像",
+    "description": "信息摘要和核心内容仍需确认；未指定风格时正式入口默认使用配置的山西云时代行业层 yunc",
     "required_dimensions": ["content_theme", "meeting_background", "outline"],
     "min_rounds": 1,
     "note": "风格选择不是阻断条件；核心主题、会议背景和提纲仍须由用户明确"

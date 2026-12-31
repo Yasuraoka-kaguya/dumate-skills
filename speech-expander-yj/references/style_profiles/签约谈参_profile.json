@@ -1,0 +1,470 @@
+{
+  "leader_name": "签约谈参",
+  "title": "党委书记、董事长",
+  "level": "group_leader",
+  "speech_type": "谈参",
+  "role_tag": "签约方代表",
+  "document_type": "签约致辞（谈参）",
+  "scene_context": "山西科技学院与山西云时代公司战略合作签约仪式",
+  "organization": "山西云时代技术有限公司",
+  "style_mode": "material",
+  "sentence_features": {
+    "avg_sentence_length": 54.9,
+    "max_sentence_length": 187,
+    "parallelism_ratio": 0.0,
+    "rhetorical_question_ratio": 0.0,
+    "exclamation_ratio": 0.2083,
+    "long_sentence_ratio": 0.2917,
+    "total_sentences": 24,
+    "quote_count": 4,
+    "semicolon_count": 1,
+    "dunhao_count": 41,
+    "semicolon_to_dunhao_ratio": 0.0244,
+    "proper_noun_density": 0.0083,
+    "number_density": 0.0023,
+    "enumeration_group_count": 0.0,
+    "enumeration_max_items": 0.0,
+    "verifiable_fact_sentence_ratio": 0.4583
+  },
+  "paragraph_features": {
+    "avg_paragraph_length": 101.4,
+    "max_paragraph_length": 326,
+    "heading_patterns": {
+      "level1": 0,
+      "level2": 0,
+      "level3": 0,
+      "level4": 0
+    },
+    "argument_evidence_conclusion_ratio": [
+      0.39,
+      0.22,
+      0.39
+    ],
+    "total_paragraphs": 13,
+    "paragraph_count": 13,
+    "median_paragraph_length": 37.0,
+    "paragraph_length_median": 37.0
+  },
+  "rhetoric_style": {
+    "antithesis_ratio": 0.5,
+    "metaphor_ratio": 0.0417,
+    "numerical_summary": [],
+    "golden_sentence_templates": [],
+    "parallelism_ratio": 0.0,
+    "slogan_density": 0.0,
+    "four_char_density": 0.0053,
+    "quote_count": 4,
+    "semicolon_count": 1,
+    "dunhao_count": 41,
+    "semicolon_to_dunhao_ratio": 0.0244,
+    "proper_noun_density": 0.0083,
+    "number_density": 0.0023,
+    "enumeration_group_count": 0.0,
+    "enumeration_max_items": 0.0,
+    "wishes_count": 2,
+    "three_wishes_detected": false,
+    "common_phrases_count": 1,
+    "four_commons_detected": false,
+    "verifiable_fact_sentence_ratio": 0.4583
+  },
+  "data_style": {
+    "data_density": 0.0,
+    "data_presentation": "描述型",
+    "data_count": 0
+  },
+  "political_density": {
+    "central_spirit_ratio": 0.0037,
+    "group_strategy_ratio": 0.0097,
+    "political_mention_count": 2,
+    "strategic_mention_count": 3
+  },
+  "role_specific_features": {},
+  "deep_style_analysis": {
+    "opening_pattern": [
+      "称呼＋仪式名＋一句致谢（材料型）"
+    ],
+    "ending_pattern": [
+      "原则表态＋简短祝语（材料型）"
+    ],
+    "structure_pattern": [],
+    "data_usage_pattern": {
+      "exact_numbers": 0,
+      "percentages": 0,
+      "large_numbers": 0,
+      "comparisons": 0,
+      "achievements_in_quotes": 0
+    },
+    "narrative_perspective": {
+      "first_person_singular": 4,
+      "first_person_plural": 6,
+      "representative_voice": 1,
+      "imperative_voice": 0
+    }
+  },
+  "rhetoric_metrics": {
+    "paragraph_count": 13.0,
+    "paragraph_lengths": [
+      15.0,
+      12.0,
+      4.0,
+      10.0,
+      18.0,
+      6.0,
+      149.0,
+      133.0,
+      240.0,
+      326.0,
+      197.0,
+      171.0,
+      37.0
+    ],
+    "paragraph_length_avg": 101.4,
+    "paragraph_length_median": 37.0,
+    "paragraph_length_min": 4.0,
+    "paragraph_length_max": 326.0,
+    "substantive_paragraph_lengths": [
+      12.0,
+      4.0,
+      10.0,
+      18.0,
+      6.0,
+      149.0,
+      133.0,
+      240.0,
+      326.0,
+      197.0,
+      171.0
+    ],
+    "substantive_paragraph_out_of_range_count": 6.0,
+    "opening_length": 15.0,
+    "closing_sentence_count": 2.0,
+    "total_sentences": 24.0,
+    "avg_sentence_length": 54.9,
+    "rhetorical_question_count": 0.0,
+    "rhetorical_question_ratio": 0.0,
+    "exclamation_count": 5.0,
+    "exclamation_ratio": 0.2083,
+    "metaphor_count": 1.0,
+    "metaphor_ratio": 0.0417,
+    "slogan_count": 0.0,
+    "parallelism_group_count": 0.0,
+    "parallelism_ratio": 0.0,
+    "slogan_density": 0.0,
+    "four_char_phrase_count": 7.0,
+    "four_char_density": 0.0053,
+    "verifiable_fact_sentence_count": 11.0,
+    "verifiable_fact_sentence_ratio": 0.4583,
+    "wishes_count": 2.0,
+    "three_wishes_detected_rate": 0.0,
+    "common_phrases_count": 1.0,
+    "four_commons_detected_rate": 0.0,
+    "enumeration_group_count": 0.0,
+    "enumeration_max_items": 0.0,
+    "enumeration_marker_count": 0.0,
+    "quote_count": 4.0,
+    "semicolon_count": 1.0,
+    "dunhao_count": 41.0,
+    "semicolon_to_dunhao_ratio": 0.0244,
+    "semicolons_per_sentence": 0.0417,
+    "proper_noun_count": 11.0,
+    "proper_noun_density": 0.0083,
+    "number_count": 3.0,
+    "number_density": 0.0023,
+    "banned_phrase_hit_count": 6.0,
+    "visible_chars": 1318.0,
+    "aggregation_policy": "各有效样本等权平均（典型单篇口径）；布尔项转为命中样本占比。"
+  },
+  "vocabulary_fingerprint": {
+    "high_freq_words": [
+      "山西",
+      "发展",
+      "产业",
+      "合作",
+      "时代",
+      "科技",
+      "创新",
+      "学院",
+      "战略",
+      "数字",
+      "数字化",
+      "转型",
+      "人才",
+      "双方",
+      "建设",
+      "推进",
+      "提供",
+      "校企",
+      "签约",
+      "融合"
+    ],
+    "signature_phrases": [
+      "云时代",
+      "山西科技",
+      "山西科技学院",
+      "科技学院",
+      "山西云",
+      "山西云时代",
+      "战略合作",
+      "校企合作",
+      "高质量发展",
+      "产教融合"
+    ],
+    "term_density": 0.0147,
+    "total_words": 750,
+    "unique_words": 282,
+    "word_document_frequency": {
+      "山西": 1,
+      "发展": 1,
+      "产业": 1,
+      "合作": 1,
+      "时代": 1,
+      "科技": 1,
+      "创新": 1,
+      "学院": 1,
+      "战略": 1,
+      "数字": 1,
+      "数字化": 1,
+      "转型": 1,
+      "人才": 1,
+      "双方": 1,
+      "建设": 1,
+      "推进": 1,
+      "提供": 1,
+      "校企": 1,
+      "签约": 1,
+      "融合": 1
+    },
+    "signature_phrase_support": [
+      {
+        "phrase": "云时代",
+        "sample_count": 1,
+        "count": 6,
+        "mean_occurrences_per_1000_chars": 4.5524
+      },
+      {
+        "phrase": "山西科技",
+        "sample_count": 1,
+        "count": 5,
+        "mean_occurrences_per_1000_chars": 3.7936
+      },
+      {
+        "phrase": "山西科技学院",
+        "sample_count": 1,
+        "count": 5,
+        "mean_occurrences_per_1000_chars": 3.7936
+      },
+      {
+        "phrase": "科技学院",
+        "sample_count": 1,
+        "count": 5,
+        "mean_occurrences_per_1000_chars": 3.7936
+      },
+      {
+        "phrase": "山西云",
+        "sample_count": 1,
+        "count": 4,
+        "mean_occurrences_per_1000_chars": 3.0349
+      },
+      {
+        "phrase": "山西云时代",
+        "sample_count": 1,
+        "count": 4,
+        "mean_occurrences_per_1000_chars": 3.0349
+      },
+      {
+        "phrase": "战略合作",
+        "sample_count": 1,
+        "count": 3,
+        "mean_occurrences_per_1000_chars": 2.2762
+      },
+      {
+        "phrase": "校企合作",
+        "sample_count": 1,
+        "count": 3,
+        "mean_occurrences_per_1000_chars": 2.2762
+      },
+      {
+        "phrase": "高质量发展",
+        "sample_count": 1,
+        "count": 3,
+        "mean_occurrences_per_1000_chars": 2.2762
+      },
+      {
+        "phrase": "产教融合",
+        "sample_count": 1,
+        "count": 2,
+        "mean_occurrences_per_1000_chars": 1.5175
+      }
+    ],
+    "aggregation": "词频按每篇有效词数归一化后等权平均；短语按跨篇覆盖和篇内频率排序。"
+  },
+  "signature_expressions": [
+    {
+      "type": "协同型表达",
+      "pattern": "协同.{2,15}",
+      "count": 2,
+      "sample_count": 1,
+      "examples": [
+        "协同育人，已成为国家推动高质量发展",
+        "协同创新模式。同时，公司持续推进自"
+      ],
+      "mean_occurrences_per_1000_chars": 1.5175
+    },
+    {
+      "type": "对仗句式",
+      "pattern": "坚持.{2,10}[，,].{2,10}",
+      "count": 1,
+      "sample_count": 1,
+      "examples": [
+        "坚持创新驱动发展，将科技创新作为转型升"
+      ],
+      "mean_occurrences_per_1000_chars": 0.7587
+    },
+    {
+      "type": "支撑型表达",
+      "pattern": "支撑.{2,15}",
+      "count": 1,
+      "sample_count": 1,
+      "examples": [
+        "支撑，我们依托自身在云计算、大数据"
+      ],
+      "mean_occurrences_per_1000_chars": 0.7587
+    },
+    {
+      "type": "方针句式",
+      "pattern": "以.{2,10}为.{2,10}[，,]",
+      "count": 1,
+      "sample_count": 1,
+      "examples": [
+        "以本次签约为新起点，"
+      ],
+      "mean_occurrences_per_1000_chars": 0.7587
+    }
+  ],
+  "tone_profile": {
+    "dominant_tone": "材料务实型",
+    "tone_scores": {
+      "强硬型": 0.0,
+      "温和型": 0.7587,
+      "亲和型": 8.346,
+      "权威型": 0.0
+    },
+    "tone_score_unit": "每千非空白字符的命中次数，按有效文件等权平均",
+    "raw_marker_counts": {
+      "强硬型": 0,
+      "温和型": 1,
+      "亲和型": 11,
+      "权威型": 0
+    },
+    "mood_variation": "待分析"
+  },
+  "learning_metadata": {
+    "sample_count": 1,
+    "learning_date": "2026-12-22",
+    "confidence_score": 0.55,
+    "confidence_kind": "资料充分度启发值；不是风格还原准确率或统计置信概率",
+    "confidence_factors": {
+      "unique_sample_coverage": 0.2,
+      "text_adequacy": 0.8787,
+      "paragraph_coverage": 1.0,
+      "cross_sample_vocabulary_support": 0.0,
+      "accepted_input_ratio": 1.0
+    },
+    "sample_unit": "去重后的有效输入文件；单文件是否恰为一篇讲话仍需人工确认",
+    "aggregation_policy": "逐文件分析；比例、均值和词频按文件等权，原始计数相加，最大值取全样本最大。",
+    "metadata_sources": {
+      "title": "argument",
+      "level": "argument",
+      "speech_type": "argument",
+      "role_tag": "argument",
+      "document_type": "argument",
+      "scene_context": "argument",
+      "organization": "argument"
+    },
+    "quality_summary": {
+      "input_file_count": 1,
+      "accepted_file_count": 1,
+      "duplicate_file_count": 0,
+      "skipped_file_count": 0,
+      "possible_compilation_count": 0,
+      "total_characters": 1318,
+      "total_paragraphs": 13,
+      "min_sample_chars": 100
+    },
+    "reading_summary": [
+      {
+        "file_path": "20260625山西科技学院与云时代公司战略合作签约仪式致辞（谈参）-阳董.txt",
+        "status": "accepted",
+        "warnings": [],
+        "source_paragraph_count": 13,
+        "removed_paragraph_count": 0,
+        "table_count": 0,
+        "paragraph_source": "blank_lines",
+        "char_count": 1318,
+        "paragraph_count": 13,
+        "sentence_count": 24,
+        "possible_compilation": false,
+        "feature_summary": {
+          "high_freq_words": [
+            "山西",
+            "发展",
+            "合作",
+            "产业",
+            "科技",
+            "时代",
+            "学院",
+            "战略",
+            "数字",
+            "转型"
+          ],
+          "avg_sentence_length": 54.9,
+          "avg_paragraph_length": 101.4,
+          "dominant_tone": "亲和型",
+          "opening_pattern": [
+            "各位领导开场"
+          ],
+          "ending_pattern": [
+            "号召结尾"
+          ],
+          "structure_pattern": []
+        }
+      }
+    ],
+    "material_style_guard": {
+      "policy": "保留对源稿的统计测量；不把口号、号召式结尾和夸张金句列为生成目标。",
+      "removed_from_generation_targets": [
+        {
+          "field": "signature_expressions",
+          "value": {
+            "type": "号召语",
+            "pattern": "让我们.{2,15}",
+            "count": 1,
+            "sample_count": 1,
+            "examples": [
+              "让我们携手并肩、同心协力，共同打造山"
+            ],
+            "mean_occurrences_per_1000_chars": 0.7587
+          }
+        },
+        {
+          "field": "rhetoric_style.golden_sentence_templates",
+          "value": [
+            "以本次签约为新起点，秉持“优"
+          ]
+        },
+        {
+          "field": "tone_profile.dominant_tone（仅生成目标）",
+          "value": "亲和型"
+        }
+      ]
+    }
+  },
+  "style_overrides": {
+    "closing_pattern": "原则表态＋简短祝语（材料型）",
+    "opening_pattern": "称呼＋仪式名＋一句致谢（材料型）",
+    "call_to_action": "",
+    "auto_call_to_action": false,
+    "forbid_auto_golden_sentence": true,
+    "rhetoric_policy": "material"
+  }
+}

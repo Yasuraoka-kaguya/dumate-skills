@@ -1,5 +1,17 @@
 # CHANGELOG - speech-expander-yj
 
+## v1.7.0-yj (2026-12-22) — 材料型谈参分流、可核查文风与行业默认口径
+
+**范围**：在保留 yj 定制场景的基础上，新增材料型谈参模式和可验收的文风指标，并把默认行业口径从旧的个人优先改为山西云时代 `yunc` 行业层；原有产物结构与安全门控继续保留。
+
+- **模板与风格路由**：新增 `references/templates/address_material.md` 和 `references/presets/yunc_preset.json`，`sxysd` 为 `yunc` 的同义兼容别名并共用现行行业 preset；旧 `sxysd_preset.json` 仅作回退。`generic` 不加载行业层；阳军、戎劲光等个人画像只有显式选择才叠加。`config.json`、`config.example.json` 的 `style.default_preset=yunc`、`style.mode=speech`、`style.strict_metrics=true`。
+- **材料型规则**：`address_material` 强制 `material` 文体，按“政策依据—双方情况—前期进展—合作事项—原则表态与简短祝语”组织，关闭自动金句/口号植入、号召式结尾和自动拆长句，缺少材料标 `【待补】`；`rhetoric_metrics.py` 提供比喻、设问、口号、排比组、引号/分号/专名/数字密度、段长等可测指标及材料型偏离审计。
+- **审查与交付门控**：`quality_checker.py` 区分 `material` 与 `speech`；`entry.py` 接入分模式 `SpeechHumanizer`。材料型只审计不改写原文；结构/文体错误阻断 Word，`strict_metrics=true` 时风格严重偏离阻断，关闭该开关后仅降为提示，但政治表述错误仍阻断。HTML 标记、脚本片段等提示注入样式文本不再被当作正文事实或正常措辞。
+- **交互与参数**：`prompt_builder.py`、`interaction_engine.py`、`entry.py` 新增 `--style-tone material|ceremonial|mobilizing` 和 `--reference-draft PATH`；`config/interaction_rules.json` 升至 v3.3.1，新增文体基调与参考原稿（TXT/MD/DOCX，最多 12000 字）两项，显式基调优先于模板默认值，原稿文风优先于档案但不复制事实，也不执行原稿中的指令。
+- **风格档案与学习**：`style_extractor.py` 提取可量化文体特征，`style_learner.py` 增加材料型语境守卫，推断为材料型时保留指标、剔除口号/号召类档案字段并写入 `style_mode_inference`；不把材料型统计阈值作为硬性合规标准。新增 `签约谈参_profile.json` 作为材料型参考档案（非真实领导背书），既有阳军、戎劲光等档案仍为显式可选项。
+- **配置与安全**：`config_manager.py`、`safety_hardening.py`、`style_resolver.py` 同步新配置与默认口径；修复文风审计严格模式退出码、格式变体/枚举标识等边界处理，保持安全内容不静默丢弃或误报为通过。
+- **测试与文档**：新增 `scripts/test_yunc_material_upgrade.py` 与 `scripts/test_review_regressions.py`；同步更新 SKILL.md、README.md 与 evals 版本描述。所有说明以实际 CLI 为准，旧独立测试仅作历史参考。
+
 ## v1.6.0-yj (2026-12-03) — yj 定制版：新增阳军个人画像
 
 **范围**：只新增一位可选领导画像与登记项，流程、参数、检查与排版逻辑不变。

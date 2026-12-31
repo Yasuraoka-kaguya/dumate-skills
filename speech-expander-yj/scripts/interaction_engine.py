@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-交互引擎组件 v1.6.0-yj（继承交互规则 v3.3）- 领导讲话扩写助手
+交互引擎组件 v1.7.0-yj（继承交互规则 v3.3.1）- 领导讲话扩写助手
 核心改进：
   1. 输入类型检测：自动识别纯文本输入 vs 半成品Word文档输入
   2. 智能跳过：输入中语义明确的维度不弹窗，仅对未提及或模糊的维度弹窗
   3. 风格自动发现：自动搜索本地风格档案和历史文件
   4. 一轮收集：解析→发现→判定→弹窗→生成，全程不中断用户
+  5. v1.7：新增「文体基调」与「参考原稿（路径）」收集；参考原稿只仿写风格、优先于领导档案，不复制事实。
 
 用法：
   python3 interaction_engine.py --input "帮我按照领导A的风格，写一篇科技信息工作会议主持词"
@@ -30,6 +31,7 @@ for _stream in (sys.stdout, sys.stderr):
 
 from prompt_builder import build_expansion_prompt as _shared_build_expansion_prompt
 from prompt_builder import load_template as _shared_load_template
+from prompt_builder import MATERIAL_SPEECH_TYPES, normalize_speech_type, normalize_style_tone
 from style_resolver import resolve_style_layers
 
 
@@ -292,7 +294,8 @@ class InputParser:
     CLARITY_HIGH = 0.8      # 置信度>=0.8视为语义明确，直接采用不弹窗
     CLARITY_LOW = 0.3       # 置信度<0.3视为完全缺失，需弹窗收集
     
-    # 风格档案未指定时默认戎劲光；只在输入含模糊档案意图时才由普通规则追问。
+    # 风格档案默认由正式入口的 config.style.default_preset 决定（默认 yunc）；
+    # 此交互收集层不硬编码某位领导，只在输入含模糊档案意图时才由普通规则追问。
     ALWAYS_POPUP = set()
     
     # v3.3: 即使检测到也弹窗确认的核心维度
@@ -649,13 +652,23 @@ class InteractionEngine:
         
         # Step 1: 解析输入
         parsed = self.parser.parse(parse_input)
+        if parsed.get("style_tone", {}).get("detected"):
+            canonical_tone = normalize_style_tone(parsed["style_tone"].get("value"))
+            if canonical_tone:
+                parsed["style_tone"]["value"] = canonical_tone
+                parsed["style_tone"]["display"] = {
+                    "material": "材料型谈参",
+                    "ceremonial": "礼仪致辞",
+                    "mobilizing": "动员演讲",
+                }[canonical_tone]
         
         # Step 2: 自动发现风格
         style_info = self._auto_discover_style(parse_input)
 
-        # 未指定风格时采用戎劲光；明确点名的档案优先使用用户输入或本地发现结果。
+        # 未指定风格时采用山西云时代行业层（yunc）；只有用户明确点名
+        # 个人画像时才叠加该画像，不能把历史默认画像当作公共默认值。
         style_result = parsed.get("style_profile", {})
-        selected_style = "戎劲光"
+        selected_style = "yunc"
         if style_result.get("detected") and style_result.get("value"):
             selected_style = str(style_result["value"])
         if style_info and style_info.get("found"):
@@ -817,7 +830,7 @@ class InteractionEngine:
         if not leader_name:
             return {
                 "searched": False,
-                "message": "未检测到具体领导姓名，默认使用戎劲光个人画像与SXYSd行业层"
+                "message": "未检测到具体领导姓名，正式入口将按 config.style.default_preset 使用山西云时代行业层（默认 yunc）；不会自动叠加个人画像"
             }
         
         # 搜索本地档案和历史文件
@@ -843,8 +856,10 @@ class InteractionEngine:
                 return item.get("value", default)
             return item if item not in (None, "") else default
 
-        style_name = str(value("style_profile", "戎劲光") or "戎劲光")
-        speech_type = str(value("speech_type", "summary") or "summary")
+        style_name = str(value("style_profile", "yunc") or "yunc")
+        if style_name.strip().lower() == "auto":
+            style_name = "yunc"
+        speech_type = normalize_speech_type(value("speech_type", "summary"))
         outline = value("outline", "")
         if isinstance(outline, (list, tuple)):
             outline = "\n".join(str(item) for item in outline)
@@ -853,6 +868,16 @@ class InteractionEngine:
 
         resolved_style = resolve_style_layers(style_name, skill_root=self.skill_base_dir)
         effective_parameters = style_parameters or resolved_style["merged_parameters"]
+        # The selected template and the writing rules must agree.  A material
+        # template can arrive through a Chinese alias or through a learned
+        # profile carrying style_mode=material; do not leave the default speech
+        # rules in place for either route.
+        profile_data = resolved_style.get("profile_data") or {}
+        effective_mode = "material" if (
+            speech_type in MATERIAL_SPEECH_TYPES
+            or str(profile_data.get("style_mode") or "") == "material"
+            or str(value("style_mode", "") or "") == "material"
+        ) else "speech"
         return _shared_build_expansion_prompt(
             outline=outline,
             speech_type=speech_type,
@@ -874,13 +899,16 @@ class InteractionEngine:
             style_profile_text=resolved_style["profile_text"],
             original_input=original_input,
             template_text=template_text or _shared_load_template(speech_type),
+            style_mode=effective_mode,
+            style_tone=value("style_tone", ""),
+            reference_draft=value("reference_draft", ""),
         )
 
 def format_output(result: Dict[str, Any]) -> str:
     """格式化输出结果"""
     lines = []
     lines.append("=" * 60)
-    lines.append("交互引擎分析结果 v1.6.0-yj")
+    lines.append("交互引擎分析结果 v1.7.0-yj")
     lines.append("=" * 60)
     lines.append("")
     
@@ -964,7 +992,7 @@ def format_output(result: Dict[str, Any]) -> str:
 
 def main():
     parser = argparse.ArgumentParser(
-        description="交互引擎 v1.6.0-yj - 输入类型检测+智能跳过+扩写提示构造",
+        description="交互引擎 v1.7.0-yj - 输入类型检测+智能跳过+11基础维度/文体基调/参考原稿+扩写提示构造",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 使用示例:

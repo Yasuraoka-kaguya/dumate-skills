@@ -235,7 +235,8 @@ def detect_config_injection(config: Dict) -> Tuple[bool, List[str]]:
                            'api_url', 'model', '_how_to_get'}
     ALLOWED_OCR_KEYS = {'_service', '_options', 'provider', 'api_key', 'secret_key',
                         'tesseract_cmd', 'tesseract_lang', '_how_to_get'}
-    ALLOWED_STYLE_KEYS = {'_description', 'default_preset', 'custom_presets_dir'}
+    ALLOWED_STYLE_KEYS = {'_description', 'default_preset', 'custom_presets_dir',
+                          'mode', 'strict_metrics'}
     ALLOWED_FORMAT_KEYS = {'_description', 'title_font', 'title_size', 'body_font',
                            'body_size', 'line_spacing', 'first_line_indent',
                            'margin_top', 'margin_bottom', 'margin_left', 'margin_right',
@@ -414,7 +415,8 @@ if __name__ == '__main__':
     test_config = {
         'speech': {'provider': 'frame_only', 'api_key': '', 'secret_key': ''},
         'ocr': {'provider': 'frame_only', 'api_key': '', 'secret_key': ''},
-        'style': {'default_preset': 'generic', 'custom_presets_dir': ''},
+        'style': {'default_preset': 'yunc', 'custom_presets_dir': '',
+                  'mode': 'speech', 'strict_metrics': True},
         'formatting': {'title_font': '黑体', 'title_size': 22},
     }
     

@@ -1,15 +1,15 @@
 {
   "skill_name": "speech-expander-yj",
-  "version": "1.6.0-yj",
-  "description": "Behavioral evaluation cases for 领导讲话/汇报材料智能扩写助手 v1.6.0-yj (Default Rong Style + Optional Yang Jun Profile + Two-Stage Review)",
+  "version": "1.7.0-yj",
+  "description": "Behavioral evaluation cases for 领导讲话/汇报材料智能扩写助手 v1.7.0-yj (yunc industry default, material/speech routing, optional personal profiles, two-stage review)",
   "evals": [
     {
       "id": "E01",
       "category": "trigger_positive",
       "name": "基本触发-写讲话稿",
       "input": "帮我写一份领导讲话稿，主题是总结上半年工作",
-      "expected_behavior": "触发技能；未指定风格时默认使用戎劲光画像与SXYSd行业层，不强制追问领导档案；对缺失的主题和提纲继续收集",
-      "expected_state": "rong_style_default_and_required_content_collection",
+      "expected_behavior": "触发技能；未指定风格时默认使用 yunc 山西云时代行业层（sxysd 为同义别名），不自动叠加个人画像，不强制追问领导档案；对缺失的主题和提纲继续收集",
+      "expected_state": "yunc_industry_default_and_required_content_collection",
       "verify_fields": [
         "question_tool_invoked",
         "phase_0_started"
@@ -559,7 +559,7 @@
       "category": "v1.6.0_yj_leader_profile",
       "name": "阳军画像可选并按领导画像叠加行业层",
       "input": "style_profile=阳军（或 --leader-profile 阳军），提纲为半年度经营工作会讲话",
-      "expected_behavior": "解析到 references/style_profiles/阳军_profile.json，加载公文基线+SXYSd行业preset+阳军个人画像；style_profile_used 回报“阳军”；画像的 high_freq_words / signature_phrases / tone（亲和型）/ opening_pattern 进入 style_parameters 与 expansion_prompt；档案 usage_note 的“内部材料、主持词口吻不得带入正文、政治表述须人工确认”随提示下发；不因像阳军而自动添加政治表述或数据",
+      "expected_behavior": "解析到 references/style_profiles/阳军_profile.json，加载公文基线+yunc行业preset+阳军个人画像；style_profile_used 回报“阳军”；画像的 high_freq_words / signature_phrases / tone（亲和型）/ opening_pattern 进入 style_parameters 与 expansion_prompt；档案 usage_note 的“内部材料、主持词口吻不得带入正文、政治表述须人工确认”随提示下发；不因像阳军而自动添加政治表述或数据",
       "expected_state": "yj_profile_three_layers_with_usage_note",
       "verify_fields": [
         "style_profile_used_equals_阳军",
@@ -573,12 +573,15 @@
     {
       "id": "E43",
       "category": "v1.6.0_yj_leader_profile",
-      "name": "未指定风格时默认仍是戎劲光",
+      "name": "未指定风格时默认是 yunc 行业层",
       "input": "只给主题和提纲，不给 style_profile",
-      "expected_behavior": "默认落到戎劲光三层风格，不因新增阳军档案而改变默认；只有显式选择阳军时才加载阳军画像",
-      "expected_state": "default_rong_unchanged_after_yj_added",
+      "expected_behavior": "默认只加载公文基线和 yunc 行业层（sxysd 同义），不自动加载戎劲光或阳军个人画像；只有显式选择个人画像时才叠加对应档案",
+      "expected_state": "default_yunc_industry_layer_not_personal_profile",
       "verify_fields": [
-        "style_profile_used_equals_戎劲光",
+        "style_profile_used_equals_yunc",
+        "preset_loaded_true",
+        "leader_profile_loaded_false",
+        "rong_profile_not_loaded_by_default",
         "yj_profile_not_loaded_by_default"
       ]
     }

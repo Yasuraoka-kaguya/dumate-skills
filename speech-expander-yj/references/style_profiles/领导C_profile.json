@@ -1,53 +1,34 @@
 {
   "leader_name": "领导C",
-  "title": "集团部门主要负责人",
+  "title": "党委书记、董事长",
   "level": "group_leader",
   "speech_type": "leader_speech",
-  "role_tag": "集团高层领导",
+  "role_tag": "企业负责人",
   "document_type": "领导讲话",
-  "scene_context": "多场景工作部署讲话",
-  "vocabulary_fingerprint": {
-    "high_freq_words": [
-      "创新",
-      "数字化",
-      "转型",
-      "科技",
-      "发展",
-      "企业",
-      "数据",
-      "一是",
-      "二是",
-      "三是",
-      "机制",
-      "强化",
-      "建立",
-      "年轻人",
-      "不是",
-      "关键",
-      "基层",
-      "就是",
-      "推动",
-      "智能"
-    ],
-    "signature_phrases": [
-      "。下面，"
-    ],
-    "term_density": 0.0016,
-    "total_words": 3656,
-    "unique_words": 1072
-  },
+  "scene_context": "年度经济运行分析会议",
+  "organization": "山西云时代技术有限公司",
+  "style_mode": "speech",
   "sentence_features": {
-    "avg_sentence_length": 23.7,
-    "max_sentence_length": 123,
+    "avg_sentence_length": 64.4,
+    "max_sentence_length": 231,
     "parallelism_ratio": 0.0,
     "rhetorical_question_ratio": 0.0,
-    "exclamation_ratio": 0.0,
-    "long_sentence_ratio": 0.0209,
-    "total_sentences": 239
+    "exclamation_ratio": 0.0566,
+    "long_sentence_ratio": 0.3019,
+    "total_sentences": 53,
+    "quote_count": 45,
+    "semicolon_count": 5,
+    "dunhao_count": 98,
+    "semicolon_to_dunhao_ratio": 0.051,
+    "proper_noun_density": 0.0044,
+    "number_density": 0.0044,
+    "enumeration_group_count": 0.0,
+    "enumeration_max_items": 0.0,
+    "verifiable_fact_sentence_ratio": 0.6981
   },
   "paragraph_features": {
-    "avg_paragraph_length": 1196.0,
-    "max_paragraph_length": 1276,
+    "avg_paragraph_length": 179.6,
+    "max_paragraph_length": 397,
     "heading_patterns": {
       "level1": 0,
       "level2": 0,
@@ -55,211 +36,452 @@
       "level4": 0
     },
     "argument_evidence_conclusion_ratio": [
-      0.02,
-      0.96,
-      0.02
+      0.28,
+      0.45,
+      0.28
     ],
-    "total_paragraphs": 5
+    "total_paragraphs": 19,
+    "paragraph_count": 19,
+    "median_paragraph_length": 168.0,
+    "paragraph_length_median": 168.0
   },
   "rhetoric_style": {
-    "antithesis_ratio": 0.0293,
-    "metaphor_ratio": 0.5356,
+    "antithesis_ratio": 0.4717,
+    "metaphor_ratio": 0.0377,
     "numerical_summary": [
-      "四",
-      "一",
-      "三"
+      "三",
+      "四"
     ],
     "golden_sentence_templates": [
-      "以数据治理为根基，打牢数字化",
-      "以业务场景为牵引，推动数字化",
-      "以智能技术为引擎，加速培育新",
-      "以人才队伍为支撑，夯实数字化",
-      "以应用场景为牵引，推动技术落",
-      "以协同创新为纽带，构建开放创",
-      "以成果转化为目标，打通创新\"",
-      "以人才培养为根基，厚植创新土"
-    ]
+      "不是孤立的，而是与山西转型综改大局同频共振",
+      "以奋斗者为本”，既通过柔性",
+      "以客户为中心、以市场为导",
+      "以客户需求为导向，加强对市场",
+      "最后，再次感谢侯主任一行"
+    ],
+    "parallelism_ratio": 0.0,
+    "slogan_density": 0.0,
+    "four_char_density": 0.0012,
+    "quote_count": 45,
+    "semicolon_count": 5,
+    "dunhao_count": 98,
+    "semicolon_to_dunhao_ratio": 0.051,
+    "proper_noun_density": 0.0044,
+    "number_density": 0.0044,
+    "enumeration_group_count": 0.0,
+    "enumeration_max_items": 0.0,
+    "wishes_count": 0,
+    "three_wishes_detected": false,
+    "common_phrases_count": 0,
+    "four_commons_detected": false,
+    "verifiable_fact_sentence_ratio": 0.6981
   },
   "data_style": {
-    "data_density": 0.0167,
-    "data_presentation": "对比型",
+    "data_density": 0.0755,
+    "data_presentation": "描述型",
     "data_count": 4
   },
   "political_density": {
-    "central_spirit_ratio": 0.0015,
-    "group_strategy_ratio": 0.001,
-    "political_mention_count": 3,
-    "strategic_mention_count": 1
+    "central_spirit_ratio": 0.0075,
+    "group_strategy_ratio": 0.0035,
+    "political_mention_count": 8,
+    "strategic_mention_count": 3
   },
-  "tone_profile": {
-    "dominant_tone": "亲和型",
-    "tone_scores": {
-      "强硬型": 20,
-      "温和型": 13,
-      "亲和型": 42,
-      "权威型": 8
-    },
-    "mood_variation": "待分析"
-  },
-  "signature_expressions": [
-    {
-      "type": "开场/过渡语",
-      "pattern": "同志们[，,]",
-      "count": 5,
-      "examples": [
-        "同志们，"
-      ]
-    },
-    {
-      "type": "排比结构-一是",
-      "pattern": "一是.{5,30}[。；]",
-      "count": 12,
-      "examples": [
-        "一是要向书本学。读书是成本最低的投资。",
-        "一是强化组织保障。成立科技创新领导小组，统筹协调重大事项。",
-        "一是基础设施不断完善，建成云计算中心，实现网络全覆盖；"
-      ]
-    },
-    {
-      "type": "排比结构-二是",
-      "pattern": "二是.{5,30}[。；]",
-      "count": 10,
-      "examples": [
-        "二是要向实践学。纸上得来终觉浅，绝知此事要躬行。",
-        "二是要常怀感恩之心。",
-        "二是强化协同配合。各项工作涉及多个部门，不能\"各扫门前雪\"。"
-      ]
-    },
-    {
-      "type": "排比结构-三是",
-      "pattern": "三是.{5,30}[。；]",
-      "count": 12,
-      "examples": [
-        "三是要常怀进取之心。年轻就是资本，但资本不等于能力。",
-        "三是要以智能技术为引擎，加速培育新质生产力。",
-        "三是体制机制改革深化，释放了创新活力和发展动力。"
-      ]
-    },
-    {
-      "type": "排比结构-四是",
-      "pattern": "四是.{5,30}[。；]",
-      "count": 3,
-      "examples": [
-        "四是要以人才培养为根基，厚植创新土壤。人才是创新的第一资源。",
-        "四是要防风险、守底线，在安全合规上取得新巩固。",
-        "四是要以人才队伍为支撑，夯实数字化转型根基。"
-      ]
-    },
-    {
-      "type": "方针句式",
-      "pattern": "以.{2,10}为.{2,10}[，,]",
-      "count": 8,
-      "examples": [
-        "以人才队伍为支撑，",
-        "以成果转化为目标，",
-        "以协同创新为纽带，"
-      ]
-    },
-    {
-      "type": "配合型表达",
-      "pattern": "配合.{2,15}",
-      "count": 3,
-      "examples": [
-        "配合，更离不开全体干部员工的共同努",
-        "配合的结果。在此，我代表公司，向大",
-        "配合。各项工作涉及多个部门，不能\""
-      ]
-    },
-    {
-      "type": "参与型表达",
-      "pattern": "参与.{2,15}",
-      "count": 1,
-      "examples": [
-        "参与者和推动者\"。"
-      ]
-    },
-    {
-      "type": "支撑型表达",
-      "pattern": "支撑.{2,15}",
-      "count": 1,
-      "examples": [
-        "支撑，夯实数字化转型根基。数字化转"
-      ]
-    },
-    {
-      "type": "协同型表达",
-      "pattern": "协同.{2,15}",
-      "count": 7,
-      "examples": [
-        "协同配合的结果。在此，我代表公司，",
-        "协同创新平台。推动跨部门、跨专业联",
-        "协同才能突破。"
-      ]
-    },
-    {
-      "type": "成果引用",
-      "pattern": "实现[\\\"\"\"].{2,10}[\\\"\"\"]",
-      "count": 2,
-      "examples": [
-        "实现\"双过半\"",
-        "实现\"一网通办\""
-      ]
-    },
-    {
-      "type": "结尾语",
-      "pattern": "谢谢大家[！!]?",
-      "count": 5,
-      "examples": [
-        "谢谢大家！"
-      ]
-    },
-    {
-      "type": "号召语",
-      "pattern": "让我们.{2,15}",
-      "count": 3,
-      "examples": [
-        "让我们以\"咬定青山不放松\"的韧劲、\"",
-        "让我们以坚定的信心、务实的作风、有力"
-      ]
-    }
-  ],
   "role_specific_features": {
     "leader_speech_features": {
       "commendation_phrases": 0,
-      "deployment_imperatives": 0,
-      "parallelism_count": 37,
+      "deployment_imperatives": 1,
+      "parallelism_count": 0,
       "high_level_positioning": true
     }
   },
   "deep_style_analysis": {
-    "opening_pattern": [
-      "同志们开场",
-      "直入主题"
-    ],
+    "opening_pattern": [],
     "ending_pattern": [
-      "谢谢大家结尾",
-      "号召结尾"
+      "谢谢大家结尾"
     ],
     "structure_pattern": [
-      "一是二是三是排比"
+      "第一第二序列"
     ],
     "data_usage_pattern": {
-      "exact_numbers": 3,
+      "exact_numbers": 0,
       "percentages": 2,
       "large_numbers": 0,
-      "comparisons": 0,
-      "achievements_in_quotes": 32
+      "comparisons": 2,
+      "achievements_in_quotes": 0
     },
     "narrative_perspective": {
-      "first_person_singular": 15,
-      "first_person_plural": 13,
-      "representative_voice": 3,
+      "first_person_singular": 4,
+      "first_person_plural": 12,
+      "representative_voice": 1,
       "imperative_voice": 2
     }
   },
+  "rhetoric_metrics": {
+    "paragraph_count": 19.0,
+    "paragraph_lengths": [
+      14.0,
+      10.0,
+      11.0,
+      10.0,
+      15.0,
+      89.0,
+      350.0,
+      168.0,
+      193.0,
+      321.0,
+      97.0,
+      324.0,
+      390.0,
+      353.0,
+      397.0,
+      313.0,
+      217.0,
+      118.0,
+      23.0
+    ],
+    "paragraph_length_avg": 179.6,
+    "paragraph_length_median": 168.0,
+    "paragraph_length_min": 10.0,
+    "paragraph_length_max": 397.0,
+    "substantive_paragraph_lengths": [
+      10.0,
+      11.0,
+      10.0,
+      15.0,
+      89.0,
+      350.0,
+      168.0,
+      193.0,
+      321.0,
+      97.0,
+      324.0,
+      390.0,
+      353.0,
+      397.0,
+      313.0,
+      217.0,
+      118.0
+    ],
+    "substantive_paragraph_out_of_range_count": 14.0,
+    "opening_length": 14.0,
+    "closing_sentence_count": 2.0,
+    "total_sentences": 53.0,
+    "avg_sentence_length": 64.4,
+    "rhetorical_question_count": 0.0,
+    "rhetorical_question_ratio": 0.0,
+    "exclamation_count": 3.0,
+    "exclamation_ratio": 0.0566,
+    "metaphor_count": 2.0,
+    "metaphor_ratio": 0.0377,
+    "slogan_count": 0.0,
+    "parallelism_group_count": 0.0,
+    "parallelism_ratio": 0.0,
+    "slogan_density": 0.0,
+    "four_char_phrase_count": 4.0,
+    "four_char_density": 0.0012,
+    "verifiable_fact_sentence_count": 37.0,
+    "verifiable_fact_sentence_ratio": 0.6981,
+    "wishes_count": 0.0,
+    "three_wishes_detected_rate": 0.0,
+    "common_phrases_count": 0.0,
+    "four_commons_detected_rate": 0.0,
+    "enumeration_group_count": 0.0,
+    "enumeration_max_items": 0.0,
+    "enumeration_marker_count": 0.0,
+    "quote_count": 45.0,
+    "semicolon_count": 5.0,
+    "dunhao_count": 98.0,
+    "semicolon_to_dunhao_ratio": 0.051,
+    "semicolons_per_sentence": 0.0943,
+    "proper_noun_count": 15.0,
+    "proper_noun_density": 0.0044,
+    "number_count": 15.0,
+    "number_density": 0.0044,
+    "banned_phrase_hit_count": 1.0,
+    "visible_chars": 3413.0,
+    "aggregation_policy": "各有效样本等权平均（典型单篇口径）；布尔项转为命中样本占比。"
+  },
+  "vocabulary_fingerprint": {
+    "high_freq_words": [
+      "发展",
+      "市场",
+      "提升",
+      "数字",
+      "经济",
+      "项目",
+      "安全",
+      "推动",
+      "攻坚",
+      "时代",
+      "转型",
+      "创新",
+      "实现",
+      "成本",
+      "持续",
+      "板块",
+      "深化",
+      "山西",
+      "建设",
+      "强化"
+    ],
+    "signature_phrases": [
+      "云时代",
+      "数字经济",
+      "市场拓展",
+      "高质量发展",
+      "省国资委",
+      "铜基新材",
+      "全体干部职工",
+      "十五五",
+      "始终坚持",
+      "安全生产"
+    ],
+    "term_density": 0.0056,
+    "total_words": 1967,
+    "unique_words": 657,
+    "word_document_frequency": {
+      "发展": 1,
+      "市场": 1,
+      "提升": 1,
+      "数字": 1,
+      "经济": 1,
+      "项目": 1,
+      "安全": 1,
+      "推动": 1,
+      "攻坚": 1,
+      "时代": 1,
+      "转型": 1,
+      "创新": 1,
+      "实现": 1,
+      "成本": 1,
+      "持续": 1,
+      "板块": 1,
+      "深化": 1,
+      "山西": 1,
+      "建设": 1,
+      "强化": 1
+    },
+    "signature_phrase_support": [
+      {
+        "phrase": "云时代",
+        "sample_count": 1,
+        "count": 8,
+        "mean_occurrences_per_1000_chars": 2.344
+      },
+      {
+        "phrase": "数字经济",
+        "sample_count": 1,
+        "count": 8,
+        "mean_occurrences_per_1000_chars": 2.344
+      },
+      {
+        "phrase": "市场拓展",
+        "sample_count": 1,
+        "count": 5,
+        "mean_occurrences_per_1000_chars": 1.465
+      },
+      {
+        "phrase": "高质量发展",
+        "sample_count": 1,
+        "count": 5,
+        "mean_occurrences_per_1000_chars": 1.465
+      },
+      {
+        "phrase": "省国资委",
+        "sample_count": 1,
+        "count": 4,
+        "mean_occurrences_per_1000_chars": 1.172
+      },
+      {
+        "phrase": "铜基新材",
+        "sample_count": 1,
+        "count": 4,
+        "mean_occurrences_per_1000_chars": 1.172
+      },
+      {
+        "phrase": "全体干部职工",
+        "sample_count": 1,
+        "count": 3,
+        "mean_occurrences_per_1000_chars": 0.879
+      },
+      {
+        "phrase": "十五五",
+        "sample_count": 1,
+        "count": 3,
+        "mean_occurrences_per_1000_chars": 0.879
+      },
+      {
+        "phrase": "始终坚持",
+        "sample_count": 1,
+        "count": 3,
+        "mean_occurrences_per_1000_chars": 0.879
+      },
+      {
+        "phrase": "安全生产",
+        "sample_count": 1,
+        "count": 3,
+        "mean_occurrences_per_1000_chars": 0.879
+      }
+    ],
+    "aggregation": "词频按每篇有效词数归一化后等权平均；短语按跨篇覆盖和篇内频率排序。"
+  },
+  "signature_expressions": [
+    {
+      "type": "协同型表达",
+      "pattern": "协同.{2,15}",
+      "count": 3,
+      "sample_count": 1,
+      "examples": [
+        "协同、融合赋能。各级党组织要切实扛",
+        "协同一体化，同时强化“两金”管控，",
+        "协同联动，集中优势资源攻克市场难点"
+      ],
+      "mean_occurrences_per_1000_chars": 0.879
+    },
+    {
+      "type": "方针句式",
+      "pattern": "以.{2,10}为.{2,10}[，,]",
+      "count": 3,
+      "sample_count": 1,
+      "examples": [
+        "以奋斗者为本”，",
+        "以客户为中心、以市场为导向”，",
+        "以客户需求为导向，"
+      ],
+      "mean_occurrences_per_1000_chars": 0.879
+    },
+    {
+      "type": "对仗句式",
+      "pattern": "坚持.{2,10}[，,].{2,10}",
+      "count": 2,
+      "sample_count": 1,
+      "examples": [
+        "坚持“以奋斗者为本”，既通过柔性引才汇聚高",
+        "坚持统筹发展和安全，把安全合规作为不可逾"
+      ],
+      "mean_occurrences_per_1000_chars": 0.586
+    },
+    {
+      "type": "支撑型表达",
+      "pattern": "支撑.{2,15}",
+      "count": 2,
+      "sample_count": 1,
+      "examples": [
+        "支撑战略发展的人才梯队，让各类人才",
+        "支撑。紧扣“成本、科技、市场”三个"
+      ],
+      "mean_occurrences_per_1000_chars": 0.586
+    },
+    {
+      "type": "开场/过渡语",
+      "pattern": "同志们[，,]",
+      "count": 1,
+      "sample_count": 1,
+      "examples": [
+        "同志们，"
+      ],
+      "mean_occurrences_per_1000_chars": 0.293
+    },
+    {
+      "type": "结尾语",
+      "pattern": "谢谢大家[！!]?",
+      "count": 1,
+      "sample_count": 1,
+      "examples": [
+        "谢谢大家"
+      ],
+      "mean_occurrences_per_1000_chars": 0.293
+    }
+  ],
+  "tone_profile": {
+    "dominant_tone": "亲和型",
+    "tone_scores": {
+      "强硬型": 3.809,
+      "温和型": 0.879,
+      "亲和型": 4.688,
+      "权威型": 2.344
+    },
+    "tone_score_unit": "每千非空白字符的命中次数，按有效文件等权平均",
+    "raw_marker_counts": {
+      "强硬型": 13,
+      "温和型": 3,
+      "亲和型": 16,
+      "权威型": 8
+    },
+    "mood_variation": "待分析"
+  },
   "learning_metadata": {
-    "sample_count": 5,
-    "learning_date": "2026-08-14",
-    "confidence_score": 0.95
+    "sample_count": 1,
+    "learning_date": "2026-12-22",
+    "confidence_score": 0.55,
+    "confidence_kind": "资料充分度启发值；不是风格还原准确率或统计置信概率",
+    "confidence_factors": {
+      "unique_sample_coverage": 0.2,
+      "text_adequacy": 1.0,
+      "paragraph_coverage": 1.0,
+      "cross_sample_vocabulary_support": 0.0,
+      "accepted_input_ratio": 1.0
+    },
+    "sample_unit": "去重后的有效输入文件；单文件是否恰为一篇讲话仍需人工确认",
+    "aggregation_policy": "逐文件分析；比例、均值和词频按文件等权，原始计数相加，最大值取全样本最大。",
+    "metadata_sources": {
+      "title": "argument",
+      "level": "argument",
+      "speech_type": "argument",
+      "role_tag": "argument",
+      "document_type": "argument",
+      "scene_context": "argument",
+      "organization": "argument"
+    },
+    "quality_summary": {
+      "input_file_count": 1,
+      "accepted_file_count": 1,
+      "duplicate_file_count": 0,
+      "skipped_file_count": 0,
+      "possible_compilation_count": 0,
+      "total_characters": 3413,
+      "total_paragraphs": 19,
+      "min_sample_chars": 100
+    },
+    "reading_summary": [
+      {
+        "file_path": "20260119在2025年度生产经营调度会上的讲话-阳董.txt",
+        "status": "accepted",
+        "warnings": [],
+        "source_paragraph_count": 19,
+        "removed_paragraph_count": 0,
+        "table_count": 0,
+        "paragraph_source": "blank_lines",
+        "char_count": 3413,
+        "paragraph_count": 19,
+        "sentence_count": 53,
+        "possible_compilation": false,
+        "feature_summary": {
+          "high_freq_words": [
+            "发展",
+            "市场",
+            "提升",
+            "经济",
+            "数字",
+            "项目",
+            "时代",
+            "转型",
+            "攻坚",
+            "推动"
+          ],
+          "avg_sentence_length": 64.4,
+          "avg_paragraph_length": 179.6,
+          "dominant_tone": "亲和型",
+          "opening_pattern": [],
+          "ending_pattern": [
+            "谢谢大家结尾"
+          ],
+          "structure_pattern": [
+            "第一第二序列"
+          ]
+        }
+      }
+    ]
   }
 }

@@ -16,6 +16,13 @@ import re
 from pathlib import Path
 from collections import Counter, defaultdict
 
+try:
+    from .rhetoric_metrics import analyze_rhetoric_metrics
+    from .rhetoric_metrics import is_unsuitable_material_expression
+except ImportError:
+    from rhetoric_metrics import analyze_rhetoric_metrics
+    from rhetoric_metrics import is_unsuitable_material_expression
+
 # 技能根目录
 SKILL_ROOT = Path(__file__).parent.parent
 STYLE_DIR = SKILL_ROOT / "references" / "style_profiles"
@@ -86,6 +93,7 @@ class StyleExtractor:
     
     def __init__(self):
         self.jinju_freq = Counter()
+        self.style_mode = "speech"
         self.tone_freq = defaultdict(Counter)
         self.sentence_lengths = []
         self.paragraph_lengths = []
@@ -93,19 +101,22 @@ class StyleExtractor:
         self.structure_preference = None
         self.closing_style = None
         self.vocab_richness = set()
+        self.rhetoric_metrics = {}
         
-    def analyze(self, speech_texts):
+    def analyze(self, speech_texts, material=False):
         """
         分析一篇或多篇讲话稿，提取风格指纹
         
         Args:
             speech_texts: 字符串或字符串列表（多篇讲话稿合并分析）
+            material: 是否按材料型谈参的受控语境标注指纹
             
         Returns:
             dict: 风格指纹数据
         """
         if isinstance(speech_texts, str):
             speech_texts = [speech_texts]
+        self.style_mode = "material" if material else "speech"
         
         all_text = '\n\n'.join(speech_texts)
         paragraphs = [p.strip() for p in all_text.split('\n\n') if p.strip()]
@@ -133,12 +144,20 @@ class StyleExtractor:
         
         # 8. 词汇丰富度
         self._analyze_vocabulary(all_text)
+        # 9. v1.7.0：材料型签约致辞/谈参所需的可比较文体指标
+        self.rhetoric_metrics = analyze_rhetoric_metrics(all_text)
         
         return self._build_fingerprint()
     
     def _analyze_jinju(self, text):
-        """分析金句/四字格使用频率"""
+        """分析可参考的短语；禁止把高风险套话学成扩写金句目标。
+
+        这些表达仍会进入原始修辞指标供审计，但不会进入可供扩写注入的
+        “标志性短语”候选，即使调用方尚未显式声明 material 模式也一样。
+        """
         for pattern in self.JINJU_PATTERNS:
+            if is_unsuitable_material_expression(pattern):
+                continue
             count = len(re.findall(pattern, text))
             if count > 0:
                 self.jinju_freq[pattern] += count
@@ -239,6 +258,7 @@ class StyleExtractor:
         
         fingerprint = {
             'version': '1.1.0',
+            'style_mode': self.style_mode,
             'extraction_method': 'dynamic_analysis',
             'analysis_samples': len(self.sentence_lengths) > 0,
             'jinju_frequency': dict(self.jinju_freq.most_common(10)),
@@ -259,6 +279,7 @@ class StyleExtractor:
             'structure_preference': self.structure_preference,
             'closing_style': self.closing_style,
             'vocab_richness': len(self.vocab_richness),
+            'rhetoric_metrics': self.rhetoric_metrics,
         }
         
         return fingerprint
@@ -312,12 +333,23 @@ class StyleExtractor:
             jinju_lines = ["- [未检测到标志性金句，可能样本不足]"]
         
         # 构建Markdown内容
+        is_material = fingerprint.get('style_mode') == 'material'
+        scope_line = (
+            "材料型签约致辞/谈参（受控参考，仅用于事实与节奏对照）"
+            if is_material else "所有讲话类型，作为动态风格参考"
+        )
+        jinju_heading = (
+            "受控表达参考（高风险套话已从学习目标中排除）"
+            if is_material else "可参考的标志性短语"
+        )
+        jinju_block = "\n".join(jinju_lines)
         md_content = f"""# 风格指纹：{leader_name}（动态提取）
 
 > 提取方式：动态分析（StyleExtractor v1.1.0）
+> 文体模式：{'材料型谈参（material）' if is_material else '讲话/致辞（speech）'}
 > 角色定位：待用户确认
 > 置信度：中（基于自动分析，建议人工复核后使用）
-> 适用场景：所有讲话类型，作为动态风格参考
+> 适用场景：{scope_line}
 
 ## 人机分工标注
 
@@ -354,8 +386,8 @@ class StyleExtractor:
             md_content += f"| {tone_desc.get(tone, tone)} | {score} | {'★' * min(score, 5)} |\n"
         
         md_content += f"""
-### 2. 标志性金句（高频四字格）
-{"\n".join(jinju_lines)}
+### 2. {jinju_heading}
+{jinju_block}
 
 ### 3. 句式特征
 - **平均句长**: {fingerprint['sentence_stats']['avg_length']}字
@@ -364,7 +396,16 @@ class StyleExtractor:
 - **开场风格**: {"\"同志们：\"开场" if fingerprint['opening_style'] == 'comrades' else "\"各位领导\"开场" if fingerprint['opening_style'] == 'formal_leaders' else "谦逊开场（很荣幸/很高兴）" if fingerprint['opening_style'] == 'grateful' else "直接进入主题"}
 - **结尾风格**: {"感谢式（谢谢大家）" if fingerprint['closing_style'] == 'grateful' else "祝愿式（祝...）" if fingerprint['closing_style'] == 'blessing' else "指令式（落实/执行）" if fingerprint['closing_style'] == 'directive' else "中性结尾"}
 
-### 4. 与通用风格的差异
+### 4. 材料型可量化文体指标（v1.7.0）
+- **引号/引文数**: {(fingerprint.get('rhetoric_metrics') or {}).get('quote_count', 0)}
+- **分号/顿号比**: {(fingerprint.get('rhetoric_metrics') or {}).get('semicolon_count', 0)}/{(fingerprint.get('rhetoric_metrics') or {}).get('dunhao_count', 0)} = {(fingerprint.get('rhetoric_metrics') or {}).get('semicolon_to_dunhao_ratio', 0)}
+- **专名密度 / 数字密度**: {(fingerprint.get('rhetoric_metrics') or {}).get('proper_noun_density', 0)} / {(fingerprint.get('rhetoric_metrics') or {}).get('number_density', 0)}
+- **“一是/二是/三是”枚举组数 / 最大项数**: {(fingerprint.get('rhetoric_metrics') or {}).get('enumeration_group_count', 0)} / {(fingerprint.get('rhetoric_metrics') or {}).get('enumeration_max_items', 0)}
+- **段落数 / 段长中位数**: {(fingerprint.get('rhetoric_metrics') or {}).get('paragraph_count', 0)} / {(fingerprint.get('rhetoric_metrics') or {}).get('paragraph_length_median', 0)}
+- **口号密度 / 四字格密度**: {(fingerprint.get('rhetoric_metrics') or {}).get('slogan_density', 0)} / {(fingerprint.get('rhetoric_metrics') or {}).get('four_char_density', 0)}
+- **可核查事实句占比（启发式）**: {(fingerprint.get('rhetoric_metrics') or {}).get('verifiable_fact_sentence_ratio', 0)}
+
+### 5. 与通用风格的差异
 [待人工补充：与山西云时代通用风格相比，该领导有何独特表达习惯？]
 
 ## 使用提示
@@ -399,7 +440,7 @@ class StyleExtractor:
             return safe or "unknown"
 
 
-def extract_style_from_files(file_paths, leader_name="未命名领导"):
+def extract_style_from_files(file_paths, leader_name="未命名领导", material=False):
     """
     从文件列表中提取风格指纹（v1.4.4+支持目录输入）
     
@@ -459,8 +500,18 @@ def extract_style_from_files(file_paths, leader_name="未命名领导"):
         raise ValueError("没有成功读取任何讲话稿文本")
     
     extractor = StyleExtractor()
-    fingerprint = extractor.analyze(texts)
+    fingerprint = extractor.analyze(texts, material=material)
     output_path = extractor.generate_profile_md(fingerprint, leader_name)
+    # Keep machine-readable metadata next to dynamically extracted profiles.
+    # The Markdown is for people; a later invocation with only ``--style``
+    # needs the structured ``style_mode`` to enforce the material guard.
+    # Write this sidecar only for dynamic extraction so the bundled presets
+    # remain single-source and unchanged.
+    if material:
+        output_path = Path(output_path)
+        output_path.with_suffix(".json").write_text(
+            json.dumps(fingerprint, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
     
     return fingerprint, output_path
 

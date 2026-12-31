@@ -1,234 +1,550 @@
 {
   "leader_name": "领导B",
-  "title": "某单位党委书记",
-  "level": "company_leader",
-  "speech_type": "host_script",
+  "title": "党委书记、董事长",
+  "level": "group_leader",
+  "speech_type": "host_speech",
   "role_tag": "会议主持人",
   "document_type": "主持词",
-  "scene_context": "多场景会议主持",
-  "vocabulary_fingerprint": {
-    "high_freq_words": [
-      "安全",
-      "生产",
-      "精神",
-      "议程",
-      "活动",
-      "集团公司",
-      "部署",
-      "下面",
-      "今天",
-      "发言",
-      "党建",
-      "传达",
-      "劳模",
-      "完毕",
-      "主要",
-      "年度",
-      "表彰",
-      "负责人",
-      "刚才",
-      "基层"
-    ],
-    "signature_phrases": [
-      "安全生产月",
-      "生产月活动",
-      "安全生产月活动"
-    ],
-    "term_density": 0.0039,
-    "total_words": 2565,
-    "unique_words": 607
-  },
+  "scene_context": "党委理论学习中心组（扩大）读书班",
+  "organization": "山西云时代技术有限公司",
+  "style_mode": "speech",
   "sentence_features": {
-    "avg_sentence_length": 24.0,
-    "max_sentence_length": 115,
+    "avg_sentence_length": 58.4,
+    "max_sentence_length": 210,
     "parallelism_ratio": 0.0,
     "rhetorical_question_ratio": 0.0,
-    "exclamation_ratio": 0.0,
-    "long_sentence_ratio": 0.0169,
-    "total_sentences": 178
+    "exclamation_ratio": 0.0833,
+    "long_sentence_ratio": 0.2667,
+    "total_sentences": 60,
+    "quote_count": 15,
+    "semicolon_count": 0,
+    "dunhao_count": 124,
+    "semicolon_to_dunhao_ratio": 0.0,
+    "proper_noun_density": 0.0049,
+    "number_density": 0.0029,
+    "enumeration_group_count": 0.0,
+    "enumeration_max_items": 0.0,
+    "verifiable_fact_sentence_ratio": 0.4167
   },
   "paragraph_features": {
-    "avg_paragraph_length": 904.2,
-    "max_paragraph_length": 950,
+    "avg_paragraph_length": 87.5,
+    "max_paragraph_length": 255,
     "heading_patterns": {
-      "level1": 0,
+      "level1": 3,
       "level2": 0,
-      "level3": 0,
+      "level3": 3,
       "level4": 0
     },
     "argument_evidence_conclusion_ratio": [
-      0.03,
-      0.94,
-      0.03
+      0.44,
+      0.11,
+      0.44
     ],
-    "total_paragraphs": 5
+    "total_paragraphs": 40,
+    "paragraph_count": 40,
+    "median_paragraph_length": 28.5,
+    "paragraph_length_median": 28.5
   },
   "rhetoric_style": {
-    "antithesis_ratio": 0.0225,
-    "metaphor_ratio": 0.1798,
-    "numerical_summary": [
-      "二",
-      "五",
-      "三",
-      "四",
-      "一"
-    ],
+    "antithesis_ratio": 0.2333,
+    "metaphor_ratio": 0.0167,
+    "numerical_summary": [],
     "golden_sentence_templates": [
-      "以这次表彰为契机，在全公司开",
-      "以先进为榜样，对标先进、",
-      "以此次签约为契机，进一步压实",
-      "以牺牲安全为代价\"的重要指示",
-      "锚定目标抓落实。各单位要对",
-      "锚定目标抓落实、健全机制抓",
-      "锚定目标抓整改。对今天查摆",
-      "推动基层党建工作再上新台阶",
-      "措，推动各项工作再上新台阶",
-      "为推动高质量发展再立新功。"
-    ]
+      "一、思想认识再提高，推动学习教",
+      "三、成果转化再深化，以实干担当",
+      "以此次读书班为契机，把学习成果",
+      "以此次读书班为契机，进一步统一",
+      "以此次读书班为新的起点，坚决摒",
+      "工作落地见效，我再强调三点意见：",
+      "让我们再次以热烈的掌声，"
+    ],
+    "parallelism_ratio": 0.0,
+    "slogan_density": 0.0667,
+    "four_char_density": 0.0014,
+    "quote_count": 15,
+    "semicolon_count": 0,
+    "dunhao_count": 124,
+    "semicolon_to_dunhao_ratio": 0.0,
+    "proper_noun_density": 0.0049,
+    "number_density": 0.0029,
+    "enumeration_group_count": 0.0,
+    "enumeration_max_items": 0.0,
+    "wishes_count": 0,
+    "three_wishes_detected": false,
+    "common_phrases_count": 1,
+    "four_commons_detected": false,
+    "verifiable_fact_sentence_ratio": 0.4167
   },
   "data_style": {
-    "data_density": 0.0281,
+    "data_density": 0.0333,
     "data_presentation": "对比型",
-    "data_count": 5
+    "data_count": 2
   },
   "political_density": {
-    "central_spirit_ratio": 0.002,
-    "group_strategy_ratio": 0.0,
-    "political_mention_count": 3,
-    "strategic_mention_count": 0
+    "central_spirit_ratio": 0.0053,
+    "group_strategy_ratio": 0.0011,
+    "political_mention_count": 6,
+    "strategic_mention_count": 1
   },
-  "tone_profile": {
-    "dominant_tone": "权威型",
-    "tone_scores": {
-      "强硬型": 11,
-      "温和型": 2,
-      "亲和型": 19,
-      "权威型": 38
+  "role_specific_features": {
+    "host_features": {
+      "agenda_transitions": 0,
+      "welcome_phrases": 5,
+      "summary_points": 0,
+      "meeting_control_language": true
+    }
+  },
+  "deep_style_analysis": {
+    "opening_pattern": [],
+    "ending_pattern": [
+      "散会指令"
+    ],
+    "structure_pattern": [
+      "一二三级标题",
+      "一是二是三是排比"
+    ],
+    "data_usage_pattern": {
+      "exact_numbers": 2,
+      "percentages": 0,
+      "large_numbers": 0,
+      "comparisons": 0,
+      "achievements_in_quotes": 0
     },
-    "mood_variation": "待分析"
+    "narrative_perspective": {
+      "first_person_singular": 5,
+      "first_person_plural": 20,
+      "representative_voice": 0,
+      "imperative_voice": 2
+    }
+  },
+  "rhetoric_metrics": {
+    "paragraph_count": 40.0,
+    "paragraph_lengths": [
+      18.0,
+      14.0,
+      6.0,
+      10.0,
+      12.0,
+      4.0,
+      104.0,
+      135.0,
+      156.0,
+      29.0,
+      23.0,
+      226.0,
+      28.0,
+      34.0,
+      18.0,
+      14.0,
+      11.0,
+      10.0,
+      12.0,
+      4.0,
+      172.0,
+      23.0,
+      49.0,
+      23.0,
+      168.0,
+      154.0,
+      25.0,
+      206.0,
+      250.0,
+      23.0,
+      117.0,
+      165.0,
+      208.0,
+      203.0,
+      21.0,
+      148.0,
+      255.0,
+      210.0,
+      187.0,
+      27.0
+    ],
+    "paragraph_length_avg": 87.5,
+    "paragraph_length_median": 28.5,
+    "paragraph_length_min": 4.0,
+    "paragraph_length_max": 255.0,
+    "substantive_paragraph_lengths": [
+      14.0,
+      6.0,
+      10.0,
+      12.0,
+      4.0,
+      104.0,
+      135.0,
+      156.0,
+      29.0,
+      23.0,
+      226.0,
+      28.0,
+      34.0,
+      18.0,
+      14.0,
+      11.0,
+      10.0,
+      12.0,
+      4.0,
+      172.0,
+      23.0,
+      49.0,
+      23.0,
+      168.0,
+      154.0,
+      25.0,
+      206.0,
+      250.0,
+      23.0,
+      117.0,
+      165.0,
+      208.0,
+      203.0,
+      21.0,
+      148.0,
+      255.0,
+      210.0,
+      187.0
+    ],
+    "substantive_paragraph_out_of_range_count": 24.0,
+    "opening_length": 18.0,
+    "closing_sentence_count": 1.0,
+    "total_sentences": 60.0,
+    "avg_sentence_length": 58.4,
+    "rhetorical_question_count": 0.0,
+    "rhetorical_question_ratio": 0.0,
+    "exclamation_count": 5.0,
+    "exclamation_ratio": 0.0833,
+    "metaphor_count": 1.0,
+    "metaphor_ratio": 0.0167,
+    "slogan_count": 4.0,
+    "parallelism_group_count": 0.0,
+    "parallelism_ratio": 0.0,
+    "slogan_density": 0.0667,
+    "four_char_phrase_count": 5.0,
+    "four_char_density": 0.0014,
+    "verifiable_fact_sentence_count": 25.0,
+    "verifiable_fact_sentence_ratio": 0.4167,
+    "wishes_count": 0.0,
+    "three_wishes_detected_rate": 0.0,
+    "common_phrases_count": 1.0,
+    "four_commons_detected_rate": 0.0,
+    "enumeration_group_count": 0.0,
+    "enumeration_max_items": 0.0,
+    "enumeration_marker_count": 5.0,
+    "quote_count": 15.0,
+    "semicolon_count": 0.0,
+    "dunhao_count": 124.0,
+    "semicolon_to_dunhao_ratio": 0.0,
+    "semicolons_per_sentence": 0.0,
+    "proper_noun_count": 17.0,
+    "proper_noun_density": 0.0049,
+    "number_count": 10.0,
+    "number_density": 0.0029,
+    "banned_phrase_hit_count": 4.0,
+    "visible_chars": 3502.0,
+    "aggregation_policy": "各有效样本等权平均（典型单篇口径）；布尔项转为命中样本占比。"
+  },
+  "vocabulary_fingerprint": {
+    "high_freq_words": [
+      "学习",
+      "政绩观",
+      "正确",
+      "发展",
+      "践行",
+      "读书班",
+      "树立",
+      "教育",
+      "推动",
+      "结合",
+      "专题",
+      "思想",
+      "政绩",
+      "习近平",
+      "山西",
+      "任务",
+      "切实",
+      "坚持",
+      "实践",
+      "数字"
+    ],
+    "signature_phrases": [
+      "正确政绩观",
+      "践行正确",
+      "践行正确政绩观",
+      "学习教育",
+      "高质量发展",
+      "专题辅导",
+      "习近平总书记",
+      "政绩观学习",
+      "政绩观学习教育",
+      "正确政绩观学习"
+    ],
+    "term_density": 0.0086,
+    "total_words": 2088,
+    "unique_words": 565,
+    "word_document_frequency": {
+      "学习": 1,
+      "政绩观": 1,
+      "正确": 1,
+      "发展": 1,
+      "践行": 1,
+      "读书班": 1,
+      "树立": 1,
+      "教育": 1,
+      "推动": 1,
+      "结合": 1,
+      "专题": 1,
+      "思想": 1,
+      "政绩": 1,
+      "习近平": 1,
+      "山西": 1,
+      "任务": 1,
+      "切实": 1,
+      "坚持": 1,
+      "实践": 1,
+      "数字": 1
+    },
+    "signature_phrase_support": [
+      {
+        "phrase": "正确政绩观",
+        "sample_count": 1,
+        "count": 22,
+        "mean_occurrences_per_1000_chars": 6.2821
+      },
+      {
+        "phrase": "践行正确",
+        "sample_count": 1,
+        "count": 15,
+        "mean_occurrences_per_1000_chars": 4.2833
+      },
+      {
+        "phrase": "践行正确政绩观",
+        "sample_count": 1,
+        "count": 15,
+        "mean_occurrences_per_1000_chars": 4.2833
+      },
+      {
+        "phrase": "学习教育",
+        "sample_count": 1,
+        "count": 10,
+        "mean_occurrences_per_1000_chars": 2.8555
+      },
+      {
+        "phrase": "高质量发展",
+        "sample_count": 1,
+        "count": 6,
+        "mean_occurrences_per_1000_chars": 1.7133
+      },
+      {
+        "phrase": "专题辅导",
+        "sample_count": 1,
+        "count": 5,
+        "mean_occurrences_per_1000_chars": 1.4278
+      },
+      {
+        "phrase": "习近平总书记",
+        "sample_count": 1,
+        "count": 5,
+        "mean_occurrences_per_1000_chars": 1.4278
+      },
+      {
+        "phrase": "政绩观学习",
+        "sample_count": 1,
+        "count": 5,
+        "mean_occurrences_per_1000_chars": 1.4278
+      },
+      {
+        "phrase": "政绩观学习教育",
+        "sample_count": 1,
+        "count": 5,
+        "mean_occurrences_per_1000_chars": 1.4278
+      },
+      {
+        "phrase": "正确政绩观学习",
+        "sample_count": 1,
+        "count": 5,
+        "mean_occurrences_per_1000_chars": 1.4278
+      }
+    ],
+    "aggregation": "词频按每篇有效词数归一化后等权平均；短语按跨篇覆盖和篇内频率排序。"
   },
   "signature_expressions": [
     {
+      "type": "对仗句式",
+      "pattern": "坚持.{2,10}[，,].{2,10}",
+      "count": 3,
+      "sample_count": 1,
+      "examples": [
+        "坚持学、查、改一体推进，切实把政绩观偏差问题",
+        "坚持学用结合、知行合一，把开展学习教育同深入",
+        "坚持实事求是、与时俱进，在业务布局、部门机构"
+      ],
+      "mean_occurrences_per_1000_chars": 0.8567
+    },
+    {
       "type": "开场/过渡语",
       "pattern": "同志们[，,]",
-      "count": 4,
+      "count": 3,
+      "sample_count": 1,
       "examples": [
         "同志们，"
-      ]
-    },
-    {
-      "type": "排比结构-一是",
-      "pattern": "一是.{5,30}[。；]",
-      "count": 5,
-      "examples": [
-        "一是传达集团公司年度工作会议精神；二是作年度工作报告；",
-        "一是传达集团公司党建工作座谈会精神；二是部分单位交流发言；",
-        "一是传达集团公司安全生产月活动方案；"
-      ]
-    },
-    {
-      "type": "排比结构-二是",
-      "pattern": "二是.{5,30}[。；]",
-      "count": 5,
-      "examples": [
-        "二是颁奖；三是劳模代表发言。",
-        "二是班子作对照检查；",
-        "二是部署公司安全生产月活动安排；三是签订安全生产承诺书。"
-      ]
-    },
-    {
-      "type": "排比结构-三是",
-      "pattern": "三是.{5,30}[。；]",
-      "count": 6,
-      "examples": [
-        "三是作风建设成效显著，形式主义、官僚主义问题得到有效遏制。",
-        "三是表彰先进集体和先进个人；四是签订明年目标责任书。",
-        "三是班子成员逐一作个人对照检查，开展批评和自我批评；"
-      ]
-    },
-    {
-      "type": "排比结构-四是",
-      "pattern": "四是.{5,30}[。；]",
-      "count": 2,
-      "examples": [
-        "四是签订明年目标责任书。",
-        "四是到会指导同志点评讲话。"
-      ]
-    },
-    {
-      "type": "要求结构",
-      "pattern": "(一要|二要|三要).{5,30}",
-      "count": 15,
-      "examples": [
-        "三要",
-        "一要",
-        "二要"
-      ]
+      ],
+      "mean_occurrences_per_1000_chars": 0.8567
     },
     {
       "type": "方针句式",
       "pattern": "以.{2,10}为.{2,10}[，,]",
-      "count": 4,
+      "count": 3,
+      "sample_count": 1,
       "examples": [
-        "以这次表彰为契机，",
-        "以此次签约为契机，",
-        "以先进为榜样，"
-      ]
+        "以此次读书班为新的起点，",
+        "以此次读书班为契机，"
+      ],
+      "mean_occurrences_per_1000_chars": 0.8567
+    },
+    {
+      "type": "号召语",
+      "pattern": "让我们.{2,15}",
+      "count": 2,
+      "sample_count": 1,
+      "examples": [
+        "让我们以热烈的掌声，欢迎贾龙阳老师为",
+        "让我们再次以热烈的掌声，感谢贾老师的"
+      ],
+      "mean_occurrences_per_1000_chars": 0.5711
     },
     {
       "type": "参与型表达",
       "pattern": "参与.{2,15}",
       "count": 1,
+      "sample_count": 1,
       "examples": [
-        "参与的良好氛围。"
-      ]
+        "参与编写国家级学术专著2部，发表学"
+      ],
+      "mean_occurrences_per_1000_chars": 0.2856
     },
     {
-      "type": "号召语",
-      "pattern": "让我们.{2,15}",
-      "count": 3,
+      "type": "排比结构-一是",
+      "pattern": "一是.{5,30}[。；]",
+      "count": 1,
+      "sample_count": 1,
       "examples": [
-        "让我们以热烈的掌声，向受表彰的先进集",
-        "让我们以更加坚定的信心、更加务实的作",
-        "让我们再次以热烈的掌声，向受表彰的先"
-      ]
+        "一是聚焦政治标尺查偏差。"
+      ],
+      "mean_occurrences_per_1000_chars": 0.2856
+    },
+    {
+      "type": "排比结构-三是",
+      "pattern": "三是.{5,30}[。；]",
+      "count": 1,
+      "sample_count": 1,
+      "examples": [
+        "三是聚焦实干实效查不足。"
+      ],
+      "mean_occurrences_per_1000_chars": 0.2856
+    },
+    {
+      "type": "排比结构-二是",
+      "pattern": "二是.{5,30}[。；]",
+      "count": 1,
+      "sample_count": 1,
+      "examples": [
+        "二是聚焦服务宗旨查短板。"
+      ],
+      "mean_occurrences_per_1000_chars": 0.2856
     }
   ],
-  "role_specific_features": {
-    "host_features": {
-      "agenda_transitions": 0,
-      "welcome_phrases": 10,
-      "summary_points": 15,
-      "meeting_control_language": true
-    }
-  },
-  "deep_style_analysis": {
-    "opening_pattern": [
-      "同志们开场"
-    ],
-    "ending_pattern": [
-      "散会指令"
-    ],
-    "structure_pattern": [
-      "一是二是三是排比"
-    ],
-    "data_usage_pattern": {
-      "exact_numbers": 12,
-      "percentages": 0,
-      "large_numbers": 0,
-      "comparisons": 0,
-      "achievements_in_quotes": 10
+  "tone_profile": {
+    "dominant_tone": "亲和型",
+    "tone_scores": {
+      "强硬型": 0.5711,
+      "温和型": 1.1422,
+      "亲和型": 7.9954,
+      "权威型": 2.8555
     },
-    "narrative_perspective": {
-      "first_person_singular": 8,
-      "first_person_plural": 10,
-      "representative_voice": 2,
-      "imperative_voice": 2
-    }
+    "tone_score_unit": "每千非空白字符的命中次数，按有效文件等权平均",
+    "raw_marker_counts": {
+      "强硬型": 2,
+      "温和型": 4,
+      "亲和型": 28,
+      "权威型": 10
+    },
+    "mood_variation": "待分析"
   },
   "learning_metadata": {
-    "sample_count": 5,
-    "learning_date": "2026-08-14",
-    "confidence_score": 0.95
+    "sample_count": 1,
+    "learning_date": "2026-12-22",
+    "confidence_score": 0.55,
+    "confidence_kind": "资料充分度启发值；不是风格还原准确率或统计置信概率",
+    "confidence_factors": {
+      "unique_sample_coverage": 0.2,
+      "text_adequacy": 1.0,
+      "paragraph_coverage": 1.0,
+      "cross_sample_vocabulary_support": 0.0,
+      "accepted_input_ratio": 1.0
+    },
+    "sample_unit": "去重后的有效输入文件；单文件是否恰为一篇讲话仍需人工确认",
+    "aggregation_policy": "逐文件分析；比例、均值和词频按文件等权，原始计数相加，最大值取全样本最大。",
+    "metadata_sources": {
+      "title": "argument",
+      "level": "argument",
+      "speech_type": "argument",
+      "role_tag": "argument",
+      "document_type": "argument",
+      "scene_context": "argument",
+      "organization": "argument"
+    },
+    "quality_summary": {
+      "input_file_count": 1,
+      "accepted_file_count": 1,
+      "duplicate_file_count": 0,
+      "skipped_file_count": 0,
+      "possible_compilation_count": 1,
+      "total_characters": 3502,
+      "total_paragraphs": 40,
+      "min_sample_chars": 100
+    },
+    "reading_summary": [
+      {
+        "file_path": "20260328阳书记在树立和践行正确政绩观学习教育读书班上的主持词+结业讲话.txt",
+        "status": "accepted",
+        "warnings": [
+          "可能是多篇汇编；当前按一个文件计样本，需人工拆分后重新学习。"
+        ],
+        "source_paragraph_count": 40,
+        "removed_paragraph_count": 0,
+        "table_count": 0,
+        "paragraph_source": "blank_lines",
+        "char_count": 3502,
+        "paragraph_count": 40,
+        "sentence_count": 60,
+        "possible_compilation": true,
+        "feature_summary": {
+          "high_freq_words": [
+            "学习",
+            "政绩观",
+            "正确",
+            "发展",
+            "践行",
+            "读书班",
+            "树立",
+            "教育",
+            "结合",
+            "推动"
+          ],
+          "avg_sentence_length": 58.4,
+          "avg_paragraph_length": 87.5,
+          "dominant_tone": "亲和型",
+          "opening_pattern": [],
+          "ending_pattern": [
+            "散会指令"
+          ],
+          "structure_pattern": [
+            "一二三级标题",
+            "一是二是三是排比"
+          ]
+        }
+      }
+    ]
   }
 }

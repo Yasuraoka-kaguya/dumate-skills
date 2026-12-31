@@ -1,12 +1,14 @@
 # -*- coding: utf-8 -*-
-"""
-全量16功能点测试脚本 - v1.2.0
-测试范围: A1-A3, B1-B3, C1-C4, D1-D2, E1-E2, F1-F2
+"""全量 16 功能点兼容性冒烟测试（v1.2 历史脚本，已移除平台绑定）。
+
+测试范围: A1-A3, B1-B3, C1-C4, D1-D2, E1-E2, F1-F2。
+断言跟随当前技能包：默认行业口径已从旧姓名模板迁至 yunc；临时产物写入系统临时目录。
 """
 
 import sys
 import os
 import json
+import tempfile
 from pathlib import Path
 
 SKILL_ROOT = Path(__file__).parent.parent
@@ -57,12 +59,12 @@ except Exception as e:
 # ===== B1: 预置风格模板 =====
 try:
     style_dir = SKILL_ROOT / "references" / "style_profiles"
-    styles = list(style_dir.glob("*.md"))
+    styles = [p for p in style_dir.iterdir() if p.is_file() and p.suffix in {'.md', '.json'}]
     style_names = [s.stem for s in styles if not s.stem.endswith("_extracted")]
-    expected = ['generic', 'qiaohui', 'changan', 'yangwenjun', 'liujian']
-    found = [s for s in expected if s in style_names]
-    test_case("B1", "预置风格模板", "PASS" if len(found) >= 5 else "FAIL",
-              f"found {len(found)}/5: {found}")
+    expected = ['generic', 'sxysd', '阳军_profile', '戎劲光_profile', '签约谈参_profile']
+    missing = [s for s in expected if s not in style_names]
+    test_case("B1", "预置风格模板", "PASS" if not missing and len(style_names) >= 5 else "FAIL",
+              f"available={style_names}; missing={missing}")
 except Exception as e:
     test_case("B1", "预置风格模板", "FAIL", str(e))
 
@@ -144,7 +146,7 @@ except Exception as e:
 try:
     from docx_formatter import format_speech_to_docx
     test_md = "# 测试标题\n\n正文段落。\n\n**金句加粗**"
-    output_path = "/tmp/test_d1.docx"
+    output_path = str(Path(tempfile.gettempdir()) / "speech_expander_v120_test_d1.docx")
     format_speech_to_docx(title="测试标题", speaker="测试人", date="2026-08-12", content=test_md, output_path=output_path)
     exists = Path(output_path).exists()
     test_case("D1", "Word排版", "PASS" if exists else "FAIL",
@@ -224,7 +226,7 @@ print(f"通过率: {pass_count/total*100:.1f}%")
 print("=" * 60)
 
 # 输出JSON报告
-report_path = "/tmp/v120_test_report.json"
+report_path = str(Path(tempfile.gettempdir()) / "speech_expander_v120_test_report.json")
 with open(report_path, 'w', encoding='utf-8') as f:
     json.dump({"version": "1.2.0", "total": total, "pass": pass_count, "fail": fail_count, "results": results}, f, ensure_ascii=False, indent=2)
 print(f"\n详细报告: {report_path}")

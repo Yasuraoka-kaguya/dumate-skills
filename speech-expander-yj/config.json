@@ -1,7 +1,7 @@
 {
   "_comment": "【本地配置】凭证只填在这里，不要提交。模板见 config.example.json；环境变量优先级更高。",
   "_warning": "使用前请填写以下配置项，或设置对应的环境变量（环境变量优先级高于本文件）",
-  "_version": "1.6.0-yj",
+  "_version": "1.7.0-yj",
   "_quick_start": "1. 需要改模板时对照 config.example.json 2. 填写需要的配置项 3. provider 支持 baidu / whisper / tesseract / frame_only",
 
   "speech": {
@@ -33,9 +33,11 @@
   },
 
   "style": {
-    "_description": "风格preset设置",
-    "default_preset": "戎劲光",
-    "custom_presets_dir": ""
+    "_description": "风格preset设置。sxysd/yunc 都指向山西云时代行业 preset；mode=speech 用于一般讲话/汇报，mode=material 用于材料型谈参（address_material 自动强制 material）。",
+    "default_preset": "yunc",
+    "custom_presets_dir": "",
+    "mode": "speech",
+    "strict_metrics": true
   },
 
   "formatting": {
@@ -58,7 +60,7 @@
     "_priority": "环境变量优先级高于本配置文件",
     "_speech": "SPEECH_PROVIDER / SPEECH_API_KEY / SPEECH_SECRET_KEY / WHISPER_API_KEY / WHISPER_MODEL",
     "_ocr": "OCR_PROVIDER / OCR_API_KEY / OCR_SECRET_KEY / TESSERACT_CMD / TESSERACT_LANG",
-    "_style": "STYLE_DEFAULT_PRESET",
+    "_style": "STYLE_DEFAULT_PRESET / STYLE_MODE / STYLE_STRICT_METRICS",
     "_backward_compat": "BAIDU_SPEECH_API_KEY / BAIDU_SPEECH_SECRET_KEY / BAIDU_OCR_API_KEY / BAIDU_OCR_SECRET_KEY（向后兼容v1.2.0）"
   }
 }

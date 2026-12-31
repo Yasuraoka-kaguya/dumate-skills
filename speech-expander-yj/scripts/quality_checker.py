@@ -18,7 +18,19 @@ import sys
 import json
 import argparse
 import re
+import copy
 from pathlib import Path
+
+try:
+    from .rhetoric_metrics import (
+        MATERIAL_STYLE, analyze_rhetoric_metrics, material_metric_violations,
+        summarize_rhetoric_metrics,
+    )
+except ImportError:
+    from rhetoric_metrics import (  # type: ignore
+        MATERIAL_STYLE, analyze_rhetoric_metrics, material_metric_violations,
+        summarize_rhetoric_metrics,
+    )
 
 try:
     from docx import Document
@@ -216,10 +228,62 @@ def read_docx(filepath):
     return paragraphs
 
 
-def check_structure(paragraphs, rules):
+def _is_material_profile(style_profile=None, style_mode=None):
+    """统一判断材料型，避免 QC / humanizer / resolver 各自解释。"""
+    if style_mode in ("material", MATERIAL_STYLE):
+        return True
+    if style_mode == "speech":
+        return False
+    p = style_profile or {}
+    if p.get("style_mode") in ("material", MATERIAL_STYLE):
+        return True
+    return any(k in str(p.get("speech_type") or "") for k in ("签约致辞", "谈参", "签约谈参", "材料型"))
+
+
+def material_structure_rules(rules):
+    """签约致辞按文体拆规则：不考工作回顾/问题剖析/号召式结尾。"""
+    material = copy.deepcopy(rules)
+    for inapplicable in ("has_review", "has_problems"):
+        material.pop(inapplicable, None)
+    if "has_opening" in material:
+        material["has_opening"]["description"] = "开场是否为称呼+仪式名+一句致谢（≤80字由修辞硬指标/文体校验约束）"
+        material["has_opening"]["patterns"] = [
+            r"尊敬的.{0,50}(?:领导|来宾|嘉宾|各位|同志)",
+            r"各位(?:领导|来宾|嘉宾|同志)", r"大家(?:上午|下午|晚上)好",
+        ]
+    if "has_deployment" in material:
+        material["has_deployment"]["description"] = "下一步是否用“一是…二是…”列出 2–6 项动宾清单"
+        material["has_deployment"]["patterns"] = [
+            r"一是.{0,160}?二是",
+            r"一是要.{0,160}?二是要",
+        ]
+    # “原则表态 + 简短祝语”是两个都要有的部分；不用“谢谢大家”或一句祝愿
+    # 掩盖没有原则/承诺句，也不再把“让我们…贡献力量”当成结束语。
+    material["has_principle_statement"] = {
+        "description": "结尾是否有一句原则/承诺（按协议、约定、程序、清单推进）",
+        "patterns": [
+            r"(?:按照|按|依据|根据|遵循|坚持|本着|依照).{0,50}(?:协议|约定|原则|程序|要求|章程|规定|清单)",
+            r"(?:以|按).{0,20}(?:协议|约定|程序).{0,25}(?:推进|办理|执行|协商|落实)",
+        ],
+        "required": True,
+        "section": "原则表态",
+    }
+    if "has_ending" in material:
+        material["has_ending"]["description"] = "结尾是否有一句简短祝语（原则表态另查），不写号召排比"
+        material["has_ending"]["patterns"] = [
+            r"谢谢大家", r"祝愿.{0,30}", r"预祝.{0,30}",
+            r"祝(?:大会|会议|活动|论坛|双方|学校|学院|企业|大家|各位|合作).{0,30}",
+        ]
+        material["has_ending"]["forbid_patterns"] = [r"让我们.{0,30}(?:共同|一起)", r"为.{0,30}贡献力量"]
+    return material
+
+
+def check_structure(paragraphs, rules, style_mode=None):
     """检查结构完整性"""
     results = {}
     full_text = '\n'.join([p['text'] for p in paragraphs])
+    if style_mode == "material":
+        rules = material_structure_rules(rules)
     
     for rule_name, rule in rules.items():
         patterns = rule.get('patterns', [])
@@ -239,25 +303,106 @@ def check_structure(paragraphs, rules):
                 found = True
                 matched_patterns.append(pattern)
         
+        forbidden_hits = []
+        if rule.get('forbid_patterns'):
+            forbidden_hits = [pat for pat in rule['forbid_patterns'] if re.search(pat, full_text.replace('\n', ' '))]
         results[rule_name] = {
             'description': rule['description'],
             'section': section,
             'required': required,
-            'passed': found if required else True,
+            'passed': (found if required else True) and not forbidden_hits,
             'matched_patterns': matched_patterns,
-            'severity': 'error' if required and not found else 'warning' if not found else 'pass'
+            'forbidden_matched': forbidden_hits,
+            'severity': 'error' if (required and not found) or forbidden_hits else 'warning' if not found else 'pass'
         }
+        if style_mode == "material":
+            results[rule_name]['style_mode'] = 'material'
     
     return results
 
 
-def check_style(paragraphs, rules, style_profile=None):
-    """检查风格一致性"""
+def check_rhetoric_metrics(full_text, style_profile=None, material_mode=False):
+    """把档案均值/比例和材料型硬指标真正变成可拦截的检查结果。
+
+    非材料档案：avg_sentence_length / parallelism_ratio / metaphor_ratio /
+    rhetorical_question_ratio / exclamation_ratio 与档案目标比较。允许 35%
+    句长偏差、比例绝对上浮 0.03（或目标两倍）的更宽阈值；档案可显式设置
+    ``strict_metrics:true`` 使其成为 error，并可用 ``quality_thresholds`` 覆写。
+    材料型：使用 fixed hard metrics，任何违背都是 error（文体偏离）。
+    """
+    m = analyze_rhetoric_metrics(full_text)
+    if material_mode:
+        issues = material_metric_violations(m)
+        has_error = any(i.get('severity', 'error') == 'error' for i in issues)
+        return {
+            'description': '材料型致辞文体偏离/硬指标校验',
+            'passed': not issues, 'issues': issues,
+            'severity': 'error' if has_error else ('warning' if issues else 'pass'),
+            'style_mode': 'material', 'actual_value': {
+                k: m[k] for k in (
+                    'paragraph_count', 'paragraph_length_median', 'opening_length',
+                    'closing_sentence_count', 'metaphor_count', 'rhetorical_question_count',
+                    'slogan_count', 'slogan_density', 'quote_count', 'semicolon_count', 'dunhao_count',
+                    'wishes_count', 'common_phrases_count', 'enumeration_group_count',
+                    'enumeration_max_items', 'enumeration_marker_count',
+                    'proper_noun_count', 'proper_noun_density', 'number_count',
+                    'number_density', 'semicolon_to_dunhao_ratio', 'parallelism_ratio',
+                    'parallelism_group_count', 'three_wishes_detected', 'four_commons_detected',
+                    'banned_phrase_hit_count', 'four_char_phrase_count', 'four_char_density',
+                    'verifiable_fact_sentence_count', 'verifiable_fact_sentence_ratio',
+                )
+            },
+            'metrics': m, 'metrics_summary': summarize_rhetoric_metrics(m),
+        }
+
+    p = style_profile or {}
+    sf = p.get('sentence_features') or {}
+    rs = p.get('rhetoric_style') or {}
+    pm = p.get('rhetoric_metrics') or {}
+    targets = {
+        'avg_sentence_length': pm.get('avg_sentence_length', sf.get('avg_sentence_length')),
+        'parallelism_ratio': pm.get('parallelism_ratio', sf.get('parallelism_ratio', rs.get('parallelism_ratio'))),
+        'metaphor_ratio': pm.get('metaphor_ratio', rs.get('metaphor_ratio')),
+        'rhetorical_question_ratio': pm.get('rhetorical_question_ratio', sf.get('rhetorical_question_ratio')),
+        'exclamation_ratio': pm.get('exclamation_ratio', sf.get('exclamation_ratio')),
+    }
+    thresholds = p.get('quality_thresholds') or {}
+    strict = bool(p.get('strict_metrics'))
+    issues = []
+    for key, target in targets.items():
+        if not isinstance(target, (int, float)):
+            continue
+        actual = m.get(key, 0)
+        if isinstance(thresholds.get(key), dict):
+            lo, hi = thresholds[key].get('min'), thresholds[key].get('max')
+        elif key == 'avg_sentence_length':
+            lo, hi = round(target * 0.65, 2), round(target * 1.35, 2)
+        else:
+            lo, hi = 0.0, round(target * 2 + 0.03, 4)
+        if (lo is not None and actual < lo) or (hi is not None and actual > hi):
+            issues.append({
+                'code': 'STYLE_DEVIATION_' + key.upper(),
+                'message': f"与档案目标偏离：{key} 实际 {actual}，目标 {target}，参考区间 [{lo}, {hi}]；按文体判断，勿机械凑数。",
+                'actual': actual, 'target': target, 'accepted_range': [lo, hi],
+                'severity': 'error' if strict else 'warning',
+            })
+    return {
+        'description': '档案句式/修辞指标偏离（文体偏离）',
+        'passed': not issues, 'issues': issues,
+        'severity': ('error' if strict else 'warning') if issues else 'pass',
+        'actual_value': {k: m[k] for k in targets if isinstance(targets[k], (int, float))},
+        'targets': targets, 'metrics': m, 'metrics_summary': summarize_rhetoric_metrics(m),
+    }
+
+
+def check_style(paragraphs, rules, style_profile=None, style_mode=None):
+    """检查风格一致性；材料型自动关闭不适用规则并启用文体偏离校验。"""
     results = {}
     full_text = '\n'.join([p['text'] for p in paragraphs])
+    material = _is_material_profile(style_profile, style_mode)
     
     # 术语密度检查
-    if 'term_density' in rules:
+    if 'term_density' in rules and not material:
         rule = rules['term_density']
         # 简单计算：专业术语出现频率
         term_markers = [
@@ -294,12 +439,29 @@ def check_style(paragraphs, rules, style_profile=None):
             if matches:
                 issues.append({
                     'type': 'forbidden_phrase',
+                    'code': 'political_forbidden_phrase',
+                    'severity': 'error',
                     'matches': matches,
+                    'message': '出现需人工核验的禁用/不规范政治表述',
                     'suggestion': '请使用规范政治表述，避免不当措辞'
+                })
+        # 材料型签约致辞只把政治表述要求作为“可选/禁用项”，不强迫出现
+        # 习近平/党中央/党组等指定称谓；常规讲话稿保留必需词校验。
+        required_terms = rule.get('required_terms', [])
+        if required_terms and not material:
+            missing = [w for w in required_terms if w not in full_text]
+            if missing:
+                issues.append({
+                    'type': 'missing_required_terms',
+                    'code': 'political_missing_required_terms',
+                    'severity': 'error',
+                    'matches': missing,
+                    'message': '常规讲话稿缺少要求核验的必要政治表述称谓',
+                    'suggestion': '常规讲话稿应包含的必要政治表述；如文体确不需要，请改用材料型档案。'
                 })
         
         results['political_accuracy'] = {
-            'description': rule['description'],
+            'description': rule['description'] + ('（材料型：指定政治称谓为可选项）' if material else ''),
             'issues': issues,
             'passed': len(issues) == 0,
             'severity': 'error' if issues else 'pass'
@@ -335,13 +497,17 @@ def check_style(paragraphs, rules, style_profile=None):
             
             coverage = round(len(matched_words) / len(profile_words[:10]), 2) if profile_words else 0
             
-            results['style_match'] = {
-                'description': '与领导风格档案的匹配度',
-                'matched_words': matched_words,
-                'coverage': coverage,
-                'passed': coverage >= 0.3,
-                'severity': 'pass' if coverage >= 0.3 else 'warning'
-            }
+            if not material:
+                results['style_match'] = {
+                    'description': '与领导风格档案的匹配度',
+                    'matched_words': matched_words,
+                    'coverage': coverage,
+                    'passed': coverage >= 0.3,
+                    'severity': 'pass' if coverage >= 0.3 else 'warning'
+                }
+    # 真实修辞/句式指标校验（材料型为硬门槛；其他为档案偏离预警）。
+    results['rhetoric_metrics'] = check_rhetoric_metrics(
+        full_text, style_profile=style_profile, material_mode=material)
     
     return results
 
@@ -645,9 +811,14 @@ def generate_actionable_suggestions(weak_areas, paragraphs, style_profile=None):
         # 结构类问题
         if category == 'structure':
             section = result.get('section', '相关部分')
+            material = result.get('style_mode') == 'material' or _is_material_profile(style_profile)
             if check_name == 'has_opening':
-                suggestion['suggestion'] = f"在开头补充会议定性或政治站位导入语"
-                suggestion['example'] = "如：'为深入贯彻落实集团公司关于数字化转型的战略部署，根据会议安排，我作如下汇报。'"
+                if material:
+                    suggestion['suggestion'] = "开场改为称呼+仪式名+一句致谢，控制在80字内；不用表态式浓情开场。"
+                    suggestion['example'] = "如：'尊敬的各位领导、各位来宾，老师们、同学们：大家好！今天，我们在这里举行校企合作协议签约仪式，首先向各位来宾表示欢迎和感谢。'"
+                else:
+                    suggestion['suggestion'] = f"在开头补充会议定性或政治站位导入语"
+                    suggestion['example'] = "如：'为深入贯彻落实集团公司关于数字化转型的战略部署，根据会议安排，我作如下汇报。'"
             elif check_name == 'has_review':
                 suggestion['suggestion'] = f"在工作回顾部分补充具体成绩和数据"
                 suggestion['example'] = "如：'累计完成XX项任务，同比增长XX%，覆盖XX个基层单位。'"
@@ -655,15 +826,33 @@ def generate_actionable_suggestions(weak_areas, paragraphs, style_profile=None):
                 suggestion['suggestion'] = f"增加'清醒认识'式的问题分析段落"
                 suggestion['example'] = "如：'在清醒认识成绩的同时，我们也要看到，对照上级要求还存在明显差距。'"
             elif check_name == 'has_deployment':
-                suggestion['suggestion'] = f"使用'一要二要三要'或'一是二是三是'结构部署工作"
-                suggestion['example'] = "如：'一要抓好XX建设，二要推进XX应用，三要完善XX机制。'"
+                if material:
+                    suggestion['suggestion'] = "下一步用“一是…二是…”列2–6项合作清单，每项动宾开头，写清事项、责任与节点。"
+                    suggestion['example'] = "如：'一是共建实训基地，二是开发课程资源，三是互聘产业导师，四是开展成果转化。'"
+                else:
+                    suggestion['suggestion'] = f"使用'一要二要三要'或'一是二是三是'结构部署工作"
+                    suggestion['example'] = "如：'一要抓好XX建设，二要推进XX应用，三要完善XX机制。'"
             elif check_name == 'has_ending':
-                suggestion['suggestion'] = f"补充号召动员或表态决心式结束语"
-                suggestion['example'] = "如：'让我们在党组的坚强领导下，为XX贡献更大力量。谢谢大家。'"
+                if material:
+                    suggestion['suggestion'] = "结尾保留一句简短祝语；若已有原则表态则只删号召/排比句，不扩写三个祝愿。"
+                    suggestion['example'] = "如：'祝本次合作顺利推进，谢谢大家。'"
+                else:
+                    suggestion['suggestion'] = f"补充号召动员或表态决心式结束语"
+                    suggestion['example'] = "如：'让我们在党组的坚强领导下，为XX贡献更大力量。谢谢大家。'"
+            elif check_name == 'has_principle_statement':
+                suggestion['suggestion'] = "在祝语前补一句可兑现的原则/承诺，写清按协议、约定或程序推进，不喊口号。"
+                suggestion['example'] = "如：'学校将按协议约定和任务清单推进，涉及调整的事项由双方按程序协商。'"
         
         # 风格类问题
         elif category == 'style':
-            if check_name == 'term_density':
+            if check_name == 'rhetoric_metrics':
+                issues = result.get('issues', [])
+                suggestion['area'] = '文体偏离'
+                suggestion['problem'] = f"检测到文体偏离（{len(issues)}项）"
+                suggestion['suggestion'] = '按下列问题逐项删改；材料型致辞优先保留政策、事实、合作事项，不为通过指标硬凑修辞。'
+                suggestion['example'] = '；'.join(i.get('message', '')[:120] for i in issues[:4])
+                suggestion['details'] = issues
+            elif check_name == 'term_density':
                 actual = result.get('actual_value', 0)
                 expected = result.get('expected_range', [0.01, 0.15])
                 if actual < expected[0]:
@@ -820,6 +1009,13 @@ def evaluate_effectiveness(report, paragraphs, style_profile=None):
         'dimension_scores': dimension_scores,
         'weak_areas': weak_areas,
         'optimization_suggestions': suggestions,
+        'style_deviation': {
+            'label': '文体偏离',
+            'detected': bool(any(
+                s.get('area') == '文体偏离' or s.get('area', '').endswith('rhetoric_metrics')
+                for s in suggestions)),
+            'issues': list((report.get('style', {}).get('rhetoric_metrics') or {}).get('issues', [])),
+        },
         'needs_iteration': needs_iteration,
         'iteration_advice': iteration_advice,
         'document_stats': {
@@ -905,6 +1101,13 @@ def generate_report(structure_results, style_results, format_results, risk_resul
                 'issue': '术语密度异常',
                 'suggestion': f"当前术语密度{td['actual_value']}，建议调整至{td['expected_range'][0]}-{td['expected_range'][1]}范围"
             })
+    rm = style_results.get('rhetoric_metrics')
+    if rm and rm.get('issues'):
+        recommendations.append({
+            'category': '文体偏离',
+            'issue': f"{rm['description']}（{len(rm['issues'])}项）",
+            'suggestion': '；'.join(i.get('message', '')[:160] for i in rm['issues'][:4]),
+        })
     
     # 风险建议
     for check_name, result in risk_results.items():
@@ -1110,6 +1313,8 @@ def main():
     parser = argparse.ArgumentParser(description='讲话稿质量校验器 v2.0')
     parser.add_argument('--input', required=True, help='输入docx文件路径')
     parser.add_argument('--style-profile', help='领导风格档案路径')
+    parser.add_argument('--style-mode', choices=['auto', 'material', 'speech'], default='auto',
+                        help='auto=按档案识别；material=材料型签约致辞/谈参；speech=讲话/致辞')
     parser.add_argument('--checklist', help='自定义校验规则文件路径')
     parser.add_argument('--report', help='输出校验报告路径')
     parser.add_argument('--effectiveness', action='store_true', help='启用效果评估（薄弱环节识别+优化建议）')
@@ -1142,12 +1347,13 @@ def main():
             with open(profile_path, 'r', encoding='utf-8') as f:
                 style_profile = json.load(f)
     
-    # 执行校验
-    print("Checking structure...")
-    structure_results = check_structure(paragraphs, checklist.get('structure', {}))
+    requested_mode = None if args.style_mode == 'auto' else args.style_mode
+    effective_mode = MATERIAL_STYLE if _is_material_profile(style_profile, requested_mode) else 'speech'
+    print(f"Checking structure... [文体模式: {effective_mode}]")
+    structure_results = check_structure(paragraphs, checklist.get('structure', {}), style_mode=effective_mode)
     
     print("Checking style...")
-    style_results = check_style(paragraphs, checklist.get('style', {}), style_profile)
+    style_results = check_style(paragraphs, checklist.get('style', {}), style_profile, style_mode=effective_mode)
     
     print("Checking format...")
     format_results = check_format(paragraphs, checklist.get('format', {}))

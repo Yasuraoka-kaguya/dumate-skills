@@ -13,6 +13,7 @@
 
 import os
 import json
+import copy
 from pathlib import Path
 from typing import Dict, Optional, Tuple
 
@@ -33,8 +34,12 @@ DEFAULT_CONFIG = {
         "tesseract_lang": "chi_sim+eng",
     },
     "style": {
-        "default_preset": "generic",
+        # v1.7.0-yj: 默认使用山西云时代行业口径；显式 generic 才走通用基线。
+        "default_preset": "yunc",
         "custom_presets_dir": "",
+        # speech=礼仪/一般讲话；material=材料型谈参。address_material 强制 material。
+        "mode": "speech",
+        "strict_metrics": True,
     },
 }
 
@@ -51,6 +56,9 @@ ENV_MAPPING = [
     ("OCR_SECRET_KEY", "ocr", "secret_key"),
     ("TESSERACT_CMD", "ocr", "tesseract_cmd"),
     ("TESSERACT_LANG", "ocr", "tesseract_lang"),
+    ("STYLE_DEFAULT_PRESET", "style", "default_preset"),
+    ("STYLE_MODE", "style", "mode"),
+    ("STYLE_STRICT_METRICS", "style", "strict_metrics"),
     # 向后兼容旧命名（v1.2.0）
     ("BAIDU_SPEECH_API_KEY", "speech", "api_key"),
     ("BAIDU_SPEECH_SECRET_KEY", "speech", "secret_key"),
@@ -68,7 +76,7 @@ def load_config(config_path: Optional[str] = None) -> Dict:
     Returns:
         Dict: 合并后的配置
     """
-    config = dict(DEFAULT_CONFIG)
+    config = copy.deepcopy(DEFAULT_CONFIG)
     
     # 1. 从文件加载
     if config_path:
@@ -97,7 +105,10 @@ def load_config(config_path: Optional[str] = None) -> Dict:
             # 旧命名向后兼容：如果新命名已设置，不覆盖
             if config[section].get(field) and env_name.startswith("BAIDU_"):
                 continue  # 已有值，旧命名不覆盖
-            config[section][field] = val
+            if env_name == "STYLE_STRICT_METRICS":
+                config[section][field] = str(val).strip().lower() not in ("0", "false", "no", "off")
+            else:
+                config[section][field] = val
     
     return config
 

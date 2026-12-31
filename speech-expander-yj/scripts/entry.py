@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 """
 领导讲话/汇报材料智能扩写助手 - 主入口脚本
-  版本: v1.6.0-yj（在 v1.5.4 基础上新增阳军个人画像登记，流程不变）
+  版本: v1.7.0-yj（新增材料型签约致辞 address_material、云时代 yunc preset、material 质检与扩维风格指标）
   设计方法: 物理拆解法 + 抽象阶梯法 + 逆向检查清单 + 人机协同-偏好考古/语境缺口识别
 
   新增功能（v1.4.0引入，v1.4.2修复）:
-  1. 山西云时代行业Preset（sxysd.md / sxysd_preset.json）- 业务词汇、部署结构、数据边界与协同要求
+  1. 山西云时代行业Preset（yunc_preset.json，sxysd 为兼容别名，sxysd_preset.json 仅作旧安装回退）- 业务词汇、部署结构、数据边界与协同要求
   2. 领导个人画像系统（references/style_profiles/）- 三层风格架构Layer 3落地，路径A样本分析/路径B描述引导
   3. Phase 5.5生成后审查 - 3类不确定点标注（风格匹配/政治表述/数据引用），SI-E01中断强制确认
   4. post_review和leader_profile参数 - CLI/API双入口支持
@@ -50,6 +50,8 @@ CONFIG_PATH = SKILL_ROOT / "config.json"
 sys.path.insert(0, str(SCRIPTS_DIR))
 from prompt_builder import build_expansion_prompt as _shared_build_expansion_prompt
 from prompt_builder import load_template as _shared_load_template
+from prompt_builder import normalize_speech_type, normalize_style_tone, STYLE_TONE_TO_SPEECH_TYPE
+from prompt_builder import load_reference_draft as _shared_load_reference_draft
 from style_resolver import LAYER1_PARAMETERS, resolve_style_layers
 
 try:
@@ -174,6 +176,11 @@ SLOT_KEYWORDS = {
     '合作回顾': ['合作', '回顾', '协作', '携手', '交流'],
     '未来展望': ['展望', '未来', '前景', '期待', '共赢'],
     '祝福结尾': ['祝福', '谢谢', '祝愿', '美好'],
+    '开场': ['开场', '仪式', '欢迎', '感谢', '致辞'],
+    '政策依据': ['政策', '文件', '印发', '意见', '方案', '办法', '条例', '通知', '依据'],
+    '双方情况与前期进展': ['学校', '学院', '专业', '师资', '试点', '荣誉', '企业', '平台', '主业', '对接', '调研', '进展', '纪要'],
+    '下一步合作清单与机制保障': ['下一步', '合作', '清单', '机制', '联席', '任务', '推进', '实训', '课程', '攻关', '转化'],
+    '原则表态与简短祝语': ['原则', '承诺', '祝愿', '祝', '谢谢', '顺利'],
 }
 
 DEFAULT_SLOTS = {
@@ -182,18 +189,47 @@ DEFAULT_SLOTS = {
     'deploy': ['开场白', '背景说明', '任务分解', '责任明确', '时限要求', '保障措施'],
     'report_up': ['开场白', '工作进展', '存在问题', '需协调事项', '表态承诺'],
     'address': ['开场白', '感谢肯定', '合作回顾', '未来展望', '祝福结尾'],
+    'address_material': ['开场', '政策依据', '双方情况与前期进展', '下一步合作清单与机制保障', '原则表态与简短祝语'],
 }
+
+
+def _style_settings():
+    """读取 style 配置；文件缺失/损坏时返回空 dict，由调用方使用内置默认值。"""
+    if not load_config:
+        return {}
+    try:
+        cfg = load_config(str(CONFIG_PATH))
+        return dict(cfg.get('style', {}) or {})
+    except Exception:
+        return {}
 
 
 def _custom_style_dir():
     """读取配置里的自定义风格目录。读不到就返回空字符串。"""
-    if not load_config:
-        return ""
-    try:
-        cfg = load_config(str(CONFIG_PATH))
-        return cfg.get('style', {}).get('custom_presets_dir', '') or ""
-    except Exception:
-        return ""
+    return _style_settings().get('custom_presets_dir', '') or ""
+
+
+def _material_quality_report(content):
+    """对 address_material 正文执行结构与文体校验；返回可序列化报告。"""
+    from quality_checker import (
+        DEFAULT_CHECKLIST, check_structure, check_style,
+    )
+    from rhetoric_metrics import prose_paragraphs
+    paras = [{'index': i, 'text': text}
+             for i, text in enumerate(prose_paragraphs(content), 1)]
+    structure = check_structure(
+        paras, DEFAULT_CHECKLIST.get('structure', {}), style_mode='material')
+    style = check_style(
+        paras, DEFAULT_CHECKLIST.get('style', {}), style_profile=None,
+        style_mode='material')
+    return {
+        'style_mode': 'material',
+        'paragraph_count': len(paras),
+        'structure': structure,
+        'style': style,
+        'rhetoric_issues': list((style.get('rhetoric_metrics') or {}).get('issues', [])),
+        'rhetoric_metrics_summary': (style.get('rhetoric_metrics') or {}).get('metrics_summary', ''),
+    }
 
 
 def _style_candidates(style_name):
@@ -653,7 +689,7 @@ def generate_multi_version(params):
             speech_type=params.get('speech_type', 'summary'),
             speaker_role=params.get('speaker_role', 'leader'),
             audience_level=params.get('audience_level', 'downward'),
-            style_profile=params.get('style_profile') or '戎劲光',
+            style_profile=params.get('style_profile') or (_style_settings().get('default_preset') or 'yunc'),
             meeting_title=params.get('meeting_title', ''),
             speaker_name=params.get('speaker_name', ''),
             speech_date=params.get('speech_date', ''),
@@ -734,7 +770,8 @@ def build_expansion_prompt(
     meeting_title='', meeting_background='', meeting_time='', meeting_location='',
     content_theme='', key_points='', audience_level='downward', length_preference='',
     tone_preference='', special_requirements='', speaker_name='', speech_date='',
-    style_profile_text='', original_input='',
+    style_profile_text='', original_input='', style_mode='speech', style_tone='',
+    reference_draft='', reference_draft_text='',
 ):
     """Backward-compatible wrapper around the shared prompt builder."""
     return _shared_build_expansion_prompt(
@@ -757,6 +794,10 @@ def build_expansion_prompt(
         speech_date=speech_date,
         style_profile_text=style_profile_text,
         original_input=original_input,
+        style_mode=style_mode,
+        style_tone=style_tone,
+        reference_draft=reference_draft,
+        reference_draft_text=reference_draft_text,
     )
 
 
@@ -984,14 +1025,39 @@ def generate_speech(params):
     """主生成函数 - v1.2.0增强版"""
     # 参数解析
     outline = params.get('outline', '')
-    speech_type = params.get('speech_type', 'summary')
+    speech_type = normalize_speech_type(params.get('speech_type', 'summary'))
+    # 文体基调优先于 --type 默认值：同时确定模板、内容规则与质检模式。
+    style_tone = normalize_style_tone(params.get('style_tone', ''))
+    if style_tone:
+        speech_type = STYLE_TONE_TO_SPEECH_TYPE[style_tone]
+    material_blocking_errors = []
     speaker_role = params.get('speaker_role', 'leader')
     audience_level = params.get('audience_level', 'downward')
-    style_profile = params.get('style_profile') or '戎劲光'
+    _style_cfg = _style_settings()
+    # 不再硬编码戎劲光：请求未指定时读 config.json 的 style.default_preset。
+    style_profile = params.get('style_profile') or _style_cfg.get('default_preset') or 'yunc'
+    # material/speech 与 style_resolver 的“来源模式”分开记录，互不覆盖。
+    requested_style_mode = str(params.get('style_mode') or 'auto').strip().lower()
+    if requested_style_mode not in ('auto', 'material', 'speech'):
+        requested_style_mode = 'auto'
+    if style_tone:
+        content_style_mode = 'material' if style_tone == 'material' else 'speech'
+    elif speech_type == 'address_material':
+        content_style_mode = 'material'
+    elif requested_style_mode in ('material', 'speech'):
+        content_style_mode = requested_style_mode
+    else:
+        content_style_mode = str(_style_cfg.get('mode') or 'speech').strip().lower()
+        if content_style_mode not in ('material', 'speech'):
+            content_style_mode = 'speech'
+    strict_metrics = bool(_style_cfg.get('strict_metrics', True))
+    if str(params.get('strict_metrics', '')).strip().lower() in ('false', '0', 'no', 'off'):
+        strict_metrics = False
     speaker_name = params.get('speaker_name', '')
     speech_date = params.get('speech_date', '')
     meeting_title = params.get('meeting_title', '')
     auto_level = params.get('auto_level', 'medium')
+    reference_draft = str(params.get('reference_draft') or '').strip()
     
     # v1.1.0参数
     voice_file = params.get('voice_file', None)
@@ -1028,7 +1094,7 @@ def generate_speech(params):
                 input_validation['violations'].append(msg)
     if not input_validation['passed']:
         result = {
-            'version': '1.6.0-yj',
+            'version': '1.7.0-yj',
             'status': 'blocked',
             'input_validation': input_validation,
             'notes': ['[v1.4.4输入校验] ' + v for v in input_validation['violations']],
@@ -1036,13 +1102,17 @@ def generate_speech(params):
         return result
     
     result = {
-        'version': '1.6.0-yj',
+        'version': '1.7.0-yj',
         'status': 'prepared',
         'parameters': {
             'speech_type': speech_type,
             'speaker_role': speaker_role,
             'audience_level': audience_level,
             'style_profile': style_profile,
+            'style_mode': content_style_mode,
+            'style_tone': style_tone,
+            'reference_draft': reference_draft,
+            'strict_metrics': strict_metrics,
             'auto_level': auto_level,
             'multi_version': multi_version,
             'slot_styles_enabled': bool(slot_styles),
@@ -1063,6 +1133,17 @@ def generate_speech(params):
             'special_requirements': params.get('special_requirements', ''),
         }
     }
+    reference_draft_text = ''
+    if reference_draft:
+        reference_draft_text, ref_error = _shared_load_reference_draft(reference_draft)
+        result['reference_draft_status'] = {
+            'path': reference_draft,
+            'loaded': bool(reference_draft_text),
+            'char_count': len(reference_draft_text),
+            'warning': ref_error,
+        }
+        if ref_error:
+            result['notes'] = result.get('notes', []) + [f"[v1.7.0] {ref_error}"]
     
     # === Phase 0a: 图片OCR前置处理（v1.2.0新增）===
     if image_file:
@@ -1192,7 +1273,8 @@ def generate_speech(params):
         try:
             fingerprint, profile_path = extract_style_from_files(
                 dynamic_style_files,
-                leader_name=speaker_name or "动态提取"
+                leader_name=speaker_name or "动态提取",
+                material=(content_style_mode == 'material'),
             )
             result['dynamic_style'] = {
                 'extracted': True,
@@ -1204,7 +1286,7 @@ def generate_speech(params):
                 }
             }
             # 使用动态提取的风格
-            style_profile = Path(profile_path).stem
+            style_profile = str(profile_path)
         except Exception as e:
             result['dynamic_style'] = {
                 'extracted': False,
@@ -1213,6 +1295,22 @@ def generate_speech(params):
     
     # === Phase 4: 风格注入 ===
     style = load_style_profile(style_profile, leader_profile_id)
+    # A learned profile may declare style_mode=material.  Respect that durable
+    # metadata when the caller did not explicitly force speech/material.
+    profile_data = _LAST_STYLE_META.get('data') or {}
+    if (
+        speech_type != 'address_material'
+        and requested_style_mode == 'auto'
+        and isinstance(profile_data, dict)
+        and str(profile_data.get('style_mode') or '') == 'material'
+        and content_style_mode != 'material'
+        and not style_tone
+    ):
+        content_style_mode = 'material'
+        result['parameters']['style_mode'] = 'material'
+        result['notes'] = result.get('notes', []) + [
+            '[v1.7.0] 已学习档案声明 style_mode=material，未显式指定文体时沿用材料型规则。'
+        ]
     # v1.5.4: 用实际解析到的档案名回报，--leader-profile 选别的领导时不再误报为默认风格
     resolved_style_name = _LAST_STYLE_META.get('style_name') or style_profile
     result['style_profile_used'] = resolved_style_name
@@ -1285,7 +1383,75 @@ def generate_speech(params):
     content = params.get('content') or ''
     if content and Path(content).is_file():
         content = Path(content).read_text(encoding='utf-8')
+    # === Phase 6.5: AI 痕迹与文体审计（material 只审计，绝不自动改写）===
+    if content.strip():
+        try:
+            from speech_humanizer import SpeechHumanizer
+            humanizer_report = SpeechHumanizer(None, content_style_mode).humanize(content)
+            if content_style_mode == 'speech':
+                rewritten = humanizer_report.get('humanized', content)
+                if rewritten != content:
+                    result['original_speech_text'] = content
+                    content = rewritten
+            result['speech_humanizer_report'] = {
+                k: v for k, v in humanizer_report.items()
+                if k not in ('original', 'humanized')
+            }
+            result['notes'] = result.get('notes', []) + [
+                f"[v1.7.0] 文风审计: {content_style_mode} 模式；{humanizer_report.get('metrics_summary', '')}"
+            ]
+        except Exception as exc:
+            msg = f'[v1.7.0] 文风审计未执行: {exc}'
+            if content_style_mode == 'material':
+                material_blocking_errors.append(msg)
+            result['notes'] = result.get('notes', []) + [msg]
+
+        if content_style_mode == 'material':
+            try:
+                material_report = _material_quality_report(content)
+                result['material_quality_report'] = material_report
+                for name, check in material_report['structure'].items():
+                    if check.get('severity') == 'error':
+                        material_blocking_errors.append(
+                            f"结构/文体[{name}]: {check.get('description', name)}")
+                for check_name, check in material_report['style'].items():
+                    if not isinstance(check, dict):
+                        continue
+                    issues = check.get('issues', []) or []
+                    tagged_issue_error = False
+                    for issue in issues:
+                        if issue.get('severity') == 'error':
+                            tagged_issue_error = True
+                            tagged = f"文体偏离[{issue.get('code', check_name)}]: {issue.get('message', '')}"
+                            # 政治表述是硬门槛；其他风格偏离可按 strict_metrics 降为提示。
+                            if strict_metrics or check_name == 'political_accuracy':
+                                material_blocking_errors.append(tagged)
+                            else:
+                                result['notes'] = result.get('notes', []) + [
+                                    f'[提示][strict_metrics=false，不拦稿] {tagged}'
+                                ]
+                    if (
+                        check.get('severity') == 'error'
+                        and not check.get('passed', True)
+                        and not tagged_issue_error
+                    ):
+                        # Some legacy checks only set a top-level error flag.
+                        material_blocking_errors.append(
+                            f"文体偏离[{check_name}]: {check.get('message', check.get('description', '未通过'))}"
+                        )
+                if material_blocking_errors:
+                    result['notes'] = result.get('notes', []) + [
+                        '[v1.7.0] 材料型文风/结构未通过，严格模式下不生成 Word：'
+                    ] + [f'  - {item}' for item in material_blocking_errors[:8]]
+            except Exception as exc:
+                msg = f'[v1.7.0] 材料型质量校验未执行: {exc}'
+                material_blocking_errors.append(msg)
+                result['notes'] = result.get('notes', []) + [msg]
+
+    if content_style_mode == 'material':
+        result['material_blocking_errors'] = material_blocking_errors
     result['speech_text'] = content
+    result['content_style_mode'] = content_style_mode
     result['outline_text'] = outline
 
     # 先合并风格，再构造扩写提示，保证宿主 LLM 收到的提示包含实际覆盖参数。
@@ -1311,6 +1477,10 @@ def generate_speech(params):
         speaker_name=speaker_name,
         speech_date=speech_date,
         style_profile_text=style,
+        style_mode=content_style_mode,
+        style_tone=style_tone,
+        reference_draft=reference_draft,
+        reference_draft_text=reference_draft_text,
     )
     result['speech_generation'] = {
         'body_generated_by_script': False,
@@ -1427,6 +1597,12 @@ def generate_speech(params):
             if compliance.get('blocked'):
                 result['status'] = 'blocked'
                 result['notes'] = result.get('notes', []) + ['合规检查发现 P0 问题，不输出可交付 Word']
+            elif material_blocking_errors:
+                result['status'] = 'blocked'
+                result['notes'] = result.get('notes', []) + [
+                    '材料型致辞未通过结构/文体硬校验，已拦截 Word 交付；'
+                    '按 material_quality_report 修改后重试（文体指标仅在 strict_metrics=true 时拦截）'
+                ]
             else:
                 needs_confirmation = bool(
                     result.get('post_review_report', {}).get('user_confirmation_required')
@@ -1462,22 +1638,25 @@ def generate_speech(params):
 
 
 def main():
-    parser = argparse.ArgumentParser(description='领导讲话扩写助手 v1.6.0-yj')
+    parser = argparse.ArgumentParser(description='领导讲话扩写助手 v1.7.0-yj')
     parser.add_argument('--outline', '-o', default='',
                        help='讲话提纲文本')
     parser.add_argument('--content', default='',
                        help='已经写好的讲话正文。传入后会审查；需确认时先返回报告，不立即生成 Word')
     parser.add_argument('--type', '-t', default='summary', 
-                       choices=['summary', 'mobilize', 'deploy', 'report_up', 'address'],
-                       help='讲话类型')
+                       choices=['summary', 'mobilize', 'deploy', 'report_up', 'address', 'address_material'],
+                       help='讲话类型；签约/校企合作致辞用 address_material')
     parser.add_argument('--role', '-r', default='leader',
                        choices=['host', 'leader', 'expert', 'subordinate', 'peer'],
                        help='讲话人身份')
     parser.add_argument('--audience', '-a', default='downward',
                        choices=['upward', 'peer', 'downward'],
                        help='听众层级')
-    parser.add_argument('--style', '-s', default='戎劲光',
-                       help='讲话风格：默认戎劲光；也可选 generic、sxysd、其他领导或已保存的个人档案名')
+    parser.add_argument('--style', '-s', default='',
+                       help='风格档案；不填读 config.style.default_preset（默认云时代 yunc/sxysd），也可填领导画像名')
+    parser.add_argument('--style-mode', default='auto',
+                       choices=['auto', 'material', 'speech'],
+                       help='文体校验模式；address_material 强制 material；auto 时致辞读配置/类型判断')
     parser.add_argument('--name', '-n', default='', help='讲话人姓名')
     parser.add_argument('--date', '-d', default='', help='讲话日期')
     parser.add_argument('--title', default='', help='会议标题')
@@ -1490,6 +1669,11 @@ def main():
                         choices=['', 'minimal', 'brief', 'standard', 'detailed'],
                         help='篇幅偏好')
     parser.add_argument('--tone-preference', default='', help='语气基调')
+    parser.add_argument('--style-tone', default='',
+                        choices=['', 'material', 'ceremonial', 'mobilizing'],
+                        help='文体基调：material=材料型谈参；ceremonial=礼仪致辞；mobilizing=动员演讲；优先于 --type 默认值')
+    parser.add_argument('--reference-draft', default='',
+                        help='参考原稿路径（TXT/MD/DOCX，选填）：仿写其风格且优先于领导档案，不复制事实')
     parser.add_argument('--special-requirements', default='', help='特殊要求和需回避内容')
     parser.add_argument('--auto-level', default='medium',
                        choices=['high', 'medium', 'low'],
@@ -1553,6 +1737,7 @@ def main():
         'speaker_role': args.role,
         'audience_level': args.audience,
         'style_profile': args.style,
+        'style_mode': args.style_mode,
         'speaker_name': args.name,
         'speech_date': args.date,
         'meeting_title': args.title,
@@ -1563,6 +1748,8 @@ def main():
         'key_points': args.key_points,
         'length_preference': args.length_preference,
         'tone_preference': args.tone_preference,
+        'style_tone': args.style_tone,
+        'reference_draft': args.reference_draft,
         'special_requirements': args.special_requirements,
         'auto_level': args.auto_level,
         'voice_file': args.voice_file,

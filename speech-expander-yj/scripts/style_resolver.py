@@ -13,7 +13,7 @@ LAYER1_PARAMETERS = {
 }
 
 GENERIC_NAMES = {"", "generic", "通用", "通用风格", "generic.md"}
-SXysd_NAMES = {"sxysd", "山西云时代", "山西云时代行业风格"}
+SXysd_NAMES = {"sxysd", "yunc", "云时代", "山西云时代", "山西云时代行业风格"}
 NON_LEADER_NAMES = GENERIC_NAMES | SXysd_NAMES | {"academic", "government", "enterprise"}
 
 
@@ -96,6 +96,14 @@ def _load_profile(path):
     if path.suffix.lower() == ".json":
         data = json.loads(raw)
         return data, _profile_markdown(data), "json", path
+    # Dynamically extracted material profiles are Markdown for humans, with
+    # the same fingerprint stored in a JSON sidecar.  Load that structured
+    # source when present so style_mode=material is not lost on reload.
+    sidecar = path.with_suffix(".json")
+    if (sidecar.is_file() and "提取方式：动态分析" in raw
+            and ("文体模式：材料型谈参（material）" in raw or "风格模式：material" in raw)):
+        data = json.loads(sidecar.read_text(encoding="utf-8"))
+        return data, raw, "json", path
     return None, raw, "markdown", path
 
 
@@ -122,14 +130,21 @@ def resolve_style_layers(style_name=None, leader_profile_id=None, skill_root=Non
     """Resolve style mode, profile text, preset, and final parameters in one place.
 
     Modes:
-    - 戎劲光 (default): Layers 1, 2 (SXYSd), and 3.
+    - 未传风格名：默认使用山西云时代行业层（yunc/sxysd），不叠加个人画像。
     - generic: Layer 1 plus generic.md; no industry preset.
     - sxysd: Layers 1 and 2.
     - a named leader profile: Layers 1, 2 (SXYSd), and 3.
     - academic: Layer 1 and the selected profile, without the SXYSd preset.
     """
     root = Path(skill_root or Path(__file__).parent.parent)
-    requested = _normal_name(style_name).strip() or "戎劲光"
+    raw_style_name = str(style_name or "").strip()
+    requested = _normal_name(style_name).strip() or "yunc"
+    explicit_profile = Path(raw_style_name) if raw_style_name else None
+    use_explicit_profile = bool(
+        explicit_profile
+        and explicit_profile.is_file()
+        and not explicit_profile.name.startswith("_")
+    )
     requested_key = requested.casefold()
     if requested_key in {name.casefold() for name in GENERIC_NAMES}:
         requested = "generic"
@@ -147,6 +162,11 @@ def resolve_style_layers(style_name=None, leader_profile_id=None, skill_root=Non
 
     if leader_profile_id:
         selected_path = _find_profile(leader_profile_id, root, custom_profile_dir)
+    elif use_explicit_profile:
+        # A full path may live outside the bundled/custom profile folders
+        # (for example beside a dynamically extracted Markdown sidecar).
+        # Do not discard its directory with ``_normal_name``.
+        selected_path = explicit_profile
     elif requested not in NON_LEADER_NAMES:
         selected_path = _find_profile(requested, root, custom_profile_dir)
 
@@ -163,7 +183,11 @@ def resolve_style_layers(style_name=None, leader_profile_id=None, skill_root=Non
     if leader_profile_id and not selected_path:
         error = error or f"未找到领导画像文件: {leader_profile_id}"
 
-    is_leader = bool(leader_profile_id or (selected_path and requested not in NON_LEADER_NAMES))
+    is_leader = bool(
+        leader_profile_id
+        or use_explicit_profile
+        or (selected_path and requested not in NON_LEADER_NAMES)
+    )
     if requested == "sxysd" and not is_leader:
         mode = "sxysd"
         preset_name = "sxysd"
@@ -201,7 +225,11 @@ def resolve_style_layers(style_name=None, leader_profile_id=None, skill_root=Non
     merged = dict(LAYER1_PARAMETERS)
     trace = [{"parameter": key, "value": value, "source": "layer1"} for key, value in merged.items()]
     preset_data = {}
-    preset_path = root / "references" / "presets" / "sxysd_preset.json"
+    # v1.7.0: yunc_preset.json 是山西云时代的当前唯一事实源；旧文件名保留兜底，
+    # 避免已有安装升级时因为文件未覆盖而丢行业层。
+    preset_path = root / "references" / "presets" / "yunc_preset.json"
+    if not preset_path.is_file():
+        preset_path = root / "references" / "presets" / "sxysd_preset.json"
     if preset_name == "sxysd" and preset_path.is_file():
         try:
             preset_data = json.loads(preset_path.read_text(encoding="utf-8"))
@@ -211,7 +239,7 @@ def resolve_style_layers(style_name=None, leader_profile_id=None, skill_root=Non
                 merged[key] = value
                 trace.append({"parameter": key, "value": value, "source": "layer2"})
         except (OSError, json.JSONDecodeError) as exc:
-            error = error or f"无法读取 SXYSd preset: {exc}"
+            error = error or f"无法读取山西云时代 preset: {exc}"
 
     overrides_applied = []
     if selected_data and is_leader:
@@ -249,8 +277,8 @@ def resolve_style_layers(style_name=None, leader_profile_id=None, skill_root=Non
         "leader_path": str(selected_path) if is_leader and selected_path else "",
         "base_preset": preset_data.get("preset_id", preset_name) if preset_data else preset_name,
         "preset_loaded": bool(preset_data),
-        "merge_rule": "领导画像覆盖 > SXYSd 行业 preset > 公文基线" if is_leader else (
-            "SXYSd 行业 preset > 公文基线" if preset_name == "sxysd" else "公文基线 + 通用风格档案"
+        "merge_rule": "领导画像覆盖 > 山西云时代行业 preset > 公文基线" if is_leader else (
+            "山西云时代行业 preset > 公文基线" if preset_name == "sxysd" else "公文基线 + 通用风格档案"
         ),
         "error": error,
         "fallback": "通用风格回退" if fallback else "",

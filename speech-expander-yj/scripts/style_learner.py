@@ -25,6 +25,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from collections import Counter
 
+from rhetoric_metrics import analyze_rhetoric_metrics, is_unsuitable_material_expression
+
 try:
     import jieba
 except ImportError:
@@ -53,19 +55,94 @@ STRATEGIC_TERMS = [
 
 # 管理层术语
 MANAGEMENT_TERMS = [
-    '价值创造', '精益管理', '闭环管理', '风险防控', '提质增效',
-    '降本增效', '对标对表', '挂图作战', '落地见效', '压实责任',
-    '问题导向', '目标导向', '结果导向', '系统思维', '底线思维'
+    '价值创造', '精益管理', '闭环管理', '风险防控', '改革创新',
+    '产业升级', '科技创新', '对标一流', '数字化转型', '协同育人',
+    '成果转化', '人才引育', '产教融合', '项目化管理', '合规经营'
 ]
 
 # 执行层术语
 EXECUTION_TERMS = [
-    '落地见效', '压实责任', '挂图作战', '倒排工期', '节点控制',
-    '现场办公', '一线调研', '专班推进', '清单管理', '闭环销号'
+    '任务清单', '责任分工', '节点推进', '专班攻坚', '一线调研',
+    '需求对接', '平台建设', '实训基地', '资源共享', '成果转化',
+    '清单管理', '闭环落实', '联合攻关', '人才共育'
 ]
 
 
 SUPPORTED_SUFFIXES = {'.txt', '.md', '.docx'}
+
+# ``speech_type`` 的规范取值。前六个是原有英文枚举；新增两类可直接用中文取值，
+# 同时接受英文别名，避免调用方因中英文键名不同而落回“待判断”。
+SUPPORTED_SPEECH_TYPES = [
+    'host_speech', 'leader_speech', 'expert_speech', 'support_speech',
+    'work_report', '签约致辞', '谈参',
+]
+SPEECH_TYPE_ALIASES = {
+    'signing_speech': '签约致辞', 'signing_address': '签约致辞',
+    '签约仪式致辞': '签约致辞', '签约致辞': '签约致辞',
+    'negotiation_talk': '谈参', 'material_speech': '谈参', '谈参': '谈参',
+}
+MATERIAL_SPEECH_TYPES = {'签约致辞', '谈参', 'address_material'}
+
+
+def normalize_speech_type(value):
+    """把常见中英文别名规范到 ``SUPPORTED_SPEECH_TYPES``，未知值原样保留。"""
+    raw = (value or '').strip()
+    return SPEECH_TYPE_ALIASES.get(raw.casefold(), raw)
+
+
+def classify_material_context(speech_type='', document_type='', scene_context='',
+                              file_names=(), texts=()):
+    """Return the material context inferred from type/document metadata or content.
+
+    ``--document-type 签约致辞`` and ``--speech-type`` must behave the same.
+    Filenames/titles and a conservative look at the opening are used only when
+    the explicit metadata is silent, so an ordinary leadership speech is not
+    marked material merely because it mentions a signing event somewhere.
+    """
+    normalized_type = normalize_speech_type(speech_type)
+    detected_type = ''
+    signals = []
+    if normalized_type in MATERIAL_SPEECH_TYPES:
+        detected_type = '谈参' if normalized_type == '谈参' else (
+            '签约致辞' if normalized_type in {'签约致辞', 'address_material'} else normalized_type
+        )
+        signals.append('speech_type')
+
+    metadata_blob = f'{document_type}\n{scene_context}'
+    filename_blob = '\n'.join(str(name) for name in (file_names or ()))
+    for source, blob in (('document_type/scene_context', metadata_blob), ('filename', filename_blob)):
+        if not blob.strip():
+            continue
+        matched = ''
+        if '谈参' in blob:
+            matched = '谈参'
+        elif re.search(r'签约(?:仪式)?(?:致辞|讲话)', blob) or '材料型签约致辞' in blob or '材料型致辞' in blob:
+            matched = '签约致辞'
+        if matched:
+            detected_type = detected_type or matched
+            signals.append(source)
+            break
+
+    if not signals:
+        for text in (texts or ()):
+            opening = str(text or '')[:4000]
+            matched = ''
+            if '谈参' in opening or '谈判参考' in opening:
+                matched = '谈参'
+            elif '签约仪式' in opening and ('致辞' in opening or '讲话' in opening):
+                matched = '签约致辞'
+            elif ('签约' in opening and '合作协议' in opening
+                  and any(word in opening for word in ('尊敬的', '各位来宾', '各位领导', '同志们'))):
+                matched = '签约致辞'
+            if matched:
+                detected_type = detected_type or matched
+                signals.append('content')
+                break
+    return {
+        'material': bool(detected_type or signals),
+        'speech_type': detected_type,
+        'signals': signals,
+    }
 
 
 def read_document_data(filepath):
@@ -590,6 +667,28 @@ def _aggregate_features(values, field=''):
     return sorted(support, key=lambda item: (-support[item], str(item)))[0]
 
 
+def _aggregate_rhetoric_metrics(samples):
+    """各样本等权平均，得到一份“典型单篇”的可比口径。
+
+    计数项不做跨篇求和：两篇讲话的分号数相加后，无法再与单篇目标比较。
+    比例、密度、段落数、中位数等均取样本平均；布尔命中转为命中样本占比。
+    """
+    rows = [sample['features']['rhetoric_metrics'] for sample in samples]
+    out = {}
+    for key, value in rows[0].items():
+        if isinstance(value, bool):
+            out[key + '_rate'] = round(sum(bool(r.get(key)) for r in rows) / len(rows), 4)
+        elif isinstance(value, (int, float)):
+            out[key] = round(sum(r.get(key, 0) or 0 for r in rows) / len(rows), 4)
+        elif isinstance(value, list) and value and isinstance(value[0], (int, float)):
+            out[key] = [round(sum((r.get(key) or [])[i] if i < len(r.get(key) or []) else 0
+                                  for r in rows) / len(rows), 2)
+                        for i in range(max(len(r.get(key) or []) for r in rows))]
+        # 文本命中示例只属于某一篇，不写进汇总档案。
+    out['aggregation_policy'] = '各有效样本等权平均（典型单篇口径）；布尔项转为命中样本占比。'
+    return out
+
+
 def _aggregate_vocabulary(samples):
     word_rates = Counter()
     word_support = Counter()
@@ -701,6 +800,74 @@ def _confidence_summary(samples, input_count):
     return round(min(score, cap), 4), factors
 
 
+def _enforce_material_style_guard(profile):
+    """Keep measured facts about an old draft, but do not teach its bad habits.
+
+    A historical signing speech can still contain a call to action.  Its
+    sentence-length and document statistics are useful observations; its
+    “让我们…共同打造…” phrasing and “号召结尾” are not valid generation
+    targets for the new material/talking-points template.  Drop those from the
+    generation-facing targets and leave an explicit audit trail.
+    """
+    removed = []
+    signatures = []
+    for item in profile.get("signature_expressions") or []:
+        examples = " ".join(str(x) for x in (item.get("examples") or []))
+        descriptor = f"{item.get('type', '')} {item.get('pattern', '')} {examples}"
+        if item.get("type") == "号召语" or is_unsuitable_material_expression(descriptor):
+            removed.append({"field": "signature_expressions", "value": item})
+        else:
+            signatures.append(item)
+    profile["signature_expressions"] = signatures
+
+    vocab = profile.setdefault("vocabulary_fingerprint", {})
+    good_phrases = []
+    for phrase in vocab.get("signature_phrases") or []:
+        if is_unsuitable_material_expression(phrase):
+            removed.append({"field": "vocabulary_fingerprint.signature_phrases", "value": phrase})
+        else:
+            good_phrases.append(phrase)
+    vocab["signature_phrases"] = good_phrases
+    if isinstance(vocab.get("signature_phrase_support"), list):
+        kept_support = []
+        for entry in vocab["signature_phrase_support"]:
+            if is_unsuitable_material_expression(entry.get("phrase", "")):
+                continue
+            kept_support.append(entry)
+        vocab["signature_phrase_support"] = kept_support
+
+    deep = profile.setdefault("deep_style_analysis", {})
+    old_ending = list(deep.get("ending_pattern") or [])
+    deep["ending_pattern"] = ["原则表态＋简短祝语（材料型）"]
+    deep["opening_pattern"] = ["称呼＋仪式名＋一句致谢（材料型）"]
+    rhetoric = profile.setdefault("rhetoric_style", {})
+    old_templates = list(rhetoric.get("golden_sentence_templates") or [])
+    rhetoric["golden_sentence_templates"] = []
+    if old_templates:
+        removed.append({"field": "rhetoric_style.golden_sentence_templates", "value": old_templates})
+
+    tone = profile.setdefault("tone_profile", {})
+    old_tone = tone.get("dominant_tone")
+    if old_tone and old_tone != "材料务实型":
+        removed.append({"field": "tone_profile.dominant_tone（仅生成目标）", "value": old_tone})
+    tone["dominant_tone"] = "材料务实型"
+    overrides = dict(profile.get("style_overrides") or {})
+    overrides.update({
+        "closing_pattern": "原则表态＋简短祝语（材料型）",
+        "opening_pattern": "称呼＋仪式名＋一句致谢（材料型）",
+        "call_to_action": "",
+        "auto_call_to_action": False,
+        "forbid_auto_golden_sentence": True,
+        "rhetoric_policy": "material",
+    })
+    profile["style_overrides"] = overrides
+    profile.setdefault("learning_metadata", {})["material_style_guard"] = {
+        "policy": "保留对源稿的统计测量；不把口号、号召式结尾和夸张金句列为生成目标。",
+        "removed_from_generation_targets": removed,
+    }
+    return profile
+
+
 def learn_style(input_dir, leader_name, title='', level='', speech_type='',
                 role_tag='', document_type='', scene_context='', organization='',
                 base_profile=None, min_sample_chars=100):
@@ -721,6 +888,7 @@ def learn_style(input_dir, leader_name, title='', level='', speech_type='',
     if not docs:
         raise ValueError(f'No supported documents found in {input_dir}')
 
+    speech_type = normalize_speech_type(speech_type)
     existing = _existing_metadata(leader_name, base_profile)
     metadata = {}
     metadata_sources = {}
@@ -775,17 +943,67 @@ def learn_style(input_dir, leader_name, title='', level='', speech_type='',
         if len(paragraphs) < 3:
             summary['warnings'].append('段落过少，结构统计可能失真；请检查换行或文档解析。')
         summary.update(status='accepted', possible_compilation=possible_compilation)
+        # 共用的 deterministic 指标先算一次；同时回填到旧的三个特征区，
+        # 让只认识 sentence_features/rhetoric_style 的调用方也能读到材料型字段。
+        rich = analyze_rhetoric_metrics(text)
+        sentence_features = analyze_sentences(sentences)
+        sentence_features.update({
+            'avg_sentence_length': rich['avg_sentence_length'],
+            'parallelism_ratio': rich['parallelism_ratio'],
+            'rhetorical_question_ratio': rich['rhetorical_question_ratio'],
+            'exclamation_ratio': rich['exclamation_ratio'],
+            'total_sentences': rich['total_sentences'],
+            'quote_count': rich['quote_count'],
+            'semicolon_count': rich['semicolon_count'],
+            'dunhao_count': rich['dunhao_count'],
+            'semicolon_to_dunhao_ratio': rich['semicolon_to_dunhao_ratio'],
+            'proper_noun_density': rich['proper_noun_density'],
+            'number_density': rich['number_density'],
+            'enumeration_group_count': rich['enumeration_group_count'],
+            'enumeration_max_items': rich['enumeration_max_items'],
+            'verifiable_fact_sentence_ratio': rich['verifiable_fact_sentence_ratio'],
+        })
+        paragraph_features = analyze_paragraphs(paragraphs)
+        paragraph_features.update({
+            'paragraph_count': rich['paragraph_count'],
+            'avg_paragraph_length': rich['paragraph_length_avg'],
+            'median_paragraph_length': rich['paragraph_length_median'],
+            'paragraph_length_median': rich['paragraph_length_median'],
+        })
+        rhetoric_style = analyze_rhetoric(paragraphs, sentences)
+        rhetoric_style.update({
+            'metaphor_ratio': rich['metaphor_ratio'],
+            'parallelism_ratio': rich['parallelism_ratio'],
+            'slogan_density': rich['slogan_density'],
+            'four_char_density': rich['four_char_density'],
+            'quote_count': rich['quote_count'],
+            'semicolon_count': rich['semicolon_count'],
+            'dunhao_count': rich['dunhao_count'],
+            'semicolon_to_dunhao_ratio': rich['semicolon_to_dunhao_ratio'],
+            'proper_noun_density': rich['proper_noun_density'],
+            'number_density': rich['number_density'],
+            'enumeration_group_count': rich['enumeration_group_count'],
+            'enumeration_max_items': rich['enumeration_max_items'],
+            'wishes_count': rich['wishes_count'],
+            'three_wishes_detected': rich['three_wishes_detected'],
+            'common_phrases_count': rich['common_phrases_count'],
+            'four_commons_detected': rich['four_commons_detected'],
+            'verifiable_fact_sentence_ratio': rich['verifiable_fact_sentence_ratio'],
+        })
         features = {
             'vocabulary_fingerprint': analyze_vocabulary(text, paragraphs),
-            'sentence_features': analyze_sentences(sentences),
-            'paragraph_features': analyze_paragraphs(paragraphs),
-            'rhetoric_style': analyze_rhetoric(paragraphs, sentences),
+            'sentence_features': sentence_features,
+            'paragraph_features': paragraph_features,
+            'rhetoric_style': rhetoric_style,
             'data_style': analyze_data_style(paragraphs, sentences),
             'political_density': analyze_political_density(text),
             'tone_profile': analyze_tone(paragraphs),
             'signature_expressions': deep_analyze_signature_phrases(text, paragraphs),
             'role_specific_features': analyze_role_specific_features(text, metadata['role_tag'], metadata['document_type']),
             'deep_style_analysis': analyze_deep_style(text, paragraphs, sentences),
+            # 与 quality_checker/speech_humanizer 共用同一套口径，避免学习值、
+            # 目标值与校验值各算各的。
+            'rhetoric_metrics': rich,
         }
         summary['feature_summary'] = {
             'high_freq_words': features['vocabulary_fingerprint']['high_freq_words'][:10],
@@ -803,9 +1021,25 @@ def learn_style(input_dir, leader_name, title='', level='', speech_type='',
         raise ValueError(f'No valid unique samples: {reasons}')
 
     profile = {'leader_name': leader_name, **metadata}
+    material_context = classify_material_context(
+        speech_type=profile.get('speech_type', ''),
+        document_type=profile.get('document_type', ''),
+        scene_context=profile.get('scene_context', ''),
+        file_names=[item['file_path'] for item in reading_summary if item.get('status') == 'accepted'],
+        texts=['\n'.join(sample.get('paragraphs', [])) for sample in samples],
+    )
+    if material_context['material']:
+        profile['style_mode'] = 'material'
+        inferred_type = material_context.get('speech_type') or '签约致辞'
+        if profile.get('speech_type') in {'', '待判断'}:
+            profile['speech_type'] = inferred_type
+            metadata_sources['speech_type'] = 'auto_inference'
+    else:
+        profile.setdefault('style_mode', 'speech')
     for key in ('sentence_features', 'paragraph_features', 'rhetoric_style', 'data_style',
                 'political_density', 'role_specific_features', 'deep_style_analysis'):
         profile[key] = _aggregate_features([sample['features'][key] for sample in samples])
+    profile['rhetoric_metrics'] = _aggregate_rhetoric_metrics(samples)
     profile['vocabulary_fingerprint'] = _aggregate_vocabulary(samples)
     profile['signature_expressions'] = _aggregate_signatures(samples)
     tone_rates = Counter()
@@ -832,6 +1066,11 @@ def learn_style(input_dir, leader_name, title='', level='', speech_type='',
         'sample_unit': '去重后的有效输入文件；单文件是否恰为一篇讲话仍需人工确认',
         'aggregation_policy': '逐文件分析；比例、均值和词频按文件等权，原始计数相加，最大值取全样本最大。',
         'metadata_sources': metadata_sources,
+        'style_mode_inference': {
+            'mode': profile.get('style_mode', 'speech'),
+            'method': ' / '.join(material_context.get('signals', [])) or 'no_material_signal',
+            'note': '由类型、文档属性、文件名或开头内容的保守规则判定；需人工复核。',
+        },
         'quality_summary': {
             'input_file_count': len(docs),
             'accepted_file_count': len(samples),
@@ -844,6 +1083,8 @@ def learn_style(input_dir, leader_name, title='', level='', speech_type='',
         },
         'reading_summary': reading_summary,
     }
+    if profile.get("style_mode") == "material":
+        _enforce_material_style_guard(profile)
     return profile
 
 
@@ -899,7 +1140,8 @@ def main():
     parser.add_argument('--min-sample-chars', type=int, default=100,
                         help='有效样本的最少非空白字符数，默认 100')
     parser.add_argument('--level', default='', help='层级（company_leader/group_leader/department_head）')
-    parser.add_argument('--speech-type', default='', help='讲话类型（host_speech/leader_speech/expert_speech/support_speech/work_report）')
+    parser.add_argument('--speech-type', default='',
+                        help='讲话类型（host_speech/leader_speech/expert_speech/support_speech/work_report/签约致辞/谈参；也接受 signing_speech、negotiation_talk 别名）')
     parser.add_argument('--role-tag', default='', help='角色标签（如"会议主持人"）')
     parser.add_argument('--document-type', default='', help='文体类型（如"主持词""领导讲话"）')
     parser.add_argument('--scene-context', default='', help='场景上下文描述')
