@@ -1,0 +1,435 @@
+{
+  "version": "3.3.0",
+  "description": "领导讲话扩写助手 v3.3 - 结构化对话收集规则配置（11维度，智能跳过，合规检查）",
+  "interaction_mode": "smart_single_round",
+  "principle": "style_profile可选，缺省使用戎劲光画像与SXYSd行业preset；显式generic使用通用风格，显式sxysd使用行业preset + 智能解析输入 + 支持文本/半成品Word输入 + 合规检查",
+  
+  "input_type_detection": {
+    "description": "v3.3新增：自动检测输入类型（纯文本 vs 半成品Word文档）",
+    "supported_types": {
+      "text": {
+        "description": "用户直接输入一段文字描述需求",
+        "detection": "input is plain text string",
+        "handling": "按11维度解析，缺失项弹窗收集"
+      },
+      "word_half_done": {
+        "description": "用户上传一个半成品Word文档，需要扩写/完善",
+        "detection": "input is .docx/.doc file path or attachment",
+        "handling": "先提取文档全文，再按11维度解析已有内容，仅对缺失/不明确项弹窗"
+      }
+    }
+  },
+  
+  "semantic_clarity_rules": {
+    "description": "v3.3新增：语义明确度判定规则 - 明确的不弹窗，不明确的弹窗询问",
+    "principle": "输入中已明确提及的维度直接采用，仅对未提及或语义模糊的维度弹窗",
+    "clarity_threshold": {
+      "high_confidence": 0.8,
+      "description": "置信度>=0.8视为语义明确，直接采用不弹窗",
+      "action": "skip_popup"
+    },
+    "ambiguous_threshold": {
+      "low_confidence": 0.3,
+      "description": "置信度<0.3视为完全缺失，需弹窗收集",
+      "action": "popup_required"
+    },
+    "medium_confidence": {
+      "range": "0.3-0.8",
+      "description": "部分识别但不够明确，弹窗确认",
+      "action": "popup_with_pre-filled"
+    },
+    "always_popup": [],
+    "never_auto_skip": ["content_theme", "outline"],
+    "note": "style_profile未指定时默认戎劲光；content_theme和outline即使检测到也弹窗确认（核心内容不可猜）"
+  },
+  
+  "input_parsing": {
+    "dimensions": [
+      {
+        "id": "style_profile",
+        "name": "风格模式或领导风格档案",
+        "required": false,
+        "priority": 1,
+        "keywords": ["风格", "像", "参考", "按照", "类似", "那种", "领导A", "领导B", "领导C", "戎劲光", "戎总", "generic", "sxysd", "山西云时代", "通用风格"],
+        "patterns": [
+          "(按照.+(?:书记|总|经理|主任)的风格)",
+          "(参考.+(?:书记|总|经理|主任)的)",
+          "(像.+(?:书记|总|经理|主任)那样)",
+          "(领导A|领导B|领导C|戎劲光|戎总)",
+          "(generic|通用(?:风格)?)",
+          "(sxysd|山西云时代(?:行业)?风格)"
+        ]
+      },
+      {
+        "id": "content_theme",
+        "name": "讲话主题",
+        "required": true,
+        "priority": 2,
+        "keywords": ["销售", "安全", "科技", "科技信息", "数字化转型", "人工智能", "党建", "生产", "经营", "管理", "创新", "团队", "培训", "信息化", "AI", "铜矿", "进销存", "铜价"],
+        "patterns": [
+          "(销售业务)", "(安全生产)", "(科技信息)", "(数字化转型)",
+          "(人工智能)", "(党建工作)", "(经营管理)"
+        ]
+      },
+      {
+        "id": "meeting_background",
+        "name": "会议背景",
+        "required": true,
+        "priority": 3,
+        "keywords": ["背景", "目的", "召开", "为了", "贯彻", "落实", "推进", "部署"],
+        "patterns": [
+          "(.{5,50}会议)",
+          "(为(?:深入)?(?:贯彻|落实|推进).{5,30})"
+        ]
+      },
+      {
+        "id": "meeting_time",
+        "name": "会议时间",
+        "required": false,
+        "priority": 4,
+        "keywords": ["今天", "明天", "下周", "本月", "本季度", "2026", "2027", "8月", "9月"],
+        "patterns": [
+          "(202\\d年\\d{1,2}月\\d{1,2}日)",
+          "(\\d{1,2}月\\d{1,2}日)",
+          "(下周[一二三四五六日天])",
+          "(今[天])",
+          "(明[天])"
+        ]
+      },
+      {
+        "id": "meeting_location",
+        "name": "会议地点",
+        "required": false,
+        "priority": 5,
+        "keywords": ["北京", "总部", "郑州", "视频", "现场", "会议室"],
+        "patterns": [
+          "(北京(?:总部)?)",
+          "(郑州)",
+          "(视频会议)",
+          "(现场)"
+        ]
+      },
+      {
+        "id": "outline",
+        "name": "讲话大纲",
+        "required": true,
+        "priority": 6,
+        "keywords": ["提纲", "要点", "大纲", "主要讲", "第一", "一是", "1.", "2."],
+        "patterns": [
+          "((?:一是|第一|1[.、]).{5,})",
+          "((?:二是|第二|2[.、]).{5,})",
+          "((?:三是|第三|3[.、]).{5,})"
+        ]
+      },
+      {
+        "id": "key_points",
+        "name": "要强调的关键点",
+        "required": false,
+        "priority": 7,
+        "keywords": ["重点", "强调", "突出", "多讲", "少讲", "不要", "关键"],
+        "patterns": [
+          "(重点(?:讲|突出|强调).{3,})",
+          "(多讲.{3,})",
+          "(少讲.{3,})",
+          "(不要(?:讲|提).{3,})"
+        ]
+      },
+      {
+        "id": "audience_level",
+        "name": "听众层级",
+        "required": false,
+        "priority": 8,
+        "keywords": ["上级", "平级", "下级", "部署", "汇报", "交流", "检查"],
+        "patterns": [
+          "(有上级(?:在场|参加))",
+          "(平级(?:交流|同事))",
+          "(向下(?:部署|级))"
+        ]
+      },
+      {
+        "id": "length_preference",
+        "name": "篇幅偏好",
+        "required": false,
+        "priority": 9,
+        "keywords": ["分钟", "字", "简明", "详细", "充实", "简短"],
+        "patterns": [
+          "(\\d+分钟)", "(\\d+字)",
+          "(简明扼要)", "(标准充实)", "(详尽细致)"
+        ]
+      },
+      {
+        "id": "tone_preference",
+        "name": "语气基调",
+        "required": false,
+        "priority": 10,
+        "keywords": ["肯定", "鼓励", "中性", "客观", "严肃", "批评", "激励", "动员"],
+        "patterns": [
+          "(肯定鼓励)", "(中性客观)", "(严肃批评)", "(激励动员)"
+        ]
+      },
+      {
+        "id": "special_requirements",
+        "name": "特殊要求",
+        "required": false,
+        "priority": 11,
+        "keywords": ["不要", "注意", "回避", "敏感", "分寸", "特别"],
+        "patterns": [
+          "(不要(?:提|讲|用).{3,})",
+          "(注意.{3,})",
+          "(回避.{3,})"
+        ]
+      }
+    ]
+  },
+  
+  "popup_rules": {
+    "max_questions_per_round": 11,
+    "total_max_rounds": 2,
+    "priority_order": [
+      "style_profile",
+      "content_theme",
+      "meeting_background",
+      "outline",
+      "meeting_time",
+      "meeting_location",
+      "key_points",
+      "audience_level",
+      "length_preference",
+      "tone_preference",
+      "special_requirements"
+    ],
+    "skip_if_provided": true,
+    "allow_skip_optional": true,
+    "force_style_profile_first": false,
+    
+    "round_distribution": {
+      "round_1": {
+        "focus": "all_missing",
+        "max_questions": 11,
+        "description": "一次性收集所有缺失维度（必填+选填），必填项不可跳过，选填项可跳过",
+        "allow_skip": true,
+        "first_question_must_be": "content_theme"
+      },
+      "round_2": {
+        "focus": "conditional_followup",
+        "max_questions": 3,
+        "description": "条件触发的追问（大纲过简/语气冲突/敏感提示时触发）",
+        "allow_skip": true,
+        "trigger_conditions": [
+          "outline_points < 3",
+          "tone_preference conflicts with style_profile tone",
+          "special_requirements contains sensitive keywords"
+        ]
+      }
+    }
+  },
+  
+  "popup_questions": {
+    "style_profile": {
+      "question": "需要采用哪种风格？未指定时默认戎劲光；也可选择通用风格、山西云时代行业风格、阳军或其他领导画像。",
+      "type": "single_choice",
+      "options": [
+        {"label": "通用风格", "value": "generic", "description": "仅使用公文基线和中性通用风格"},
+        {"label": "山西云时代行业风格", "value": "sxysd", "description": "叠加 SXYSd 行业 preset，不叠加个人画像"},
+        {"label": "领导A（强硬型 / 数据密集风格）", "value": "领导A", "description": "强硬型语气，数据密集，成就动词，问题导向"},
+        {"label": "领导B（权威型 / 主持词风格）", "value": "领导B", "description": "权威型语气，议程过渡语密集，一要二要三要结构"},
+        {"label": "领导C（亲和型 / 领导讲话风格）", "value": "领导C", "description": "亲和型语气，五段排比，肯定成绩+部署要求"},
+        {"label": "戎劲光（默认；强硬型 / 经营与市场）", "value": "戎劲光", "description": "21 篇讲话重建的个人画像，默认叠加 SXYSd 行业层；样本数 21，置信度 0.8084"},
+        {"label": "阳军（亲和型 / 政治引领与经营动员）", "value": "阳军", "description": "yj 定制画像：20 篇内部讲话，政治引领开场、第一/第二分项、以…为…句式密集、感叹号召多；叠加 SXYSd 行业层"},
+        {"label": "上传历史讲话稿学习新领导风格", "value": "custom_learn", "description": "上传1-5篇领导历史讲话稿，自动提取风格档案"},
+        {"label": "自定义输入领导代号", "value": "custom_input", "description": "手动输入领导代号，系统搜索已有档案"}
+      ],
+      "required": false,
+      "cannot_skip": false
+    },
+    "content_theme": {
+      "question": "讲话的核心主题是什么？",
+      "type": "single_choice_with_input",
+      "options": [
+        {"label": "销售业务/市场拓展", "value": "sales", "description": "销售业绩、市场开拓、客户管理"},
+        {"label": "安全生产/风险管控", "value": "safety", "description": "安全生产、风险防控、隐患排查"},
+        {"label": "科技信息/数字化转型", "value": "technology", "description": "科技创新、数字化转型、AI应用"},
+        {"label": "党建/党风廉政", "value": "party_building", "description": "党建工作、廉政建设、组织建设"},
+        {"label": "综合/全面工作", "value": "comprehensive", "description": "综合工作汇报，涵盖多个方面"}
+      ],
+      "required": true
+    },
+    "meeting_background": {
+      "question": "会议召开的背景和目的是？",
+      "type": "text_input",
+      "placeholder": "如：集团数字化转型推进会、年度安全工作部署会",
+      "required": true
+    },
+    "meeting_time": {
+      "question": "讲话的日期是？",
+      "type": "text_input",
+      "placeholder": "如：2026年8月20日",
+      "required": false
+    },
+    "meeting_location": {
+      "question": "会议举办地点是？",
+      "type": "single_choice_with_input",
+      "options": [
+        {"label": "北京总部", "value": "beijing_hq"},
+        {"label": "视频会议", "value": "video"},
+        {"label": "郑州", "value": "zhengzhou"},
+        {"label": "其他地点", "value": "other"}
+      ],
+      "required": false
+    },
+    "outline": {
+      "question": "请提供讲话大纲/要点（每行一条）",
+      "type": "textarea",
+      "placeholder": "如：\n1.上半年AI落地成效\n2.问题差距分析\n3.下步重点工作部署",
+      "required": true
+    },
+    "key_points": {
+      "question": "需要重点强调哪些内容？",
+      "type": "text_input",
+      "placeholder": "如：重点讲昆仑大模型落地成效、多讲团队建设",
+      "required": false
+    },
+    "audience_level": {
+      "question": "听众的层级是？",
+      "type": "single_choice",
+      "options": [
+        {"label": "有上级领导出席", "value": "upward", "description": "向上汇报，有上级在场"},
+        {"label": "平级交流", "value": "peer", "description": "平级同事交流"},
+        {"label": "向下部署", "value": "downward", "description": "向下级部署工作"}
+      ],
+      "required": false
+    },
+    "length_preference": {
+      "question": "希望的篇幅长度？",
+      "type": "single_choice",
+      "options": [
+        {"label": "简明扼要（5-8分钟）", "value": "brief", "description": "约1500-2000字"},
+        {"label": "标准充实（15-20分钟）", "value": "standard", "description": "约3000-4000字"},
+        {"label": "详尽细致（30分钟+）", "value": "detailed", "description": "约5000字以上"},
+        {"label": "极简版（2-3分钟）", "value": "minimal", "description": "约800-1000字"}
+      ],
+      "required": false
+    },
+    "tone_preference": {
+      "question": "讲话的整体基调？",
+      "type": "single_choice",
+      "options": [
+        {"label": "肯定鼓励", "value": "positive", "description": "肯定成绩，鼓励士气"},
+        {"label": "中性客观", "value": "neutral", "description": "客观陈述，不偏不倚"},
+        {"label": "严肃批评", "value": "critical", "description": "严肃指出问题，批评不足"},
+        {"label": "激励动员", "value": "motivational", "description": "号召动员，鼓舞士气"}
+      ],
+      "required": false
+    },
+    "special_requirements": {
+      "question": "是否有特殊要求？（政治敏感点/需回避内容/特别注意事项）",
+      "type": "text_input",
+      "placeholder": "如：不要提XX数据、注意XX表述分寸",
+      "required": false
+    }
+  },
+  
+  "deep_inquiry_triggers": {
+    "outline_too_brief": {
+      "condition": "outline_points < 3",
+      "question": "您的大纲比较简略，能否补充更多要点？比如具体要讲哪些成绩、哪些问题、哪些部署？",
+      "type": "text_input"
+    },
+    "tone_conflict": {
+      "condition": "tone_preference conflicts with style_profile dominant_tone",
+      "question": "您选择的语气基调与领导风格档案的主导语气存在差异，是否按您指定的语气生成？（领导档案主导语气：{dominant_tone}）",
+      "type": "single_choice",
+      "options": [
+        {"label": "按我指定的语气生成", "value": "user_preference"},
+        {"label": "按领导风格档案的语气生成", "value": "profile_preference"},
+        {"label": "两者融合，领导风格为主，语气按我指定调整", "value": "blend"}
+      ]
+    },
+    "sensitive_content": {
+      "condition": "special_requirements contains keywords: 敏感|保密|内部|不要提",
+      "question": "您提到的特殊要求涉及敏感内容，请确认具体需要回避的表述范围？",
+      "type": "text_input"
+    }
+  },
+  
+  "uncertainty_confirmation": {
+    "description": "Phase 6.7 不确定点人工确认配置",
+    "max_per_round": 5,
+    "categories_order": ["political", "data", "style"],
+    "categories": {
+      "political": {
+        "name": "政治表述不确定点",
+        "must_confirm": true,
+        "cannot_skip": true,
+        "options_per_item": [
+          {"label": "采用AI建议", "value": "accept"},
+          {"label": "保持原始表述", "value": "keep"},
+          {"label": "用户自定义修改", "value": "custom"}
+        ]
+      },
+      "data": {
+        "name": "数据引用不确定点",
+        "must_confirm": true,
+        "cannot_skip": false,
+        "options_per_item": [
+          {"label": "采用AI建议", "value": "accept"},
+          {"label": "保持原始表述", "value": "keep"},
+          {"label": "用户自定义修改", "value": "custom"}
+        ]
+      },
+      "style": {
+        "name": "风格匹配不确定点",
+        "must_confirm": false,
+        "cannot_skip": false,
+        "options_per_item": [
+          {"label": "采用AI建议", "value": "accept"},
+          {"label": "保持原始表述", "value": "keep"},
+          {"label": "用户自定义修改", "value": "custom"}
+        ]
+      }
+    }
+  },
+  
+  "zero_popup_condition": {
+    "description": "信息摘要和核心内容仍需确认；未指定风格时默认使用戎劲光画像",
+    "required_dimensions": ["content_theme", "meeting_background", "outline"],
+    "min_rounds": 1,
+    "note": "风格选择不是阻断条件；核心主题、会议背景和提纲仍须由用户明确"
+  },
+  
+  "compliance_check": {
+    "description": "v3.3新增：生成结果后的合规检查配置",
+    "phase": "6.8",
+    "trigger": "post_generation",
+    "script": "scripts/compliance_checker.py",
+    "check_categories": {
+      "political_sensitive": {
+        "name": "政治敏感词检查",
+        "severity": "P0",
+        "description": "检查是否包含政治敏感词汇、不规范政治表述",
+        "action_on_hit": "block_delivery_and_warn"
+      },
+      "forbidden_words": {
+        "name": "违禁词汇检查",
+        "severity": "P0",
+        "description": "检查是否包含网络违禁词汇、不当用语",
+        "action_on_hit": "block_delivery_and_warn"
+      },
+      "sensitive_topics": {
+        "name": "敏感话题检查",
+        "severity": "P1",
+        "description": "检查是否涉及敏感话题（如宗教、民族、领土等）",
+        "action_on_hit": "warn_and_mark"
+      },
+      "improper_expressions": {
+        "name": "不当表述检查",
+        "severity": "P1",
+        "description": "检查是否存在表述不当、用词不规范的情况",
+        "action_on_hit": "warn_and_suggest"
+      }
+    },
+    "blocking_severity": ["P0"],
+    "report_format": "json",
+    "output": "compliance_report.json"
+  }
+}

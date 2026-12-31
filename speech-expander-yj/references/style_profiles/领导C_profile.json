@@ -1,0 +1,265 @@
+{
+  "leader_name": "领导C",
+  "title": "集团部门主要负责人",
+  "level": "group_leader",
+  "speech_type": "leader_speech",
+  "role_tag": "集团高层领导",
+  "document_type": "领导讲话",
+  "scene_context": "多场景工作部署讲话",
+  "vocabulary_fingerprint": {
+    "high_freq_words": [
+      "创新",
+      "数字化",
+      "转型",
+      "科技",
+      "发展",
+      "企业",
+      "数据",
+      "一是",
+      "二是",
+      "三是",
+      "机制",
+      "强化",
+      "建立",
+      "年轻人",
+      "不是",
+      "关键",
+      "基层",
+      "就是",
+      "推动",
+      "智能"
+    ],
+    "signature_phrases": [
+      "。下面，"
+    ],
+    "term_density": 0.0016,
+    "total_words": 3656,
+    "unique_words": 1072
+  },
+  "sentence_features": {
+    "avg_sentence_length": 23.7,
+    "max_sentence_length": 123,
+    "parallelism_ratio": 0.0,
+    "rhetorical_question_ratio": 0.0,
+    "exclamation_ratio": 0.0,
+    "long_sentence_ratio": 0.0209,
+    "total_sentences": 239
+  },
+  "paragraph_features": {
+    "avg_paragraph_length": 1196.0,
+    "max_paragraph_length": 1276,
+    "heading_patterns": {
+      "level1": 0,
+      "level2": 0,
+      "level3": 0,
+      "level4": 0
+    },
+    "argument_evidence_conclusion_ratio": [
+      0.02,
+      0.96,
+      0.02
+    ],
+    "total_paragraphs": 5
+  },
+  "rhetoric_style": {
+    "antithesis_ratio": 0.0293,
+    "metaphor_ratio": 0.5356,
+    "numerical_summary": [
+      "四",
+      "一",
+      "三"
+    ],
+    "golden_sentence_templates": [
+      "以数据治理为根基，打牢数字化",
+      "以业务场景为牵引，推动数字化",
+      "以智能技术为引擎，加速培育新",
+      "以人才队伍为支撑，夯实数字化",
+      "以应用场景为牵引，推动技术落",
+      "以协同创新为纽带，构建开放创",
+      "以成果转化为目标，打通创新\"",
+      "以人才培养为根基，厚植创新土"
+    ]
+  },
+  "data_style": {
+    "data_density": 0.0167,
+    "data_presentation": "对比型",
+    "data_count": 4
+  },
+  "political_density": {
+    "central_spirit_ratio": 0.0015,
+    "group_strategy_ratio": 0.001,
+    "political_mention_count": 3,
+    "strategic_mention_count": 1
+  },
+  "tone_profile": {
+    "dominant_tone": "亲和型",
+    "tone_scores": {
+      "强硬型": 20,
+      "温和型": 13,
+      "亲和型": 42,
+      "权威型": 8
+    },
+    "mood_variation": "待分析"
+  },
+  "signature_expressions": [
+    {
+      "type": "开场/过渡语",
+      "pattern": "同志们[，,]",
+      "count": 5,
+      "examples": [
+        "同志们，"
+      ]
+    },
+    {
+      "type": "排比结构-一是",
+      "pattern": "一是.{5,30}[。；]",
+      "count": 12,
+      "examples": [
+        "一是要向书本学。读书是成本最低的投资。",
+        "一是强化组织保障。成立科技创新领导小组，统筹协调重大事项。",
+        "一是基础设施不断完善，建成云计算中心，实现网络全覆盖；"
+      ]
+    },
+    {
+      "type": "排比结构-二是",
+      "pattern": "二是.{5,30}[。；]",
+      "count": 10,
+      "examples": [
+        "二是要向实践学。纸上得来终觉浅，绝知此事要躬行。",
+        "二是要常怀感恩之心。",
+        "二是强化协同配合。各项工作涉及多个部门，不能\"各扫门前雪\"。"
+      ]
+    },
+    {
+      "type": "排比结构-三是",
+      "pattern": "三是.{5,30}[。；]",
+      "count": 12,
+      "examples": [
+        "三是要常怀进取之心。年轻就是资本，但资本不等于能力。",
+        "三是要以智能技术为引擎，加速培育新质生产力。",
+        "三是体制机制改革深化，释放了创新活力和发展动力。"
+      ]
+    },
+    {
+      "type": "排比结构-四是",
+      "pattern": "四是.{5,30}[。；]",
+      "count": 3,
+      "examples": [
+        "四是要以人才培养为根基，厚植创新土壤。人才是创新的第一资源。",
+        "四是要防风险、守底线，在安全合规上取得新巩固。",
+        "四是要以人才队伍为支撑，夯实数字化转型根基。"
+      ]
+    },
+    {
+      "type": "方针句式",
+      "pattern": "以.{2,10}为.{2,10}[，,]",
+      "count": 8,
+      "examples": [
+        "以人才队伍为支撑，",
+        "以成果转化为目标，",
+        "以协同创新为纽带，"
+      ]
+    },
+    {
+      "type": "配合型表达",
+      "pattern": "配合.{2,15}",
+      "count": 3,
+      "examples": [
+        "配合，更离不开全体干部员工的共同努",
+        "配合的结果。在此，我代表公司，向大",
+        "配合。各项工作涉及多个部门，不能\""
+      ]
+    },
+    {
+      "type": "参与型表达",
+      "pattern": "参与.{2,15}",
+      "count": 1,
+      "examples": [
+        "参与者和推动者\"。"
+      ]
+    },
+    {
+      "type": "支撑型表达",
+      "pattern": "支撑.{2,15}",
+      "count": 1,
+      "examples": [
+        "支撑，夯实数字化转型根基。数字化转"
+      ]
+    },
+    {
+      "type": "协同型表达",
+      "pattern": "协同.{2,15}",
+      "count": 7,
+      "examples": [
+        "协同配合的结果。在此，我代表公司，",
+        "协同创新平台。推动跨部门、跨专业联",
+        "协同才能突破。"
+      ]
+    },
+    {
+      "type": "成果引用",
+      "pattern": "实现[\\\"\"\"].{2,10}[\\\"\"\"]",
+      "count": 2,
+      "examples": [
+        "实现\"双过半\"",
+        "实现\"一网通办\""
+      ]
+    },
+    {
+      "type": "结尾语",
+      "pattern": "谢谢大家[！!]?",
+      "count": 5,
+      "examples": [
+        "谢谢大家！"
+      ]
+    },
+    {
+      "type": "号召语",
+      "pattern": "让我们.{2,15}",
+      "count": 3,
+      "examples": [
+        "让我们以\"咬定青山不放松\"的韧劲、\"",
+        "让我们以坚定的信心、务实的作风、有力"
+      ]
+    }
+  ],
+  "role_specific_features": {
+    "leader_speech_features": {
+      "commendation_phrases": 0,
+      "deployment_imperatives": 0,
+      "parallelism_count": 37,
+      "high_level_positioning": true
+    }
+  },
+  "deep_style_analysis": {
+    "opening_pattern": [
+      "同志们开场",
+      "直入主题"
+    ],
+    "ending_pattern": [
+      "谢谢大家结尾",
+      "号召结尾"
+    ],
+    "structure_pattern": [
+      "一是二是三是排比"
+    ],
+    "data_usage_pattern": {
+      "exact_numbers": 3,
+      "percentages": 2,
+      "large_numbers": 0,
+      "comparisons": 0,
+      "achievements_in_quotes": 32
+    },
+    "narrative_perspective": {
+      "first_person_singular": 15,
+      "first_person_plural": 13,
+      "representative_voice": 3,
+      "imperative_voice": 2
+    }
+  },
+  "learning_metadata": {
+    "sample_count": 5,
+    "learning_date": "2026-08-14",
+    "confidence_score": 0.95
+  }
+}

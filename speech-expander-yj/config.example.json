@@ -1,0 +1,64 @@
+{
+  "_comment": "【配置模板】复制为 config.json 后再填凭证。config.json 已在 .gitignore 中，不会被提交。",
+  "_warning": "使用前请填写以下配置项，或设置对应的环境变量（环境变量优先级高于本文件）",
+  "_version": "1.6.0-yj",
+  "_quick_start": "1. 复制本文件为 config.json 2. 填写需要的配置项（或改用环境变量） 3. provider 支持 baidu / whisper / tesseract / frame_only",
+
+  "speech": {
+    "_service": "语音转写提供商",
+    "_options": "baidu | whisper | frame_only",
+    "provider": "frame_only",
+    "api_key": "",
+    "secret_key": "",
+    "api_url": "",
+    "model": "whisper-1",
+    "_how_to_get": {
+      "baidu": "1.访问 https://ai.baidu.com/ 2.创建应用 3.开通语音识别 4.复制API Key和Secret Key",
+      "whisper": "1.选择OpenAI兼容的语音识别服务（自建或第三方均可） 2.获取API Key 3.可选设置 model（默认whisper-1）"
+    }
+  },
+
+  "ocr": {
+    "_service": "图片OCR提供商",
+    "_options": "baidu | tesseract | frame_only",
+    "provider": "frame_only",
+    "api_key": "",
+    "secret_key": "",
+    "tesseract_cmd": "",
+    "tesseract_lang": "chi_sim+eng",
+    "_how_to_get": {
+      "baidu": "1.访问 https://ai.baidu.com/ 2.创建应用 3.开通通用文字识别和手写识别 4.复制API Key和Secret Key",
+      "tesseract": "Windows: https://github.com/UB-Mannheim/tesseract/wiki | Linux: sudo apt install tesseract-ocr tesseract-ocr-chi-sim | Mac: brew install tesseract tesseract-lang"
+    }
+  },
+
+  "style": {
+    "_description": "风格preset设置",
+    "default_preset": "戎劲光",
+    "custom_presets_dir": ""
+  },
+
+  "formatting": {
+    "_description": "Word输出格式偏好（通用公文汇报规范，默认参照GB/T 9704-2012）",
+    "title_font": "黑体",
+    "title_size": 22,
+    "body_font": "仿宋",
+    "body_size": 16,
+    "line_spacing": 28,
+    "first_line_indent": 2,
+    "margin_top": 3.7,
+    "margin_bottom": 3.5,
+    "margin_left": 2.8,
+    "margin_right": 2.6,
+    "data_format_enabled": true,
+    "safety_check_enabled": true
+  },
+
+  "_environment_variables": {
+    "_priority": "环境变量优先级高于本配置文件",
+    "_speech": "SPEECH_PROVIDER / SPEECH_API_KEY / SPEECH_SECRET_KEY / WHISPER_API_KEY / WHISPER_MODEL",
+    "_ocr": "OCR_PROVIDER / OCR_API_KEY / OCR_SECRET_KEY / TESSERACT_CMD / TESSERACT_LANG",
+    "_style": "STYLE_DEFAULT_PRESET",
+    "_backward_compat": "BAIDU_SPEECH_API_KEY / BAIDU_SPEECH_SECRET_KEY / BAIDU_OCR_API_KEY / BAIDU_OCR_SECRET_KEY（向后兼容v1.2.0）"
+  }
+}

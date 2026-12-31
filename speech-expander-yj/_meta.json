@@ -1,0 +1,5 @@
+{
+  "version": "1.6.0-yj",
+  "contentSha256": "c50f77ed1a2ddf086cce4bb13482fbb11e941237161a2c77127fab9f38df80c3",
+  "hashScope": "SHA-256 over sorted package files, excluding _meta.json, .git/, __pycache__/, *.pyc, run artifacts (history/, feedback/, .speech_checkpoints/, outputs/, test_outputs/) and the local config.json; each relative POSIX path and file bytes are NUL-delimited (path NUL bytes NUL)."
+}

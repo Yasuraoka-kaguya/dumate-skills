@@ -1,0 +1,1229 @@
+{
+  "leader_name": "戎劲光",
+  "organization": "山西云时代技术有限公司",
+  "title": "总经理、副董事长",
+  "level": "company_leader",
+  "speech_type": "leader_speech",
+  "role_tag": "公司领导",
+  "document_type": "领导讲话",
+  "scene_context": "2025至2026年生产经营调度会等公司经营管理会议讲话",
+  "usage_note": "语料为2025—2026年公司内部生产经营调度会及专题会上的讲评与部署，特征是直陈问题、点名到单位和责任人、命令式表述多、铺垫少。内部会议讲话可直接套用；对外致辞、上级汇报、述职等场景保留白话和凝练标题，但需下调点名批评和命令式表述，语气向稳健、正面收敛。",
+  "vocabulary_fingerprint": {
+    "high_freq_words": [
+      "发展",
+      "市场",
+      "项目",
+      "目标",
+      "板块",
+      "经营",
+      "能力",
+      "产品",
+      "优势",
+      "服务",
+      "加强",
+      "任务",
+      "做好",
+      "指标",
+      "提升",
+      "拓展",
+      "创新",
+      "强化",
+      "统筹",
+      "企业"
+    ],
+    "signature_phrases": [
+      "市场拓展",
+      "各子分公司",
+      "生产经营",
+      "目标任务",
+      "年度目标",
+      "完成年度",
+      "比较优势",
+      "铜基材料",
+      "数字信息板块",
+      "发展运营部"
+    ],
+    "term_density": 0.0045,
+    "total_words": 15640,
+    "unique_words": 2344,
+    "word_document_frequency": {
+      "发展": 21,
+      "市场": 21,
+      "项目": 20,
+      "目标": 17,
+      "板块": 16,
+      "经营": 19,
+      "能力": 17,
+      "产品": 16,
+      "优势": 18,
+      "服务": 16,
+      "加强": 17,
+      "任务": 18,
+      "做好": 16,
+      "指标": 13,
+      "提升": 18,
+      "拓展": 16,
+      "创新": 13,
+      "强化": 16,
+      "统筹": 14,
+      "企业": 17
+    },
+    "signature_phrase_support": [
+      {
+        "phrase": "市场拓展",
+        "sample_count": 14,
+        "count": 28,
+        "mean_occurrences_per_1000_chars": 0.9649
+      },
+      {
+        "phrase": "各子分公司",
+        "sample_count": 13,
+        "count": 28,
+        "mean_occurrences_per_1000_chars": 1.0817
+      },
+      {
+        "phrase": "生产经营",
+        "sample_count": 10,
+        "count": 26,
+        "mean_occurrences_per_1000_chars": 0.9792
+      },
+      {
+        "phrase": "目标任务",
+        "sample_count": 9,
+        "count": 15,
+        "mean_occurrences_per_1000_chars": 0.7045
+      },
+      {
+        "phrase": "年度目标",
+        "sample_count": 9,
+        "count": 15,
+        "mean_occurrences_per_1000_chars": 0.5497
+      },
+      {
+        "phrase": "完成年度",
+        "sample_count": 9,
+        "count": 12,
+        "mean_occurrences_per_1000_chars": 0.5118
+      },
+      {
+        "phrase": "比较优势",
+        "sample_count": 8,
+        "count": 15,
+        "mean_occurrences_per_1000_chars": 0.5272
+      },
+      {
+        "phrase": "铜基材料",
+        "sample_count": 8,
+        "count": 15,
+        "mean_occurrences_per_1000_chars": 0.4763
+      },
+      {
+        "phrase": "数字信息板块",
+        "sample_count": 8,
+        "count": 12,
+        "mean_occurrences_per_1000_chars": 0.4367
+      },
+      {
+        "phrase": "发展运营部",
+        "sample_count": 8,
+        "count": 11,
+        "mean_occurrences_per_1000_chars": 0.3826
+      }
+    ],
+    "aggregation": "词频按每篇有效词数归一化后等权平均；短语按跨篇覆盖和篇内频率排序。"
+  },
+  "sentence_features": {
+    "avg_sentence_length": 55.1905,
+    "max_sentence_length": 258,
+    "parallelism_ratio": 0.0029,
+    "rhetorical_question_ratio": 0.0022,
+    "exclamation_ratio": 0.0015,
+    "long_sentence_ratio": 0.2452,
+    "total_sentences": 508
+  },
+  "paragraph_features": {
+    "avg_paragraph_length": 275.9143,
+    "max_paragraph_length": 1352,
+    "heading_patterns": {
+      "level1": 0,
+      "level2": 7,
+      "level3": 8,
+      "level4": 11
+    },
+    "argument_evidence_conclusion_ratio": [
+      0.1914,
+      0.6176,
+      0.1914
+    ],
+    "total_paragraphs": 131
+  },
+  "rhetoric_style": {
+    "antithesis_ratio": 0.404,
+    "metaphor_ratio": 0.0,
+    "numerical_summary": [
+      "一",
+      "二",
+      "三",
+      "四",
+      "五",
+      "六",
+      "七"
+    ],
+    "golden_sentence_templates": [
+      "专题会上讲过，不再重复。针对公司治",
+      "以“质优价廉”为导向，持续优化产",
+      "以做得好，就是因为他们将自身业务纳",
+      "以利润为中心，其他信息化",
+      "以客户为中心”的工作理念",
+      "以年底结算为切入口，建立健全",
+      "以年底结算为契机，进一步改革",
+      "以年度目标为导向，围绕“盘点",
+      "以总体国家安全观为指导，全面加强安",
+      "以数据为支撑的决策分析类",
+      "以数据为支撑的标杆解决方",
+      "以目标为引领，把压力变成",
+      "以省市贯通项目为核心抓手，强化公",
+      "以辛苦换口碑，为公司长远发展赢得",
+      "以辛苦换安全，为公司高质量发展筑",
+      "以项目为切入点，合理配置",
+      "以项目为牵引，加强战略重",
+      "以项目运营为依托，全面拓展应",
+      "游资源，打造资源再生利用中心，保障",
+      "点是落实、落实、再落实。为进一步落",
+      "给的引进消化吸收再创新，推动公司技",
+      "资本金、股票回购再贷款、股票减持、",
+      "，打造区域性资源再生利用中心；三要"
+    ]
+  },
+  "data_style": {
+    "data_density": 0.089,
+    "data_presentation": "对比型",
+    "data_count": 53
+  },
+  "political_density": {
+    "central_spirit_ratio": 0.0024,
+    "group_strategy_ratio": 0.007,
+    "political_mention_count": 25,
+    "strategic_mention_count": 50
+  },
+  "tone_profile": {
+    "dominant_tone": "强硬型",
+    "tone_scores": {
+      "强硬型": 4.9271,
+      "温和型": 3.7203,
+      "亲和型": 1.4392,
+      "权威型": 1.7251
+    },
+    "tone_score_unit": "每千非空白字符的命中次数，按有效文件等权平均",
+    "raw_marker_counts": {
+      "强硬型": 127,
+      "温和型": 93,
+      "亲和型": 54,
+      "权威型": 44
+    },
+    "mood_variation": "待分析"
+  },
+  "signature_expressions": [
+    {
+      "type": "协同型表达",
+      "pattern": "协同.{2,15}",
+      "count": 33,
+      "sample_count": 16,
+      "examples": [
+        "协同。要着力提升营销人员专业能力，",
+        "协同与价值共赢，共同构建公平透明、",
+        "协同发展的产业生态。"
+      ],
+      "mean_occurrences_per_1000_chars": 1.2092
+    },
+    {
+      "type": "要求结构",
+      "pattern": "(一要|二要|三要).{5,30}",
+      "count": 62,
+      "sample_count": 15,
+      "examples": [
+        "一要强化“干”的意识。作为领导干部要坚持“干”字当头，不要墨守成",
+        "二要抓住重点工作。工作中要善于抓住重点带动全局，抓主要矛盾和矛盾",
+        "三要加大融合反哺力度。要坚决贯彻落实关于加强各子分公司之间融合互"
+      ],
+      "mean_occurrences_per_1000_chars": 2.4981
+    },
+    {
+      "type": "方针句式",
+      "pattern": "以.{2,10}为.{2,10}[，,]",
+      "count": 16,
+      "sample_count": 12,
+      "examples": [
+        "以项目为牵引，",
+        "以研究院、实验室公司为依托，",
+        "以“质优价廉”为导向，"
+      ],
+      "mean_occurrences_per_1000_chars": 0.6111
+    },
+    {
+      "type": "对仗句式",
+      "pattern": "坚持.{2,10}[，,].{2,10}",
+      "count": 20,
+      "sample_count": 11,
+      "examples": [
+        "坚持“干”字当头，不要墨守成规、按部就",
+        "坚持传统产业反哺新兴产业，中条山集团、北方铜业",
+        "坚持平台思维、数据价值，促进生态共荣、集群发"
+      ],
+      "mean_occurrences_per_1000_chars": 0.7746
+    },
+    {
+      "type": "支撑型表达",
+      "pattern": "支撑.{2,15}",
+      "count": 20,
+      "sample_count": 11,
+      "examples": [
+        "支撑，这是重大发展机遇。我们必须从",
+        "支撑且适度超前的解决方案。要推动实",
+        "支撑全公司战略目标，以全公司发展规"
+      ],
+      "mean_occurrences_per_1000_chars": 0.7848
+    },
+    {
+      "type": "排比结构-一是",
+      "pattern": "一是.{5,30}[。；]",
+      "count": 8,
+      "sample_count": 7,
+      "examples": [
+        "一是“收好官”，开足马力冲刺，力争最好成绩、最佳效果。",
+        "一是防风险,要汲取大同公司的深刻教训，把防风险放在第一位。",
+        "一是当期绩效与战略贡献的关系。"
+      ],
+      "mean_occurrences_per_1000_chars": 0.2568
+    },
+    {
+      "type": "排比结构-二是",
+      "pattern": "二是.{5,30}[。；]",
+      "count": 6,
+      "sample_count": 5,
+      "examples": [
+        "二是“开好局”，深化本质改革，激发内生动力和整体活力。",
+        "二是规模和利润的关系。",
+        "二是创新永远不停步，就看怎么做。"
+      ],
+      "mean_occurrences_per_1000_chars": 0.1772
+    },
+    {
+      "type": "配合型表达",
+      "pattern": "配合.{2,15}",
+      "count": 9,
+      "sample_count": 4,
+      "examples": [
+        "配合，“十指攥拳”增强重大科研项目",
+        "配合，主动服务和融入新发展格局，扎",
+        "配合、形成合力；对外要处理好与生态"
+      ],
+      "mean_occurrences_per_1000_chars": 0.2969
+    },
+    {
+      "type": "参与型表达",
+      "pattern": "参与.{2,15}",
+      "count": 8,
+      "sample_count": 4,
+      "examples": [
+        "参与公司“十五五”规划编制工作，特",
+        "参与帮扶工作，全面助力亏损企业扭亏",
+        "参与。中条山集团要合理优化内部业务"
+      ],
+      "mean_occurrences_per_1000_chars": 0.2452
+    },
+    {
+      "type": "排比结构-三是",
+      "pattern": "三是.{5,30}[。；]",
+      "count": 5,
+      "sample_count": 4,
+      "examples": [
+        "三是做势与做实的关系。",
+        "三是客户永远在那里，就看怎么做。",
+        "三是关于市场为王与借势借力。"
+      ],
+      "mean_occurrences_per_1000_chars": 0.131
+    },
+    {
+      "type": "排比结构-四是",
+      "pattern": "四是.{5,30}[。；]",
+      "count": 4,
+      "sample_count": 3,
+      "examples": [
+        "四是借力与自立的关系。",
+        "四是关于安全有序与活力四射。",
+        "四是坚持责任倒逼，点燃全员奋斗激情。"
+      ],
+      "mean_occurrences_per_1000_chars": 0.0919
+    },
+    {
+      "type": "排比结构-五是",
+      "pattern": "五是.{5,30}[。；]",
+      "count": 1,
+      "sample_count": 1,
+      "examples": [
+        "五是存量和增量的关系。"
+      ],
+      "mean_occurrences_per_1000_chars": 0.0297
+    },
+    {
+      "type": "数据引用",
+      "pattern": "累计.{2,15}\\d+",
+      "count": 1,
+      "sample_count": 1,
+      "examples": [
+        "累计签订承建类项目合同数量同比上涨42"
+      ],
+      "mean_occurrences_per_1000_chars": 0.0285
+    },
+    {
+      "type": "结尾语",
+      "pattern": "谢谢大家[！!]?",
+      "count": 1,
+      "sample_count": 1,
+      "examples": [
+        "谢谢大家！"
+      ],
+      "mean_occurrences_per_1000_chars": 0.0136
+    }
+  ],
+  "role_specific_features": {
+    "leader_speech_features": {
+      "commendation_phrases": 0,
+      "deployment_imperatives": 5,
+      "parallelism_count": 25,
+      "high_level_positioning": true
+    }
+  },
+  "deep_style_analysis": {
+    "opening_pattern": [
+      "各位领导开场",
+      "同志们开场",
+      "直入主题"
+    ],
+    "ending_pattern": [
+      "谢谢大家结尾"
+    ],
+    "structure_pattern": [
+      "一是二是三是排比",
+      "一二三级标题",
+      "（一）（二）子标题"
+    ],
+    "data_usage_pattern": {
+      "exact_numbers": 8,
+      "percentages": 30,
+      "large_numbers": 1,
+      "comparisons": 14,
+      "achievements_in_quotes": 0
+    },
+    "narrative_perspective": {
+      "first_person_singular": 4,
+      "first_person_plural": 41,
+      "representative_voice": 0,
+      "imperative_voice": 60
+    }
+  },
+  "learning_metadata": {
+    "sample_count": 21,
+    "learning_date": "2026-12-02",
+    "confidence_score": 0.8084,
+    "confidence_kind": "资料充分度启发值；不是风格还原准确率或统计置信概率",
+    "confidence_factors": {
+      "unique_sample_coverage": 1.0,
+      "text_adequacy": 0.78,
+      "paragraph_coverage": 0.7619,
+      "cross_sample_vocabulary_support": 1.0,
+      "accepted_input_ratio": 1.0
+    },
+    "sample_unit": "去重后的有效输入文件；单文件是否恰为一篇讲话仍需人工确认",
+    "aggregation_policy": "逐文件分析；比例、均值和词频按文件等权，原始计数相加，最大值取全样本最大。",
+    "metadata_sources": {
+      "title": "existing_profile",
+      "level": "existing_profile",
+      "speech_type": "existing_profile",
+      "role_tag": "existing_profile",
+      "document_type": "existing_profile",
+      "scene_context": "existing_profile",
+      "organization": "existing_profile"
+    },
+    "quality_summary": {
+      "input_file_count": 21,
+      "accepted_file_count": 21,
+      "duplicate_file_count": 0,
+      "skipped_file_count": 0,
+      "possible_compilation_count": 0,
+      "total_characters": 27498,
+      "total_paragraphs": 131,
+      "min_sample_chars": 100
+    },
+    "reading_summary": [
+      {
+        "file_path": "戎劲光-2025年4月份生产经营调度会会议记录.docx",
+        "status": "accepted",
+        "warnings": [
+          "已移除独立目录标记、页码或文件名段落；仍需人工确认样本边界。"
+        ],
+        "source_paragraph_count": 7,
+        "removed_paragraph_count": 1,
+        "table_count": 0,
+        "paragraph_source": "docx_paragraphs",
+        "char_count": 1175,
+        "paragraph_count": 6,
+        "sentence_count": 18,
+        "possible_compilation": false,
+        "feature_summary": {
+          "high_freq_words": [
+            "项目",
+            "发展",
+            "建设",
+            "融合",
+            "强化",
+            "投资",
+            "加快",
+            "推进",
+            "网络安全",
+            "干部"
+          ],
+          "avg_sentence_length": 65.3,
+          "avg_paragraph_length": 195.8,
+          "dominant_tone": "强硬型",
+          "opening_pattern": [],
+          "ending_pattern": [],
+          "structure_pattern": []
+        }
+      },
+      {
+        "file_path": "戎劲光-2025年5月份生产经营调度会会议记录.docx",
+        "status": "accepted",
+        "warnings": [
+          "已移除独立目录标记、页码或文件名段落；仍需人工确认样本边界。"
+        ],
+        "source_paragraph_count": 6,
+        "removed_paragraph_count": 1,
+        "table_count": 0,
+        "paragraph_source": "docx_paragraphs",
+        "char_count": 1124,
+        "paragraph_count": 5,
+        "sentence_count": 15,
+        "possible_compilation": false,
+        "feature_summary": {
+          "high_freq_words": [
+            "发展",
+            "市场",
+            "拓展",
+            "循环",
+            "业务",
+            "服务",
+            "重点",
+            "确保",
+            "协同",
+            "机制"
+          ],
+          "avg_sentence_length": 74.9,
+          "avg_paragraph_length": 224.8,
+          "dominant_tone": "强硬型",
+          "opening_pattern": [],
+          "ending_pattern": [],
+          "structure_pattern": []
+        }
+      },
+      {
+        "file_path": "戎劲光-2025年上半年生产经营调度会会议记录.docx",
+        "status": "accepted",
+        "warnings": [
+          "已移除独立目录标记、页码或文件名段落；仍需人工确认样本边界。"
+        ],
+        "source_paragraph_count": 6,
+        "removed_paragraph_count": 1,
+        "table_count": 0,
+        "paragraph_source": "docx_paragraphs",
+        "char_count": 1298,
+        "paragraph_count": 5,
+        "sentence_count": 26,
+        "possible_compilation": false,
+        "feature_summary": {
+          "high_freq_words": [
+            "发展",
+            "创新",
+            "项目",
+            "政府",
+            "治理",
+            "坚持",
+            "市场",
+            "任务",
+            "主动",
+            "推动"
+          ],
+          "avg_sentence_length": 49.9,
+          "avg_paragraph_length": 259.6,
+          "dominant_tone": "强硬型",
+          "opening_pattern": [],
+          "ending_pattern": [],
+          "structure_pattern": []
+        }
+      },
+      {
+        "file_path": "戎劲光-2025年第10次生产经营调度会会议记录.docx",
+        "status": "accepted",
+        "warnings": [
+          "已移除独立目录标记、页码或文件名段落；仍需人工确认样本边界。",
+          "段落过少，结构统计可能失真；请检查换行或文档解析。"
+        ],
+        "source_paragraph_count": 3,
+        "removed_paragraph_count": 1,
+        "table_count": 0,
+        "paragraph_source": "docx_paragraphs",
+        "char_count": 1019,
+        "paragraph_count": 2,
+        "sentence_count": 20,
+        "possible_compilation": false,
+        "feature_summary": {
+          "high_freq_words": [
+            "发展",
+            "市场",
+            "目标",
+            "思维",
+            "任务",
+            "项目",
+            "创新",
+            "激励",
+            "坚持",
+            "辛苦"
+          ],
+          "avg_sentence_length": 51.0,
+          "avg_paragraph_length": 509.5,
+          "dominant_tone": "温和型",
+          "opening_pattern": [],
+          "ending_pattern": [],
+          "structure_pattern": []
+        }
+      },
+      {
+        "file_path": "戎劲光-2025年第11次生产经营调度会会议记录.docx",
+        "status": "accepted",
+        "warnings": [
+          "已移除独立目录标记、页码或文件名段落；仍需人工确认样本边界。"
+        ],
+        "source_paragraph_count": 5,
+        "removed_paragraph_count": 1,
+        "table_count": 0,
+        "paragraph_source": "docx_paragraphs",
+        "char_count": 1031,
+        "paragraph_count": 4,
+        "sentence_count": 16,
+        "possible_compilation": false,
+        "feature_summary": {
+          "high_freq_words": [
+            "发展",
+            "任务",
+            "指标",
+            "项目",
+            "年度",
+            "机制",
+            "规划",
+            "结算",
+            "推进",
+            "科学"
+          ],
+          "avg_sentence_length": 64.4,
+          "avg_paragraph_length": 257.8,
+          "dominant_tone": "温和型",
+          "opening_pattern": [],
+          "ending_pattern": [],
+          "structure_pattern": [
+            "一是二是三是排比"
+          ]
+        }
+      },
+      {
+        "file_path": "戎劲光-2025年第1次生产经营调度会会议记录.docx",
+        "status": "accepted",
+        "warnings": [
+          "已移除独立目录标记、页码或文件名段落；仍需人工确认样本边界。"
+        ],
+        "source_paragraph_count": 9,
+        "removed_paragraph_count": 1,
+        "table_count": 0,
+        "paragraph_source": "docx_paragraphs",
+        "char_count": 932,
+        "paragraph_count": 8,
+        "sentence_count": 29,
+        "possible_compilation": false,
+        "feature_summary": {
+          "high_freq_words": [
+            "板块",
+            "聚焦",
+            "发展",
+            "市场",
+            "项目",
+            "服务",
+            "产品",
+            "核心",
+            "不断",
+            "统筹"
+          ],
+          "avg_sentence_length": 32.1,
+          "avg_paragraph_length": 116.5,
+          "dominant_tone": "温和型",
+          "opening_pattern": [],
+          "ending_pattern": [],
+          "structure_pattern": []
+        }
+      },
+      {
+        "file_path": "戎劲光-2025年第2次生产经营调度会记录.docx",
+        "status": "accepted",
+        "warnings": [
+          "已移除独立目录标记、页码或文件名段落；仍需人工确认样本边界。"
+        ],
+        "source_paragraph_count": 9,
+        "removed_paragraph_count": 1,
+        "table_count": 0,
+        "paragraph_source": "docx_paragraphs",
+        "char_count": 1602,
+        "paragraph_count": 8,
+        "sentence_count": 35,
+        "possible_compilation": false,
+        "feature_summary": {
+          "high_freq_words": [
+            "发展",
+            "关系",
+            "做好",
+            "项目",
+            "中心",
+            "完成",
+            "经营",
+            "强化",
+            "重点",
+            "指标"
+          ],
+          "avg_sentence_length": 45.8,
+          "avg_paragraph_length": 200.2,
+          "dominant_tone": "强硬型",
+          "opening_pattern": [],
+          "ending_pattern": [],
+          "structure_pattern": [
+            "一是二是三是排比"
+          ]
+        }
+      },
+      {
+        "file_path": "戎劲光-2025年第7次生产经营调度会会议记录.docx",
+        "status": "accepted",
+        "warnings": [
+          "已移除独立目录标记、页码或文件名段落；仍需人工确认样本边界。"
+        ],
+        "source_paragraph_count": 6,
+        "removed_paragraph_count": 1,
+        "table_count": 0,
+        "paragraph_source": "docx_paragraphs",
+        "char_count": 1680,
+        "paragraph_count": 5,
+        "sentence_count": 31,
+        "possible_compilation": false,
+        "feature_summary": {
+          "high_freq_words": [
+            "发展",
+            "指标",
+            "项目",
+            "创新",
+            "市场",
+            "客户",
+            "服务",
+            "经济",
+            "企业",
+            "强化"
+          ],
+          "avg_sentence_length": 54.2,
+          "avg_paragraph_length": 336.0,
+          "dominant_tone": "强硬型",
+          "opening_pattern": [],
+          "ending_pattern": [],
+          "structure_pattern": []
+        }
+      },
+      {
+        "file_path": "戎劲光-2025年第8次生产经营调度会会议记录(1).docx",
+        "status": "accepted",
+        "warnings": [
+          "已移除独立目录标记、页码或文件名段落；仍需人工确认样本边界。"
+        ],
+        "source_paragraph_count": 8,
+        "removed_paragraph_count": 1,
+        "table_count": 0,
+        "paragraph_source": "docx_paragraphs",
+        "char_count": 1673,
+        "paragraph_count": 7,
+        "sentence_count": 22,
+        "possible_compilation": false,
+        "feature_summary": {
+          "high_freq_words": [
+            "市场",
+            "能力",
+            "项目",
+            "创新",
+            "加强",
+            "经营",
+            "发挥",
+            "积极",
+            "提升",
+            "中心"
+          ],
+          "avg_sentence_length": 76.0,
+          "avg_paragraph_length": 239.0,
+          "dominant_tone": "温和型",
+          "opening_pattern": [],
+          "ending_pattern": [],
+          "structure_pattern": [
+            "一是二是三是排比"
+          ]
+        }
+      },
+      {
+        "file_path": "戎劲光-2025年第一季度生产经营调度会会议记录.docx",
+        "status": "accepted",
+        "warnings": [
+          "已移除独立目录标记、页码或文件名段落；仍需人工确认样本边界。"
+        ],
+        "source_paragraph_count": 9,
+        "removed_paragraph_count": 1,
+        "table_count": 0,
+        "paragraph_source": "docx_paragraphs",
+        "char_count": 1681,
+        "paragraph_count": 8,
+        "sentence_count": 30,
+        "possible_compilation": false,
+        "feature_summary": {
+          "high_freq_words": [
+            "市场",
+            "板块",
+            "拓展",
+            "统筹",
+            "企业",
+            "集团",
+            "分公司",
+            "项目",
+            "业务",
+            "发展"
+          ],
+          "avg_sentence_length": 56.0,
+          "avg_paragraph_length": 210.1,
+          "dominant_tone": "温和型",
+          "opening_pattern": [],
+          "ending_pattern": [],
+          "structure_pattern": []
+        }
+      },
+      {
+        "file_path": "戎劲光-2025年第三季度生产经营调度会会议记录.docx",
+        "status": "accepted",
+        "warnings": [
+          "已移除独立目录标记、页码或文件名段落；仍需人工确认样本边界。",
+          "段落过少，结构统计可能失真；请检查换行或文档解析。"
+        ],
+        "source_paragraph_count": 3,
+        "removed_paragraph_count": 1,
+        "table_count": 0,
+        "paragraph_source": "docx_paragraphs",
+        "char_count": 418,
+        "paragraph_count": 2,
+        "sentence_count": 10,
+        "possible_compilation": false,
+        "feature_summary": {
+          "high_freq_words": [
+            "加强",
+            "能力",
+            "善于",
+            "做好",
+            "生产",
+            "经营",
+            "执行力",
+            "领导力",
+            "政策",
+            "研发"
+          ],
+          "avg_sentence_length": 41.8,
+          "avg_paragraph_length": 209.0,
+          "dominant_tone": "温和型",
+          "opening_pattern": [],
+          "ending_pattern": [],
+          "structure_pattern": []
+        }
+      },
+      {
+        "file_path": "戎劲光-2026年5月生产经营调度会会议记录.docx",
+        "status": "accepted",
+        "warnings": [
+          "已移除独立目录标记、页码或文件名段落；仍需人工确认样本边界。"
+        ],
+        "source_paragraph_count": 5,
+        "removed_paragraph_count": 1,
+        "table_count": 0,
+        "paragraph_source": "docx_paragraphs",
+        "char_count": 1131,
+        "paragraph_count": 4,
+        "sentence_count": 19,
+        "possible_compilation": false,
+        "feature_summary": {
+          "high_freq_words": [
+            "市场",
+            "主动",
+            "重点",
+            "发展",
+            "产品",
+            "方面",
+            "成本",
+            "集采",
+            "能力",
+            "政策"
+          ],
+          "avg_sentence_length": 59.5,
+          "avg_paragraph_length": 282.8,
+          "dominant_tone": "强硬型",
+          "opening_pattern": [],
+          "ending_pattern": [],
+          "structure_pattern": []
+        }
+      },
+      {
+        "file_path": "戎劲光-2026年6月生产经营调度会会议记录.docx",
+        "status": "accepted",
+        "warnings": [
+          "已移除独立目录标记、页码或文件名段落；仍需人工确认样本边界。",
+          "段落过少，结构统计可能失真；请检查换行或文档解析。"
+        ],
+        "source_paragraph_count": 3,
+        "removed_paragraph_count": 1,
+        "table_count": 0,
+        "paragraph_source": "docx_paragraphs",
+        "char_count": 953,
+        "paragraph_count": 2,
+        "sentence_count": 18,
+        "possible_compilation": false,
+        "feature_summary": {
+          "high_freq_words": [
+            "市场",
+            "确保",
+            "优势",
+            "能力",
+            "产品",
+            "各子",
+            "分公司",
+            "项目",
+            "经营",
+            "核心"
+          ],
+          "avg_sentence_length": 52.9,
+          "avg_paragraph_length": 476.5,
+          "dominant_tone": "强硬型",
+          "opening_pattern": [],
+          "ending_pattern": [],
+          "structure_pattern": []
+        }
+      },
+      {
+        "file_path": "戎劲光-2026年8月生产经营调度会会议记录.docx",
+        "status": "accepted",
+        "warnings": [
+          "已移除独立目录标记、页码或文件名段落；仍需人工确认样本边界。"
+        ],
+        "source_paragraph_count": 5,
+        "removed_paragraph_count": 1,
+        "table_count": 0,
+        "paragraph_source": "docx_paragraphs",
+        "char_count": 1599,
+        "paragraph_count": 4,
+        "sentence_count": 32,
+        "possible_compilation": false,
+        "feature_summary": {
+          "high_freq_words": [
+            "板块",
+            "发展",
+            "推动",
+            "市场",
+            "转型",
+            "中心",
+            "业务",
+            "推进",
+            "战略",
+            "持续"
+          ],
+          "avg_sentence_length": 50.0,
+          "avg_paragraph_length": 399.8,
+          "dominant_tone": "强硬型",
+          "opening_pattern": [],
+          "ending_pattern": [],
+          "structure_pattern": []
+        }
+      },
+      {
+        "file_path": "戎劲光-2026年9月生产经营调度会议纪要.docx",
+        "status": "accepted",
+        "warnings": [
+          "已移除独立目录标记、页码或文件名段落；仍需人工确认样本边界。"
+        ],
+        "source_paragraph_count": 5,
+        "removed_paragraph_count": 1,
+        "table_count": 0,
+        "paragraph_source": "docx_paragraphs",
+        "char_count": 1217,
+        "paragraph_count": 4,
+        "sentence_count": 25,
+        "possible_compilation": false,
+        "feature_summary": {
+          "high_freq_words": [
+            "市场",
+            "项目",
+            "客户",
+            "资源",
+            "年度",
+            "统筹",
+            "聚焦",
+            "领域",
+            "核心",
+            "责任"
+          ],
+          "avg_sentence_length": 48.7,
+          "avg_paragraph_length": 304.2,
+          "dominant_tone": "温和型",
+          "opening_pattern": [],
+          "ending_pattern": [],
+          "structure_pattern": [
+            "一是二是三是排比"
+          ]
+        }
+      },
+      {
+        "file_path": "戎劲光-2026年上半年经济运行分析会议记录.docx",
+        "status": "accepted",
+        "warnings": [
+          "已移除独立目录标记、页码或文件名段落；仍需人工确认样本边界。",
+          "段落过少，结构统计可能失真；请检查换行或文档解析。"
+        ],
+        "source_paragraph_count": 3,
+        "removed_paragraph_count": 1,
+        "table_count": 0,
+        "paragraph_source": "docx_paragraphs",
+        "char_count": 458,
+        "paragraph_count": 2,
+        "sentence_count": 8,
+        "possible_compilation": false,
+        "feature_summary": {
+          "high_freq_words": [
+            "不变",
+            "策略",
+            "立足",
+            "总部",
+            "一起",
+            "既定目标",
+            "既定",
+            "相信",
+            "办法",
+            "困难"
+          ],
+          "avg_sentence_length": 57.2,
+          "avg_paragraph_length": 229.0,
+          "dominant_tone": "亲和型",
+          "opening_pattern": [],
+          "ending_pattern": [],
+          "structure_pattern": []
+        }
+      },
+      {
+        "file_path": "戎劲光-2026年数字化转型汇报会暨第四季度经营业绩冲刺会纪要.docx",
+        "status": "accepted",
+        "warnings": [
+          "已移除独立目录标记、页码或文件名段落；仍需人工确认样本边界。"
+        ],
+        "source_paragraph_count": 8,
+        "removed_paragraph_count": 1,
+        "table_count": 0,
+        "paragraph_source": "docx_paragraphs",
+        "char_count": 605,
+        "paragraph_count": 7,
+        "sentence_count": 16,
+        "possible_compilation": false,
+        "feature_summary": {
+          "high_freq_words": [
+            "目标",
+            "数智化",
+            "及时",
+            "年度",
+            "统筹",
+            "全面",
+            "安全",
+            "转型",
+            "系统",
+            "任务"
+          ],
+          "avg_sentence_length": 37.8,
+          "avg_paragraph_length": 86.4,
+          "dominant_tone": "强硬型",
+          "opening_pattern": [],
+          "ending_pattern": [],
+          "structure_pattern": []
+        }
+      },
+      {
+        "file_path": "戎劲光-2026年第1次生产经营调度会会议记录.docx",
+        "status": "accepted",
+        "warnings": [
+          "已移除独立目录标记、页码或文件名段落；仍需人工确认样本边界。",
+          "段落过少，结构统计可能失真；请检查换行或文档解析。"
+        ],
+        "source_paragraph_count": 3,
+        "removed_paragraph_count": 1,
+        "table_count": 0,
+        "paragraph_source": "docx_paragraphs",
+        "char_count": 1359,
+        "paragraph_count": 2,
+        "sentence_count": 23,
+        "possible_compilation": false,
+        "feature_summary": {
+          "high_freq_words": [
+            "安全",
+            "企业",
+            "全省",
+            "就是",
+            "做好",
+            "增长",
+            "目标",
+            "加强",
+            "市场",
+            "必须"
+          ],
+          "avg_sentence_length": 59.1,
+          "avg_paragraph_length": 679.5,
+          "dominant_tone": "强硬型",
+          "opening_pattern": [],
+          "ending_pattern": [],
+          "structure_pattern": [
+            "一是二是三是排比"
+          ]
+        }
+      },
+      {
+        "file_path": "戎劲光-2026年第一季度生产经营调度会会议记录.docx",
+        "status": "accepted",
+        "warnings": [
+          "已移除独立目录标记、页码或文件名段落；仍需人工确认样本边界。"
+        ],
+        "source_paragraph_count": 5,
+        "removed_paragraph_count": 1,
+        "table_count": 0,
+        "paragraph_source": "docx_paragraphs",
+        "char_count": 1350,
+        "paragraph_count": 4,
+        "sentence_count": 31,
+        "possible_compilation": false,
+        "feature_summary": {
+          "high_freq_words": [
+            "发展",
+            "经营",
+            "围绕",
+            "支撑",
+            "优势",
+            "战略",
+            "管理",
+            "目标",
+            "深入",
+            "资源"
+          ],
+          "avg_sentence_length": 43.5,
+          "avg_paragraph_length": 337.5,
+          "dominant_tone": "强硬型",
+          "opening_pattern": [],
+          "ending_pattern": [],
+          "structure_pattern": []
+        }
+      },
+      {
+        "file_path": "戎劲光-公司领导在年度生产经营调度会上的讲话 - 简版.docx",
+        "status": "accepted",
+        "warnings": [],
+        "source_paragraph_count": 26,
+        "removed_paragraph_count": 0,
+        "table_count": 0,
+        "paragraph_source": "docx_paragraphs",
+        "char_count": 3512,
+        "paragraph_count": 26,
+        "sentence_count": 64,
+        "possible_compilation": false,
+        "feature_summary": {
+          "high_freq_words": [
+            "发展",
+            "目标",
+            "市场",
+            "项目",
+            "经营",
+            "产品",
+            "问题",
+            "创新",
+            "竞争力",
+            "提升"
+          ],
+          "avg_sentence_length": 54.9,
+          "avg_paragraph_length": 135.1,
+          "dominant_tone": "亲和型",
+          "opening_pattern": [
+            "同志们开场",
+            "各位领导开场",
+            "直入主题"
+          ],
+          "ending_pattern": [
+            "谢谢大家结尾"
+          ],
+          "structure_pattern": [
+            "一二三级标题",
+            "一是二是三是排比"
+          ]
+        }
+      },
+      {
+        "file_path": "戎劲光-落实与太原市委林书记座谈会议精神专题会议纪要-2026.7.29.docx",
+        "status": "accepted",
+        "warnings": [],
+        "source_paragraph_count": 16,
+        "removed_paragraph_count": 0,
+        "table_count": 0,
+        "paragraph_source": "docx_paragraphs",
+        "char_count": 1681,
+        "paragraph_count": 16,
+        "sentence_count": 20,
+        "possible_compilation": false,
+        "feature_summary": {
+          "high_freq_words": [
+            "太原",
+            "数字",
+            "太原市",
+            "发展",
+            "规划",
+            "落地",
+            "政策",
+            "项目",
+            "协同",
+            "算力"
+          ],
+          "avg_sentence_length": 84.0,
+          "avg_paragraph_length": 105.1,
+          "dominant_tone": "温和型",
+          "opening_pattern": [],
+          "ending_pattern": [],
+          "structure_pattern": [
+            "（一）（二）子标题"
+          ]
+        }
+      }
+    ],
+    "attributed_samples": 2,
+    "attribution_note": "其中2篇（《公司领导在年度生产经营调度会上的讲话（简版）》、《落实与太原市委林书记座谈会议精神专题会议纪要》）由领导助理提供，经用户确认计入本人。",
+    "source_scope": "19 篇会议记录拆分稿 + 上述 2 篇归属稿，共 21 篇（语料不在本包内，重训需自备目录）"
+  },
+  "style_overrides": {
+    "user_writing_rules": [
+      "【用户口径，优先于统计特征】标题凝练：文内一级标题用动宾结构，一句话说清“干什么”，一般不超过16字；删掉“关于……的……”“深入贯彻……推动……”这类长定语和目的状语；不套多层小标题，不在标题里堆排比。讲话稿大标题只留事由，不超过20字。",
+      "【用户口径，优先于统计特征】不要绕：开门见山，先给结论或要求，再讲原因和做法；不写“在……坚强领导下”“为深入贯彻……”式铺垫；一段只讲一件事，不回头补话、不在同一层意思上反复；点问题直接点单位、点事、点时点。",
+      "【用户口径，优先于统计特征】说家常话：白话讲道理，段内句子可长可短，但一段只讲一件事；沿用他本人的说法（“算清算准经营账”“办法总比困难多”“十指攥拳”）；少堆“赋能、抓手、闭环、穿透”；不插科打诨、不用网络流行语。内部会议放开说，对外致辞、上级汇报保留白话但不点名批评。"
+    ]
+  }
+}

@@ -1,0 +1,234 @@
+{
+  "leader_name": "领导A",
+  "title": "某公司主要负责人",
+  "level": "company_leader",
+  "speech_type": "work_report",
+  "role_tag": "一把手",
+  "document_type": "工作汇报",
+  "scene_context": "多场景工作汇报",
+  "vocabulary_fingerprint": {
+    "high_freq_words": [
+      "完成",
+      "万元",
+      "问题",
+      "必须",
+      "项目",
+      "存在",
+      "亿元",
+      "风险",
+      "一是",
+      "二是",
+      "三是",
+      "安全",
+      "实现",
+      "采购",
+      "主要",
+      "安排",
+      "投资",
+      "累计",
+      "坚持",
+      "情况"
+    ],
+    "signature_phrases": [
+      "，已完成",
+      "安排，现",
+      "已完成投资"
+    ],
+    "term_density": 0.0018,
+    "total_words": 2848,
+    "unique_words": 939
+  },
+  "sentence_features": {
+    "avg_sentence_length": 26.0,
+    "max_sentence_length": 193,
+    "parallelism_ratio": 0.0,
+    "rhetorical_question_ratio": 0.0,
+    "exclamation_ratio": 0.0,
+    "long_sentence_ratio": 0.0054,
+    "total_sentences": 185
+  },
+  "paragraph_features": {
+    "avg_paragraph_length": 1010.4,
+    "max_paragraph_length": 1132,
+    "heading_patterns": {
+      "level1": 0,
+      "level2": 0,
+      "level3": 0,
+      "level4": 0
+    },
+    "argument_evidence_conclusion_ratio": [
+      0.03,
+      0.95,
+      0.03
+    ],
+    "total_paragraphs": 5
+  },
+  "rhetoric_style": {
+    "antithesis_ratio": 0.0757,
+    "metaphor_ratio": 0.2919,
+    "numerical_summary": [
+      "三"
+    ],
+    "golden_sentence_templates": [
+      "以人防为主，技防物防投入",
+      "以价值创造为导向的激励约束机",
+      "以油谋私等行为，发现一起、查处",
+      "竞争，力争四季度再降本1500万元",
+      "化人员配置，力争再降本1200万元",
+      "、严控外包，力争再降本800万元。"
+    ]
+  },
+  "data_style": {
+    "data_density": 0.6595,
+    "data_presentation": "累计型",
+    "data_count": 122
+  },
+  "political_density": {
+    "central_spirit_ratio": 0.0,
+    "group_strategy_ratio": 0.0,
+    "political_mention_count": 0,
+    "strategic_mention_count": 0
+  },
+  "tone_profile": {
+    "dominant_tone": "强硬型",
+    "tone_scores": {
+      "强硬型": 32,
+      "温和型": 4,
+      "亲和型": 8,
+      "权威型": 14
+    },
+    "mood_variation": "待分析"
+  },
+  "signature_expressions": [
+    {
+      "type": "开场问候",
+      "pattern": "各位领导[、,]同事",
+      "count": 4,
+      "examples": [
+        "各位领导、同事"
+      ]
+    },
+    {
+      "type": "排比结构-一是",
+      "pattern": "一是.{5,30}[。；]",
+      "count": 13,
+      "examples": [
+        "一是利润完成进度滞后。",
+        "一是强化制度建设，扎紧制度笼子。",
+        "一是坚持问题导向，聚焦短板弱项。"
+      ]
+    },
+    {
+      "type": "排比结构-二是",
+      "pattern": "二是.{5,30}[。；]",
+      "count": 14,
+      "examples": [
+        "二是管网改造项目。",
+        "二是成本压降成效显著。",
+        "二是过程管控不到位。"
+      ]
+    },
+    {
+      "type": "排比结构-三是",
+      "pattern": "三是.{5,30}[。；]",
+      "count": 14,
+      "examples": [
+        "三是探索AI技术，构建智能预警体系。",
+        "三是信息化升级项目。",
+        "三是坚持问题导向，抓好巡视整改。"
+      ]
+    },
+    {
+      "type": "排比结构-四是",
+      "pattern": "四是.{5,30}[。；]",
+      "count": 3,
+      "examples": [
+        "四是4家单位仍处于亏损状态，亏损面12.5%，必须限期扭亏。",
+        "四是赋能客户服务，防范化解新风险。",
+        "四是安全隐患治理项目。"
+      ]
+    },
+    {
+      "type": "方针句式",
+      "pattern": "以.{2,10}为.{2,10}[，,]",
+      "count": 1,
+      "examples": [
+        "以价值创造为导向的激励约束机制，"
+      ]
+    },
+    {
+      "type": "对仗句式",
+      "pattern": "坚持.{2,10}[，,].{2,10}",
+      "count": 10,
+      "examples": [
+        "坚持标准管控，严格质量安全。越是赶",
+        "坚持问题导向，聚焦短板弱项，靶向发",
+        "坚持目标导向，全力追赶进度。对4个"
+      ]
+    },
+    {
+      "type": "参与型表达",
+      "pattern": "参与.{2,15}",
+      "count": 1,
+      "examples": [
+        "参与\"HW\"专项演习，精心部署防控"
+      ]
+    },
+    {
+      "type": "数据引用",
+      "pattern": "累计.{2,15}\\d+",
+      "count": 11,
+      "examples": [
+        "累计发现并处置管线泄漏隐患13",
+        "累计审核合同186",
+        "累计节约采购成本6200"
+      ]
+    },
+    {
+      "type": "结尾语",
+      "pattern": "谢谢大家[！!]?",
+      "count": 5,
+      "examples": [
+        "谢谢大家！"
+      ]
+    }
+  ],
+  "role_specific_features": {
+    "report_features": {
+      "data_point_density": 138,
+      "achievement_verb_count": 52,
+      "problem_oriented_count": 34,
+      "data_driven_style": true
+    }
+  },
+  "deep_style_analysis": {
+    "opening_pattern": [
+      "各位领导开场",
+      "会议安排引入"
+    ],
+    "ending_pattern": [
+      "谢谢大家结尾"
+    ],
+    "structure_pattern": [
+      "一是二是三是排比"
+    ],
+    "data_usage_pattern": {
+      "exact_numbers": 74,
+      "percentages": 41,
+      "large_numbers": 32,
+      "comparisons": 9,
+      "achievements_in_quotes": 23
+    },
+    "narrative_perspective": {
+      "first_person_singular": 0,
+      "first_person_plural": 0,
+      "representative_voice": 0,
+      "imperative_voice": 0
+    }
+  },
+  "learning_metadata": {
+    "sample_count": 5,
+    "learning_date": "2026-08-14",
+    "confidence_score": 0.95
+  }
+}

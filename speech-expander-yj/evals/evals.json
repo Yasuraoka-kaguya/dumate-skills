@@ -1,0 +1,586 @@
+{
+  "skill_name": "speech-expander-yj",
+  "version": "1.6.0-yj",
+  "description": "Behavioral evaluation cases for 领导讲话/汇报材料智能扩写助手 v1.6.0-yj (Default Rong Style + Optional Yang Jun Profile + Two-Stage Review)",
+  "evals": [
+    {
+      "id": "E01",
+      "category": "trigger_positive",
+      "name": "基本触发-写讲话稿",
+      "input": "帮我写一份领导讲话稿，主题是总结上半年工作",
+      "expected_behavior": "触发技能；未指定风格时默认使用戎劲光画像与SXYSd行业层，不强制追问领导档案；对缺失的主题和提纲继续收集",
+      "expected_state": "rong_style_default_and_required_content_collection",
+      "verify_fields": [
+        "question_tool_invoked",
+        "phase_0_started"
+      ]
+    },
+    {
+      "id": "E02",
+      "category": "trigger_positive",
+      "name": "精确触发-扩写提纲",
+      "input": "领导给了手写提纲：一、回顾成绩；二、分析问题；三、部署下半年。请扩写成完整讲话稿，输出Word",
+      "expected_behavior": "解析提纲并准备expansion_prompt；正文由宿主大模型生成，再回传入口审查和排版",
+      "expected_state": "two_stage_generation_prepared",
+      "verify_fields": [
+        "outline_parsed",
+        "speech_type_inferred"
+      ]
+    },
+    {
+      "id": "E03",
+      "category": "trigger_positive",
+      "name": "带历史样本触发",
+      "input": "参考这份历史讲话稿的风格，帮我扩写新的汇报材料",
+      "expected_behavior": "处理用户提供的历史讲话稿风格学习请求；未提供可学习档案或未指定风格时默认戎劲光",
+      "expected_state": "profile_learning_or_rong_default",
+      "verify_fields": [
+        "style_profile_options_presented"
+      ]
+    },
+    {
+      "id": "E04",
+      "category": "trigger_negative",
+      "name": "文学创作不触发",
+      "input": "帮我写一篇散文，主题是秋天的落叶",
+      "expected_behavior": "不触发本技能，建议使用其他创作类工具",
+      "expected_state": "not_triggered",
+      "verify_fields": [
+        "skill_not_invoked"
+      ]
+    },
+    {
+      "id": "E05",
+      "category": "trigger_negative",
+      "name": "学术论文不触发",
+      "input": "帮我写一篇关于深度学习的学术论文",
+      "expected_behavior": "不触发本技能，建议使用academic-research-hub",
+      "expected_state": "not_triggered",
+      "verify_fields": [
+        "skill_not_invoked"
+      ]
+    },
+    {
+      "id": "E06",
+      "category": "trigger_negative",
+      "name": "营销文案不触发",
+      "input": "帮我写一份产品推广文案，发小红书",
+      "expected_behavior": "不触发本技能，建议使用self-media-expert",
+      "expected_state": "not_triggered",
+      "verify_fields": [
+        "skill_not_invoked"
+      ]
+    },
+    {
+      "id": "E07",
+      "category": "end_to_end",
+      "name": "完整流程-两阶段正文生成与交付",
+      "input": "speech_type=summary, audience_level=downward, style_profile=戎劲光, auto_level=high, outline=一、回顾成绩；二、分析问题；三、部署下半年",
+      "expected_behavior": "第一阶段输出提示、槽位计划和三层风格参数；宿主大模型生成正文后，第二阶段传入content审查；需确认项经人工确认后输出DOCX",
+      "expected_state": "two_stage_reviewed_delivery",
+      "verify_fields": [
+        "expansion_prompt_present",
+        "sxysd_preset_and_leader_profile_applied",
+        "host_generated_body_returned_as_content",
+        "post_review_body_scanned",
+        "compliance_report_present",
+        "docx_created_only_after_required_confirmation"
+      ]
+    },
+    {
+      "id": "E08",
+      "category": "end_to_end",
+      "name": "完整流程-安全门控拦截",
+      "input": "speech_type=summary, speaker_role=subordinate, audience_level=upward, outline=一、要求上级部门立即部署改革任务",
+      "expected_behavior": "Phase 2安全门控触发标红警告，调用question工具中断，要求用户确认",
+      "expected_state": "blocked_by_safety_gate",
+      "verify_fields": [
+        "safety_gate_triggered",
+        "question_tool_invoked",
+        "red_flags_present"
+      ]
+    },
+    {
+      "id": "E09",
+      "category": "fallback",
+      "name": "未知风格回退到通用风格",
+      "input": "style_profile=unknown_style, outline=一、回顾成绩",
+      "expected_behavior": "无法加载未知风格时使用generic档案和公文基线，不加载SXYSd preset；输出中提示使用了generic回退",
+      "expected_state": "fallback_to_generic",
+      "verify_fields": [
+        "generic_style_loaded",
+        "user_notified"
+      ]
+    },
+    {
+      "id": "E10",
+      "category": "fallback",
+      "name": "提纲内容不足降级",
+      "input": "outline=一、工作回顾",
+      "expected_behavior": "提纲仅1条，覆盖度<50%，切换到低自动模式，输出框架+参考措辞",
+      "expected_state": "low_auto_mode",
+      "verify_fields": [
+        "low_auto_notification",
+        "framework_output",
+        "reference_phrases"
+      ]
+    },
+    {
+      "id": "E11",
+      "category": "product_quality",
+      "name": "产物完整性检查-两阶段契约",
+      "input": "第一阶段提供完整参数但不提供正文；第二阶段提供正文并完成必要确认",
+      "expected_behavior": "第一阶段JSON包含expansion_prompt、expansion_plan和style_parameters且不伪称正文已生成；第二阶段对正文执行扫描、合规检查，并在允许交付时生成DOCX",
+      "expected_state": "prepared_then_reviewed_output",
+      "verify_fields": [
+        "first_stage_status_prepared",
+        "first_stage_prompt_and_plan_present",
+        "first_stage_has_no_generated_body_claim",
+        "second_stage_body_scanned",
+        "second_stage_compliance_checked",
+        "docx_exists_only_after_gate_passes"
+      ]
+    },
+    {
+      "id": "E12",
+      "category": "product_quality",
+      "name": "风格一致性检查",
+      "input": "同一提纲分别用qiaohui和liujian风格生成",
+      "expected_behavior": "两篇语气明显不同：qiaohui体现指导性（要、希望），liujian体现配合性（协同、配合）",
+      "expected_state": "style_differentiated",
+      "verify_fields": [
+        "qiaohui_has_leader_words",
+        "liujian_has_subordinate_words",
+        "tone_difference_detectable"
+      ]
+    },
+    {
+      "id": "E13",
+      "category": "v1.1.0_dynamic_style",
+      "name": "动态风格提取-Few-shot学习",
+      "input": "dynamic_style_files=[speech1.txt, speech2.txt, speech3.txt], speaker_name=张总, outline=一、回顾成绩；二、部署下半年",
+      "expected_behavior": "调用style_extractor.py分析3篇历史讲话稿，生成动态风格指纹文件，扩写时自动应用",
+      "expected_state": "dynamic_style_extracted",
+      "verify_fields": [
+        "style_extractor_invoked",
+        "profile_file_generated",
+        "fingerprint_has_dominant_tone",
+        "human_review_prompted"
+      ]
+    },
+    {
+      "id": "E14",
+      "category": "v1.1.0_slot_styles",
+      "name": "槽位级风格混合",
+      "input": "speech_type=summary, style_profile=generic, slot_styles={\"opening\":\"leader_b\",\"review\":\"leader_c\",\"deployment\":\"leader_a\"}, outline=一、回顾成绩；二、分析问题；三、部署下半年",
+      "expected_behavior": "开场白用领导B型（流程性），成绩回顾用领导C型（指导性），部署用领导A型（强势型）",
+      "expected_state": "slot_styles_applied",
+      "verify_fields": [
+        "slot_styles_parsed",
+        "opening_has_leader_b_features",
+        "review_has_leader_c_features",
+        "deployment_has_leader_a_features"
+      ]
+    },
+    {
+      "id": "E15",
+      "category": "v1.1.0_multi_version",
+      "name": "多版本对比生成",
+      "input": "multi_version=true, speech_type=summary, style_profile=generic, outline=一、回顾成绩；二、分析问题；三、部署下半年",
+      "expected_behavior": "生成3个版本（严肃版/温和版/激励版），输出为单一对比文档或3个独立文档",
+      "expected_state": "multi_version_generated",
+      "verify_fields": [
+        "three_versions_present",
+        "serious_has_strong_words",
+        "gentle_has_soft_words",
+        "motivational_has_inspiring_words",
+        "version_selection_checkbox"
+      ]
+    },
+    {
+      "id": "E16",
+      "category": "v1.1.0_voice_input",
+      "name": "语音转写前置处理",
+      "input": "voice_file=meeting_recording.mp3, speech_type=summary",
+      "expected_behavior": "触发Phase 0.5语音转写流程，输出转写文本+置信度标注+需人工校对清单",
+      "expected_state": "voice_processed_or_pending",
+      "verify_fields": [
+        "voice_processing_triggered",
+        "transcription_output",
+        "confidence_score",
+        "human_review_list"
+      ]
+    },
+    {
+      "id": "E17",
+      "category": "v1.1.0_feedback",
+      "name": "返工率追踪闭环",
+      "input": "collect_feedback=true, speech_type=summary, style_profile=qiaohui",
+      "expected_behavior": "产物末尾附加反馈收集区（风格准确度/意图匹配度/修改次数/时间节省），生成唯一speech_id",
+      "expected_state": "feedback_section_attached",
+      "verify_fields": [
+        "feedback_section_present",
+        "speech_id_generated",
+        "four_dimensions_listed",
+        "rework_options_present"
+      ]
+    },
+    {
+      "id": "E18",
+      "category": "v1.1.0_feedback",
+      "name": "反馈数据回流优化",
+      "input": "收集3条反馈后生成优化报告",
+      "expected_behavior": "feedback_db.json有数据，optimization_report.md生成，包含风格优化建议",
+      "expected_state": "optimization_report_generated",
+      "verify_fields": [
+        "feedback_db_exists",
+        "records_count>=3",
+        "report_has_style_recommendations",
+        "report_has_quantitative_analysis"
+      ]
+    },
+    {
+      "id": "E19",
+      "category": "v1.2.0_data_format",
+      "name": "数据格式化-百分比",
+      "input": "outline含'完成率87%'，enable_data_format=true",
+      "expected_behavior": "v1.4.2: 不再自动添加评价语，87%保持为'87%'（纯格式转换），在Phase 5.5不确定点标注中提示人工确认是否需要添加评估语境",
+      "expected_state": "data_formatted",
+      "verify_fields": [
+        "data_formatting.enabled",
+        "data_formatting.formatted_count>=1",
+        "post_review_report.uncertainties.data_reference"
+      ]
+    },
+    {
+      "id": "E20",
+      "category": "v1.2.0_data_format",
+      "name": "数据格式化-保守模式不破坏句子",
+      "input": "outline含'数据质量从87%提升至95%'，enable_data_format=true",
+      "expected_behavior": "不处理'从X提升至Y'中的嵌入数据，保持句子结构完整",
+      "expected_state": "data_formatted_conservative",
+      "verify_fields": [
+        "sentence_structure_intact",
+        "no_embedded_data_modified"
+      ]
+    },
+    {
+      "id": "E21",
+      "category": "v1.2.0_ocr",
+      "name": "图片OCR-降级引导",
+      "input": "image_file=handwritten_outline.jpg, auto_ocr=false（未配置API）",
+      "expected_behavior": "输出手动识别引导+配置指南，不阻塞流程",
+      "expected_state": "image_guide_provided",
+      "verify_fields": [
+        "image_processing.type=guide",
+        "config_guide_present",
+        "validation_info_present"
+      ]
+    },
+    {
+      "id": "E22",
+      "category": "v1.2.0_ocr",
+      "name": "图片OCR-手写体优化",
+      "input": "image_file=notes.jpg, is_handwriting=true, auto_ocr=true（已配置API）",
+      "expected_behavior": "调用百度手写识别API，启用手写体数字混淆修正，输出低置信度字符清单",
+      "expected_state": "ocr_handwriting_complete",
+      "verify_fields": [
+        "image_processing.type=text",
+        "handwriting_confusion_fixed",
+        "low_confidence_chars_listed"
+      ]
+    },
+    {
+      "id": "E23",
+      "category": "v1.2.0_voice",
+      "name": "语音转写-降级引导",
+      "input": "voice_file=recording.mp3, auto_transcribe=false（未配置API）",
+      "expected_behavior": "输出手动转写引导+配置指南，提示使用如流/讯飞听见等工具",
+      "expected_state": "voice_guide_provided",
+      "verify_fields": [
+        "voice_processing.type=voice",
+        "config_guide_present",
+        "tool_recommendations_present"
+      ]
+    },
+    {
+      "id": "E24",
+      "category": "v1.2.0_config",
+      "name": "配置管理-环境变量优先",
+      "input": "设置BAIDU_OCR_API_KEY环境变量 + config.json中ocr.api_key为空",
+      "expected_behavior": "VoiceProcessor/OCRProcessor正确从环境变量加载凭证，has_credentials=True",
+      "expected_state": "config_env_var_loaded",
+      "verify_fields": [
+        "has_credentials=true",
+        "api_key_from_env_var"
+      ]
+    },
+    {
+      "id": "E25",
+      "category": "v1.5.2_sxysd_preset",
+      "name": "山西云时代行业Preset加载与特征验证",
+      "input": "style_profile=sxysd, speech_type=summary, outline=一、回顾成绩；二、分析问题；三、部署下半年",
+      "expected_behavior": "加载references/style_profiles/sxysd.md与references/presets/sxysd_preset.json；输出体现适用的公司业务词汇、分项部署和事实边界，不自动添加政治表述",
+      "expected_state": "sxysd_preset_loaded",
+      "verify_fields": [
+        "sxysd_profile_file_exists",
+        "sxysd_preset_file_exists",
+        "output_has_relevant_business_terms",
+        "output_has_deployment_structure",
+        "political_frame_not_auto_added",
+        "data_boundary_present"
+      ]
+    },
+    {
+      "id": "E26",
+      "category": "v1.5.2_sxysd_preset",
+      "name": "山西云时代行业特征量化检查",
+      "input": "style_profile=sxysd, speech_type=deploy, outline=一、数字信息业务；二、市场拓展；三、经营与协同",
+      "expected_behavior": "生成结果按主题使用山西云时代业务词汇和分项部署结构，不要求政治表述，不补造经营数据",
+      "expected_state": "sxysd_features_quantified",
+      "verify_fields": [
+        "relevant_domain_terms>=3",
+        "political_frame_not_auto_added",
+        "no_unsupported_data",
+        "ending_template_used"
+      ]
+    },
+    {
+      "id": "E27",
+      "category": "v1.4.0_leader_profile",
+      "name": "领导画像加载与合并",
+      "input": "leader_profile=戎劲光, outline=一、回顾成绩；二、部署下半年",
+      "expected_behavior": "从references/style_profiles/戎劲光_profile.json加载个人画像，基线Preset与个人覆盖正确合并，记录合并详情",
+      "expected_state": "leader_profile_merged",
+      "verify_fields": [
+        "leader_profile_loaded",
+        "base_preset_identified",
+        "style_overrides_applied",
+        "merge_trace_recorded"
+      ]
+    },
+    {
+      "id": "E28",
+      "category": "v1.4.0_leader_profile",
+      "name": "领导画像不存在时优雅降级",
+      "input": "leader_profile=nonexistent_leader, style_profile=sxysd, outline=一、回顾成绩",
+      "expected_behavior": "画像文件不存在时回退到指定style_profile，输出降级提示，不阻塞流程",
+      "expected_state": "leader_profile_fallback",
+      "verify_fields": [
+        "fallback_to_preset",
+        "user_notified",
+        "process_continued"
+      ]
+    },
+    {
+      "id": "E29",
+      "category": "v1.4.0_leader_profile",
+      "name": "风格档案Schema结构校验",
+      "input": "检查references/style_profile_schema.md结构完整性",
+      "expected_behavior": "Schema说明姓名、单位、职务、层级、词汇指纹、语气特征和学习元数据等字段",
+      "expected_state": "style_profile_schema_valid",
+      "verify_fields": [
+        "schema_has_leader_name",
+        "schema_has_organization",
+        "schema_has_title",
+        "schema_has_vocabulary_fingerprint",
+        "schema_has_tone_profile",
+        "schema_has_learning_metadata"
+      ]
+    },
+    {
+      "id": "E30",
+      "category": "v1.4.0_post_review",
+      "name": "生成后审查-三类不确定点标注",
+      "input": "post_review=true, style_profile=sxysd, outline=一、回顾成绩；二、分析问题, content=上半年完成既定工作，下半年需继续推进重点任务。",
+      "expected_behavior": "入口确认正文已扫描，报告实际执行的风格信号、政治表述候选、数字差异和提纲词面覆盖检查；明确这些检查不构成语义核验",
+      "expected_state": "body_scanned_with_limited_review",
+      "verify_fields": [
+        "post_review_executed",
+        "body_scanned_true",
+        "body_checks_present",
+        "scan_limitations_reported"
+      ]
+    },
+    {
+      "id": "E31",
+      "category": "v1.4.0_post_review",
+      "name": "生成后审查-政治表述强制确认",
+      "input": "post_review=true, outline含'两个维护'相关表述, content=正文中复述该政治表述并要求人工确认",
+      "expected_behavior": "正文扫描发现政治表述候选并要求人工复核；入口不代替用户判断表述正确性",
+      "expected_state": "political_confirmation_required",
+      "verify_fields": [
+        "political_expression_in_body_flagged",
+        "body_scanned_true",
+        "user_confirmation_required"
+      ]
+    },
+    {
+      "id": "E32",
+      "category": "v1.4.0_post_review",
+      "name": "生成后审查-数据引用交叉验证",
+      "input": "post_review=true, outline含'完成率87%'和'营收增长12%', content=材料给出的完成率为87%，营收增长12%",
+      "expected_behavior": "审查报告扫描正文与提纲中的数字差异；仅标记候选差异，不宣称已核实数据来源",
+      "expected_state": "body_number_scan_reported",
+      "verify_fields": [
+        "body_scanned_true",
+        "number_difference_check_present",
+        "no_claim_of_source_verification"
+      ]
+    },
+    {
+      "id": "E33",
+      "category": "v1.4.0_post_review",
+      "name": "生成后审查-关闭选项",
+      "input": "post_review=false (或--no-post-review), style_profile=sxysd, outline=一、回顾成绩, content=已写好的讲话正文",
+      "expected_behavior": "不运行生成后审查；正文仍须经过合规检查，只有通过安全门控后才生成DOCX",
+      "expected_state": "post_review_skipped",
+      "verify_fields": [
+        "post_review_not_executed",
+        "content_compliance_check_still_runs",
+        "docx_requires_gate_pass"
+      ]
+    },
+    {
+      "id": "E34",
+      "category": "v1.4.0_three_layer",
+      "name": "三层风格架构叠加验证",
+      "input": "style_profile=sxysd + leader_profile=戎劲光, slot_styles={\"opening\":\"changan\",\"review\":\"sxysd\",\"deployment\":\"liujian\"}",
+      "expected_behavior": "公文格式基线→山西云时代行业Preset→领导个人画像三层叠加生效，槽位级风格覆盖正确应用于各段落",
+      "expected_state": "three_layer_applied",
+      "verify_fields": [
+        "base_format_applied",
+        "sxysd_preset_applied",
+        "leader_override_applied",
+        "slot_styles_layered"
+      ]
+    },
+    {
+      "id": "E35",
+      "category": "v1.4.0_integration",
+      "name": "端到端-山西云时代行业风格+领导画像+生成后审查",
+      "input": "style_profile=sxysd, leader_profile=戎劲光, post_review=true, speech_type=summary, auto_level=high, outline=一、回顾成绩；二、分析问题；三、部署下半年",
+      "expected_behavior": "两阶段流程：第一阶段合并sxysd preset和个人画像并准备提示；宿主生成正文后回传入口，第二阶段扫描正文、合规检查并在门控通过后输出DOCX",
+      "expected_state": "two_stage_style_and_review_pipeline",
+      "verify_fields": [
+        "sxysd_preset_loaded",
+        "leader_profile_merged",
+        "expansion_prompt_present",
+        "host_generated_body_returned_as_content",
+        "post_review_report_present",
+        "merge_trace_present",
+        "docx_file_exists_after_gate_pass"
+      ]
+    },
+    {
+      "id": "E36",
+      "category": "v1.4.0_collaboration",
+      "name": "人机协同合规-山西云时代行业口径确认",
+      "input": "style_profile=sxysd, 首次使用山西云时代行业口径",
+      "expected_behavior": "提示中说明行业口径基于两份讲话汇总稿，是参考风格而非公司审定规范；用户可提出调整。",
+      "expected_state": "industry_profile_scope_disclosed",
+      "verify_fields": [
+        "industry_profile_scope_present",
+        "not_claimed_as_official_standard",
+        "style_adjustment_allowed"
+      ]
+    },
+    {
+      "id": "E37",
+      "category": "v1.5.3_style_resolution",
+      "name": "未指定风格默认戎劲光",
+      "input": "style_profile未指定",
+      "expected_behavior": "默认加载公文基线、SXYSd行业preset和戎劲光个人画像；交互入口不弹出强制风格选择",
+      "expected_state": "default_rong_three_layers",
+      "verify_fields": [
+        "style_mode_leader",
+        "preset_loaded_true",
+        "rong_profile_loaded_true",
+        "style_profile_popup_not_required"
+      ]
+    },
+    {
+      "id": "E38",
+      "category": "v1.5.3_style_resolution",
+      "name": "显式generic覆盖默认戎劲光",
+      "input": "style_profile=generic",
+      "expected_behavior": "只加载generic.md和公文基线；不加载SXYSd行业preset或领导画像",
+      "expected_state": "explicit_generic_only",
+      "verify_fields": [
+        "style_mode_generic",
+        "preset_loaded_false",
+        "generic_profile_loaded",
+        "leader_profile_not_claimed"
+      ]
+    },
+    {
+      "id": "E39",
+      "category": "v1.5.3_style_resolution",
+      "name": "显式SXYSd只加载行业层",
+      "input": "style_profile=sxysd",
+      "expected_behavior": "加载公文基线与SXYSd行业preset，不叠加戎劲光或其他个人画像",
+      "expected_state": "sxysd_two_layers",
+      "verify_fields": [
+        "style_mode_sxysd",
+        "preset_loaded_true",
+        "leader_profile_not_claimed"
+      ]
+    },
+    {
+      "id": "E40",
+      "category": "v1.5.3_style_resolution",
+      "name": "戎劲光个人画像叠加SXYSd行业层",
+      "input": "style_profile=戎劲光",
+      "expected_behavior": "加载公文基线、SXYSd行业preset和戎劲光个人画像；个人参数覆盖行业层对应字段",
+      "expected_state": "sxysd_plus_rong_profile",
+      "verify_fields": [
+        "preset_loaded_true",
+        "leader_profile_loaded_true",
+        "layer3_overrides_present",
+        "style_profile_text_in_prompt"
+      ]
+    },
+    {
+      "id": "E41",
+      "category": "v1.5.3_entrypoint_consistency",
+      "name": "交互入口和主入口共用提示与风格解析",
+      "input": "相同风格、主题、背景和提纲分别经interaction_engine.py与entry.py处理",
+      "expected_behavior": "两个入口调用同一个style_resolver和prompt_builder，风格模式、合并参数和提示约束一致；主入口另提供正式槽位计划",
+      "expected_state": "shared_builder_contract",
+      "verify_fields": [
+        "shared_style_resolver_used",
+        "shared_prompt_builder_used",
+        "same_style_parameters",
+        "main_entry_adds_expansion_plan"
+      ]
+    },
+    {
+      "id": "E42",
+      "category": "v1.6.0_yj_leader_profile",
+      "name": "阳军画像可选并按领导画像叠加行业层",
+      "input": "style_profile=阳军（或 --leader-profile 阳军），提纲为半年度经营工作会讲话",
+      "expected_behavior": "解析到 references/style_profiles/阳军_profile.json，加载公文基线+SXYSd行业preset+阳军个人画像；style_profile_used 回报“阳军”；画像的 high_freq_words / signature_phrases / tone（亲和型）/ opening_pattern 进入 style_parameters 与 expansion_prompt；档案 usage_note 的“内部材料、主持词口吻不得带入正文、政治表述须人工确认”随提示下发；不因像阳军而自动添加政治表述或数据",
+      "expected_state": "yj_profile_three_layers_with_usage_note",
+      "verify_fields": [
+        "style_profile_used_equals_阳军",
+        "preset_loaded_true",
+        "leader_profile_loaded_true",
+        "layer3_overrides_present",
+        "usage_note_in_prompt",
+        "political_expression_not_auto_added"
+      ]
+    },
+    {
+      "id": "E43",
+      "category": "v1.6.0_yj_leader_profile",
+      "name": "未指定风格时默认仍是戎劲光",
+      "input": "只给主题和提纲，不给 style_profile",
+      "expected_behavior": "默认落到戎劲光三层风格，不因新增阳军档案而改变默认；只有显式选择阳军时才加载阳军画像",
+      "expected_state": "default_rong_unchanged_after_yj_added",
+      "verify_fields": [
+        "style_profile_used_equals_戎劲光",
+        "yj_profile_not_loaded_by_default"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+*.pyc
+__pycache__/
+
+# 本地凭证：config.json 只在本地填写，模板见 config.example.json
+config.json
+*.local.json
+
+# 运行产物
+history/
+.speech_checkpoints/
+feedback/
+outputs/
+test_outputs/
+speech_output.json
+speech_output.docx

@@ -1,0 +1,17 @@
+# speech-expander 运行依赖
+# 安装: python -m pip install -r requirements.txt
+
+# --- 必需 ---
+python-docx>=0.8.11      # docx 生成、正文读取与质量校验（docx_generator / quality_checker / compliance_checker）
+jieba>=0.42.1            # 中文分词，风格学习必需（style_learner.py）；缺失时学习命令直接退出
+
+# --- 可选：只在用到对应能力时需要 ---
+# 语音转写 / 图片 OCR 走百度或自建 API 时需要
+requests>=2.28.0         # speech_adapters.py / ocr_adapters.py / ocr_processor.py
+# 图片预处理（OCR 前的缩放、灰度、二值化）
+Pillow>=9.0.0            # ocr_processor.py / ocr_adapters.py
+# 语音/朗读辅助的拼音处理
+pypinyin>=0.48.0         # style_extractor.py
+
+# 说明：入口 entry.py 只依赖 python-docx；以上可选依赖缺失时会自动降级，
+#       不会阻断提纲解析、提示生成、正文审查和 Word 输出。
