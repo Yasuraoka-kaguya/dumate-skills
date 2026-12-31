@@ -1383,6 +1383,9 @@ def generate_speech(params):
     content = params.get('content') or ''
     if content and Path(content).is_file():
         content = Path(content).read_text(encoding='utf-8')
+    # 仅移除正文末尾的生成标识，避免它在排版前被质检当成额外正文段落。
+    from docx_generator import strip_ai_generated_footer
+    content = strip_ai_generated_footer(content)
     # === Phase 6.5: AI 痕迹与文体审计（material 只审计，绝不自动改写）===
     if content.strip():
         try:

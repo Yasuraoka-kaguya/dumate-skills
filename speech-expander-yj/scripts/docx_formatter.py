@@ -181,6 +181,8 @@ class CNPCSpeechFormatter:
     
     def _add_content(self, doc, content_md):
         """解析Markdown内容并添加"""
+        from docx_generator import strip_ai_generated_footer
+        content_md = strip_ai_generated_footer(content_md)
         lines = content_md.split('\n')
         i = 0
         while i < len(lines):

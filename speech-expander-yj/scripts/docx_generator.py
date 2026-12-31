@@ -41,6 +41,17 @@ FONT_SIZE_MAPPING = {
     'emphasis': 16    # 三号
 }
 
+# 仅移除输出文档最末尾的生成标识，不改动正文或任何其他内容。
+AI_GENERATED_FOOTER_RE = re.compile(
+    r'(?:\s*【\s*AI\s*生成\s*】\s*)+$',
+    re.IGNORECASE
+)
+
+
+def strip_ai_generated_footer(md_content):
+    """移除文档最末尾的【AI生成】标识；没有该标识时原样返回。"""
+    return AI_GENERATED_FOOTER_RE.sub('', md_content)
+
 
 def setup_font(run, font_name, font_size, bold=False, italic=False):
     """设置字体样式"""
@@ -56,6 +67,7 @@ def setup_font(run, font_name, font_size, bold=False, italic=False):
 
 def parse_markdown(md_content):
     """解析Markdown内容，提取结构化段落"""
+    md_content = strip_ai_generated_footer(md_content)
     lines = md_content.strip().split('\n')
     paragraphs = []
     

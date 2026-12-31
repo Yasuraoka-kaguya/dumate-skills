@@ -1,5 +1,5 @@
 {
   "version": "1.7.0-yj",
-  "contentSha256": "ce9ced83d7a31bd6383430a3c9d928966f1fbd998aec7563de7be9cf5f3e20bd",
+  "contentSha256": "337ac1c5dcc92b1ced1e3f98f7767ff40124c472a80c80b74312b8ed7d178fd9",
   "hashScope": "SHA-256 over sorted package files, excluding _meta.json, .git/, __pycache__/, *.pyc, run artifacts (history/, feedback/, .speech_checkpoints/, outputs/, test_outputs/) and the local config.json; each relative POSIX path and file bytes are NUL-delimited (path NUL bytes NUL)."
 }
